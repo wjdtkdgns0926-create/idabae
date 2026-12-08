@@ -1,0 +1,154 @@
+# 네트워크 이해 — 정식 과정 원고 (과목 정보)
+# 이 파일과 units/*.yaml 을 고친 뒤  DB_만들기.bat  (또는 python tools/build_db.py) 를 실행하면 앱에 반영돼요.
+
+id: net-basics
+title: 네트워크 이해
+icon: "🌐"
+category: security
+level: 기초
+level_range: 기초 → 대학원 심화
+color: "#1CB0F6"
+prerequisites: []
+description: >-
+  정보보안기사(2027~2029 출제기준) 「네트워크 일반」과 네트워크관리사 2급 범위를 시험 수준까지,
+  그리고 각 유닛 끝의 '심화' 레슨에서 인터넷을 설계한 원 논문과 RFC까지 다뤄요.
+
+# 아직 제작 중인 유닛 (과목 경로에 회색으로 보여요)
+planned:
+  - number: 3
+    part: "2부 아래 계층"
+    title: "데이터 통신과 물리 계층"
+    goal: "신호와 대역폭, 전송 매체, 부호화, 다중화를 설명한다. (심화) 나이퀴스트·섀넌의 전송 용량 한계를 계산한다"
+  - number: 4
+    part: "2부 아래 계층"
+    title: "데이터 링크와 이더넷"
+    goal: "프레임, MAC 주소, 오류 검출, ARQ, CSMA/CD를 설명한다. (심화) ALOHA 처리량과 이더넷 원 논문(1976)"
+  - number: 5
+    part: "2부 아래 계층"
+    title: "LAN 장비 · VLAN · 무선 LAN"
+    goal: "장비별 동작 계층과 충돌·브로드캐스트 도메인, VLAN, STP, Wi-Fi를 설명한다. (심화) 신장 트리 알고리즘과 숨은 단말 문제"
+  - number: 6
+    part: "3부 인터넷 계층"
+    title: "IPv4 주소와 서브네팅"
+    goal: "서브네팅, CIDR, VLSM을 계산으로 설계한다. (심화) CIDR와 라우팅 표 집약, 최장 접두사 일치"
+  - number: 7
+    part: "3부 인터넷 계층"
+    title: "IP를 돕는 프로토콜"
+    goal: "ARP, ICMP, DHCP, NAT의 동작을 순서대로 설명한다. (심화) 단편화와 NAT가 종단 간 원칙에 주는 영향"
+  - number: 8
+    part: "3부 인터넷 계층"
+    title: "IPv6"
+    goal: "IPv6 주소 표기·유형과 NDP, SLAAC, 전환 기술을 설명한다. (심화) IPv6 설계 결정과 주소 프라이버시"
+  - number: 9
+    part: "3부 인터넷 계층"
+    title: "라우팅"
+    goal: "거리 벡터, 링크 상태, 경로 벡터 라우팅을 비교한다. (심화) 다익스트라 알고리즘과 BGP 안정성 조건"
+  - number: 10
+    part: "4부 전송 계층"
+    title: "TCP와 UDP"
+    goal: "포트, 연결 설정·종료, TCP 상태와 UDP의 쓰임을 설명한다. (심화) Cerf–Kahn(1974) 원 설계와 두 장군 문제"
+  - number: 11
+    part: "4부 전송 계층"
+    title: "TCP의 흐름 · 혼잡 제어"
+    goal: "슬라이딩 윈도우와 혼잡 제어 단계를 설명한다. (심화) Jacobson(1988), AIMD 수렴, 처리량 공식, BBR"
+  - number: 12
+    part: "5부 응용 계층"
+    title: "DNS"
+    goal: "도메인 계층, 레코드, 재귀·반복 질의와 캐시를 설명한다. (심화) DNS 설계 회고와 캐시 효과 측정"
+  - number: 13
+    part: "5부 응용 계층"
+    title: "웹과 응용 서비스"
+    goal: "HTTP 버전별 차이와 메일·파일 공유·원격 접속 프로토콜을 구분한다. (심화) QUIC 설계와 분산 해시 테이블"
+  - number: 14
+    part: "6부 운영과 새 흐름"
+    title: "네트워크 점검 도구"
+    goal: "ping, traceroute, netstat, tcpdump, Wireshark 결과를 읽고 문제를 좁혀 간다. (심화) traceroute의 함정과 BPF"
+  - number: 15
+    part: "6부 운영과 새 흐름"
+    title: "SDN · 클라우드 · 데이터센터"
+    goal: "SDN의 제어·데이터 평면 분리와 데이터센터 네트워크 구조를 설명한다. (심화) OpenFlow와 팻트리"
+  - number: 16
+    part: "마무리"
+    title: "종합 평가"
+    goal: "과목 전체 범위의 모의 평가와 심화 종합 평가"
+
+references:
+  exam2027:
+    authors: 한국방송통신전파진흥원
+    year: 2026
+    title: 정보보안기사 출제기준 (적용기간 2027.1.1~2029.12.31) — 네트워크 보안 › 네트워크 일반
+    venue: 자격검정 출제기준
+  netadmin2:
+    authors: 한국정보통신자격협회(ICQA)
+    year: 2026
+    title: 네트워크관리사 2급 필기 검정 과목 (네트워크 일반 · TCP/IP · NOS · 네트워크 운용기기)
+    venue: 국가공인 민간자격 검정 안내
+  baran1964:
+    authors: Paul Baran
+    year: 1964
+    title: "On Distributed Communications: I. Introduction to Distributed Communications Networks"
+    venue: RAND Corporation, RM-3420-PR
+    url: https://doi.org/10.7249/RM3420
+  little1961:
+    authors: John D. C. Little
+    year: 1961
+    title: "A Proof for the Queuing Formula: L = λW"
+    venue: Operations Research 9(3), 383–387
+    url: https://doi.org/10.1287/opre.9.3.383
+  kleinrock1975:
+    authors: Leonard Kleinrock
+    year: 1975
+    title: "Queueing Systems, Volume 1: Theory"
+    venue: John Wiley & Sons
+    note: M/M/1 대기행렬의 평균 체류 시간 T = 1/(μ−λ)
+  rfc1072:
+    authors: [Van Jacobson, Robert Braden]
+    year: 1988
+    title: "TCP Extensions for Long-Delay Paths (RFC 1072)"
+    venue: IETF (Historic)
+    url: https://www.rfc-editor.org/rfc/rfc1072
+    note: '"long, fat pipe"와 LFN이라는 이름을 처음 씀'
+  rfc7323:
+    authors: [David Borman, Robert Braden, Van Jacobson, Richard Scheffenegger]
+    year: 2014
+    title: "TCP Extensions for High Performance (RFC 7323)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc7323
+  saltzer1984:
+    authors: [Jerome H. Saltzer, David P. Reed, David D. Clark]
+    year: 1984
+    title: End-to-End Arguments in System Design
+    venue: ACM Transactions on Computer Systems 2(4), 277–288
+    url: https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.pdf
+    note: 1981년 ICDCS 발표 논문의 개정판
+  clark1988:
+    authors: David D. Clark
+    year: 1988
+    title: The Design Philosophy of the DARPA Internet Protocols
+    venue: Proc. SIGCOMM '88, Computer Communication Review 18(4), 106–114
+    url: https://doi.org/10.1145/52324.52336
+  zimmermann1980:
+    authors: Hubert Zimmermann
+    year: 1980
+    title: "OSI Reference Model — The ISO Model of Architecture for Open Systems Interconnection"
+    venue: IEEE Transactions on Communications 28(4), 425–432
+    url: https://doi.org/10.1109/TCOM.1980.1094702
+  russell2013:
+    authors: Andrew L. Russell
+    year: 2013
+    title: "OSI: The Internet That Wasn't"
+    venue: IEEE Spectrum 50(8), 39–43
+    url: https://spectrum.ieee.org/osi-the-internet-that-wasnt
+  rfc3439:
+    authors: [Randy Bush, David Meyer]
+    year: 2002
+    title: "Some Internet Architectural Guidelines and Philosophy (RFC 3439)"
+    venue: IETF Informational
+    url: https://www.rfc-editor.org/rfc/rfc3439
+    note: 3절 'Layering Considered Harmful'
+  blumenthal2001:
+    authors: [Marjory S. Blumenthal, David D. Clark]
+    year: 2001
+    title: "Rethinking the Design of the Internet: The End-to-End Arguments vs. the Brave New World"
+    venue: ACM Transactions on Internet Technology 1(1), 70–109
+    url: https://doi.org/10.1145/383034.383037
