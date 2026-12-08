@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 2,
+  "courseId": "python",
+  "unitId": "u08",
+  "version": "e05740eb2f",
+  "title": "기본적인 게임 개발 기술",
+  "lessons": [
+    {
+      "id": "u08-l1",
+      "title": "실시간 처리와 키 입력",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "게임 루프",
+          "body": "**root.after(밀리초, 함수)**는 지정 시간 뒤 함수를 한 번 실행해요. 함수 끝에서 다시 after로 자기 자신을 부르면 반복되는 **'게임 루프'**가 돼요.",
+          "code": "def main():\n    # 처리...\n    root.after(100, main)",
+          "id": "u08-l1-e1"
+        },
+        {
+          "type": "mcq",
+          "prompt": "1초마다 main을 반복하려면 main 끝에 무엇을 쓸까요?",
+          "choices": [
+            "root.after(1, main)",
+            "root.after(1000, main)",
+            "root.after(1000, main())",
+            "time.sleep(1000)"
+          ],
+          "answer": 1,
+          "explain": "단위는 밀리초라 1초 = 1000이고, 함수 이름에는 괄호를 붙이지 않아요.",
+          "id": "u08-l1-e2"
+        },
+        {
+          "type": "concept",
+          "title": "키 입력",
+          "body": "**root.bind(\"<KeyPress>\", 함수)**로 키를 누를 때, \"<KeyRelease>\"로 뗄 때 함수를 호출해요. 이벤트 객체의 **keysym**에 \"Up\", \"Left\" 같은 키 이름이 들어 있어요.",
+          "id": "u08-l1-e3"
+        },
+        {
+          "type": "fill",
+          "prompt": "키를 누를 때 key_down이 실행되게 하세요.",
+          "code": "root.___(\"<KeyPress>\", key_down)",
+          "tiles": [
+            "bind",
+            "after",
+            "config",
+            "place"
+          ],
+          "answer": [
+            "bind"
+          ],
+          "explain": "이벤트와 함수를 연결할 때 bind()를 써요.",
+          "id": "u08-l1-e4"
+        }
+      ],
+      "source": [
+        "8-1",
+        "8-2"
+      ]
+    },
+    {
+      "id": "u08-l2",
+      "title": "미로 데이터와 이동",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "이미지 움직이기",
+          "body": "키 이벤트에서는 **눌린 키만 변수에 기록**하고, 게임 루프에서 그 값을 보고 좌표를 바꿔요. coords()로 옮기거나 모두 지우고 다시 그려요.",
+          "id": "u08-l2-e1"
+        },
+        {
+          "type": "concept",
+          "title": "2차원 리스트 미로",
+          "body": "미로는 2차원 리스트로 표현해요. **0은 길, 1은 벽**. **maze[y][x]**처럼 행(y)을 먼저 써요.",
+          "code": "maze = [\n    [1, 1, 1],\n    [1, 0, 1],\n    [1, 1, 1],\n]",
+          "id": "u08-l2-e2"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "maze = [\n    [1, 1, 1, 1],\n    [1, 0, 0, 1],\n    [1, 1, 0, 1],\n]\nprint(maze[2][1])",
+          "choices": [
+            "0",
+            "1",
+            "2",
+            "오류"
+          ],
+          "answer": 1,
+          "explain": "maze[2]는 세 번째 줄 [1, 1, 0, 1], 그중 [1]은 1이에요.",
+          "id": "u08-l2-e3"
+        },
+        {
+          "type": "concept",
+          "title": "충돌 판정",
+          "body": "**칸 좌표 × 칸 크기 = 화면 픽셀 좌표.** 이동하기 전에 목적지 칸이 벽인지 확인하는 **'충돌 판정'**이 2D 게임의 기본이에요.",
+          "id": "u08-l2-e4"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "SIZE = 40\nx = 3\nprint(x * SIZE)",
+          "choices": [
+            "43",
+            "120",
+            "40",
+            "3"
+          ],
+          "answer": 1,
+          "explain": "3번째 칸 × 40픽셀 = 120픽셀",
+          "id": "u08-l2-e5"
+        },
+        {
+          "type": "fill",
+          "prompt": "목적지가 벽이 아닐 때만 이동하세요.",
+          "code": "if maze[py + dy][px + dx] ___ 1:\n    px, py = px + dx, py + dy",
+          "tiles": [
+            "!=",
+            "==",
+            "=",
+            "<"
+          ],
+          "answer": [
+            "!="
+          ],
+          "explain": "벽(1)이 아닐 때(!=)만 이동해요.",
+          "id": "u08-l2-e6"
+        }
+      ],
+      "source": [
+        "8-3",
+        "8-4",
+        "8-5"
+      ]
+    },
+    {
+      "id": "u08-l3",
+      "title": "미로 게임 완성",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "클리어 판정",
+          "body": "지나간 칸을 **2로 바꿔 색을 칠하고**, 칠할 칸(0)이 모두 사라지면 클리어! 리셋 기능과 클리어 메시지를 더하면 한 판이 완성돼요.",
+          "id": "u08-l3-e1"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "maze = [[1, 2, 2], [1, 2, 0]]\nprint(any(0 in row for row in maze))",
+          "choices": [
+            "True",
+            "False",
+            "0",
+            "오류"
+          ],
+          "answer": 0,
+          "explain": "두 번째 줄에 아직 0이 남아 있어서 True예요. 클리어 전이에요.",
+          "id": "u08-l3-e2"
+        },
+        {
+          "type": "order",
+          "prompt": "게임 루프를 완성하세요.",
+          "lines": [
+            "def main():",
+            "    update()   # 1. 처리",
+            "    draw()     # 2. 그리기",
+            "    root.after(150, main)   # 3. 다음 예약"
+          ],
+          "mono": true,
+          "explain": "처리 → 그리기 → 다음 실행 예약 순서예요.",
+          "id": "u08-l3-e3"
+        },
+        {
+          "type": "concept",
+          "title": "게임 소프트웨어를 완성하기까지",
+          "body": "동작하는 것과 완성은 달라요. 버그 수정, 난이도 조정, 조작감 다듬기, 타이틀·클리어 화면 같은 마무리에 생각보다 많은 시간이 들어요.",
+          "variant": "column",
+          "id": "u08-l3-e4"
+        },
+        {
+          "type": "concept",
+          "title": "디지털 사진 액자 만들기",
+          "body": "after()로 일정 시간마다 다음 그림을 표시하면 슬라이드쇼가 돼요. 게임 루프와 같은 원리를 게임 밖에서 응용한 예예요.",
+          "variant": "column",
+          "id": "u08-l3-e5"
+        }
+      ],
+      "source": [
+        "8-6",
+        "COLUMN"
+      ]
+    },
+    {
+      "id": "u08-l4",
+      "title": "단원 평가",
+      "kind": "quiz",
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "root.after(100, main)의 의미는?",
+          "choices": [
+            "main을 100번 실행",
+            "0.1초 뒤 main을 한 번 실행",
+            "100초 동안 멈춤",
+            "main을 즉시 실행"
+          ],
+          "answer": 1,
+          "explain": "단위는 밀리초이며 한 번 예약입니다. 반복하려면 main 안에서 다시 after를 부릅니다.",
+          "id": "u08-l4-e1"
+        },
+        {
+          "type": "mcq",
+          "prompt": "키 이벤트에서 눌린 키의 이름이 담긴 속성은?",
+          "choices": [
+            "e.key",
+            "e.keysym",
+            "e.char_name",
+            "e.code"
+          ],
+          "answer": 1,
+          "explain": "keysym에 \"Up\", \"a\", \"space\" 같은 이름이 들어 있습니다.",
+          "id": "u08-l4-e2"
+        },
+        {
+          "type": "mcq",
+          "prompt": "2차원 리스트 maze에서 가로 x, 세로 y 칸의 값은?",
+          "choices": [
+            "maze[x][y]",
+            "maze[y][x]",
+            "maze[x, y]",
+            "maze(x)(y)"
+          ],
+          "answer": 1,
+          "explain": "바깥 리스트가 행(y)이므로 y를 먼저 씁니다.",
+          "id": "u08-l4-e3"
+        }
+      ],
+      "source": [
+        "확인 퀴즈"
+      ],
+      "mixFromUnit": 2
+    }
+  ]
+}

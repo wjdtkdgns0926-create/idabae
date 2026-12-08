@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 2,
+  "courseId": "net-sec",
+  "unitId": "u01",
+  "version": "379f79b2bb",
+  "title": "보안 장비와 네트워크 설계",
+  "lessons": [
+    {
+      "id": "u01-l1",
+      "title": "방화벽과 IDS·IPS",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "방화벽",
+          "body": "미리 정한 **규칙**(출발지·목적지 IP, 포트, 프로토콜)에 따라 트래픽을 **허용하거나 차단**해요. 기본은 **'필요한 것만 허용, 나머지는 차단'**이에요.",
+          "id": "u01-l1-e1"
+        },
+        {
+          "type": "spot",
+          "prompt": "웹 서버 방화벽 규칙이에요. 외부에는 80·443만 공개해야 해요. 가장 위험한 줄을 고르세요.",
+          "variant": "config",
+          "lines": [
+            "허용  TCP  any → 10.0.0.5:443",
+            "허용  TCP  any → 10.0.0.5:80",
+            "허용  TCP  any → 10.0.0.5:22",
+            "차단  any  any → any"
+          ],
+          "answer": [
+            2
+          ],
+          "explain": "SSH(22)를 인터넷 전체(any)에 열어 두면 비밀번호 대입 공격의 표적이 돼요. 관리자 IP만 허용해야 해요.",
+          "id": "u01-l1-e2"
+        },
+        {
+          "type": "ox",
+          "prompt": "방화벽 규칙은 위에서부터 차례로 검사하는 경우가 많아서 순서가 중요하다.",
+          "answer": true,
+          "explain": "'모두 차단' 규칙이 맨 위에 있으면 아래의 허용 규칙이 동작하지 않아요.",
+          "id": "u01-l1-e3"
+        },
+        {
+          "type": "concept",
+          "title": "IDS와 IPS",
+          "body": "**IDS (침입 탐지 시스템)**: 의심스러운 트래픽을 **탐지하고 알림**\n**IPS (침입 방지 시스템)**: 트래픽 경로에 놓여 **탐지 후 바로 차단**",
+          "id": "u01-l1-e4"
+        },
+        {
+          "type": "mcq",
+          "prompt": "공격을 탐지하면 자동으로 차단까지 하는 장비는?",
+          "choices": [
+            "IDS",
+            "IPS",
+            "스위치",
+            "DNS 서버"
+          ],
+          "answer": 1,
+          "explain": "IPS는 Prevention(방지)까지 해요.",
+          "id": "u01-l1-e5"
+        }
+      ]
+    },
+    {
+      "id": "u01-l2",
+      "title": "DMZ와 VPN",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "DMZ",
+          "body": "외부에 공개해야 하는 서버(웹·메일)를 내부망과 분리된 **완충 구역**에 두는 설계예요. 공개 서버가 뚫려도 내부망까지 바로 이어지지 않아요.",
+          "id": "u01-l2-e1"
+        },
+        {
+          "type": "mcq",
+          "prompt": "DMZ에 두기 가장 알맞은 서버는?",
+          "choices": [
+            "인사 DB 서버",
+            "외부 공개 웹 서버",
+            "직원 PC",
+            "백업 서버"
+          ],
+          "answer": 1,
+          "explain": "외부에서 접속해야 하는 서버가 DMZ의 주인공이에요.",
+          "id": "u01-l2-e2"
+        },
+        {
+          "type": "concept",
+          "title": "VPN",
+          "body": "인터넷 위에 **암호화된 터널**을 만들어 외부에서도 내부망처럼 안전하게 접속하게 해 줘요.",
+          "id": "u01-l2-e3"
+        },
+        {
+          "type": "mcq",
+          "prompt": "재택근무자가 회사 내부 시스템에 안전하게 접속하는 방법은?",
+          "choices": [
+            "내부 서버 포트를 인터넷에 모두 공개",
+            "VPN으로 접속",
+            "비밀번호를 메일로 공유",
+            "방화벽 끄기"
+          ],
+          "answer": 1,
+          "explain": "VPN으로 인증된 사용자만 암호화된 통로로 들어오게 해요.",
+          "id": "u01-l2-e4"
+        },
+        {
+          "type": "ox",
+          "prompt": "VPN을 쓰면 공용 와이파이에서도 통신 내용을 엿보기 어려워진다.",
+          "answer": true,
+          "explain": "VPN 구간의 통신이 암호화되기 때문이에요.",
+          "id": "u01-l2-e5"
+        }
+      ]
+    },
+    {
+      "id": "u01-l3",
+      "title": "단원 평가",
+      "kind": "quiz",
+      "exercises": [],
+      "source": [
+        "단원 종합"
+      ],
+      "mixFromUnit": 5
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 2,
+  "courseId": "cpp",
+  "version": "4c2ccbf7cc",
+  "title": "C++ 기초",
+  "icon": "⚙️",
+  "units": [
+    {
+      "id": "u01",
+      "number": 1,
+      "title": "출력과 변수",
+      "bonus": false,
+      "goal": "C++ 프로그램의 기본 구조를 이해하고, 자료형에 맞게 변수를 선언하고 출력할 수 있다.",
+      "summary": "main에서 시작, cout << 로 출력, 문장 끝엔 ;. 정수끼리 나누면 소수점은 버려진다.",
+      "color": "#E5A259",
+      "version": "ab22062ac3",
+      "lessons": [
+        {
+          "id": "u01-l1",
+          "title": "첫 C++ 프로그램",
+          "kind": "lesson",
+          "exerciseCount": 5
+        },
+        {
+          "id": "u01-l2",
+          "title": "변수와 자료형",
+          "kind": "lesson",
+          "exerciseCount": 5
+        },
+        {
+          "id": "u01-l3",
+          "title": "C++는 어떻게 태어났을까",
+          "kind": "lecture",
+          "exerciseCount": 1,
+          "mediaSize": 4
+        },
+        {
+          "id": "u01-l4",
+          "title": "단원 평가",
+          "kind": "quiz",
+          "exerciseCount": 5
+        }
+      ]
+    },
+    {
+      "id": "u02",
+      "number": 2,
+      "title": "조건과 반복",
+      "bonus": false,
+      "goal": "if·else로 분기하고 for·while로 반복하는 프로그램을 읽고 쓸 수 있다.",
+      "summary": "조건은 ( ) 안, 실행문은 { } 안. 비교는 ==, 대입은 =. for(시작; 조건; 증가).",
+      "color": "#8E8E8E",
+      "version": "a8e4287379",
+      "lessons": [
+        {
+          "id": "u02-l1",
+          "title": "if 문",
+          "kind": "lesson",
+          "exerciseCount": 4
+        },
+        {
+          "id": "u02-l2",
+          "title": "for와 while",
+          "kind": "lesson",
+          "exerciseCount": 5
+        },
+        {
+          "id": "u02-l3",
+          "title": "단원 평가",
+          "kind": "quiz",
+          "exerciseCount": 5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 2,
+  "courseId": "python",
+  "unitId": "u12",
+  "version": "e195ca9b92",
+  "title": "본격 RPG 만들기! -후편-",
+  "lessons": [
+    {
+      "id": "u12-l1",
+      "title": "전체 흐름과 리소스",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "RPG 전체 이미지",
+          "body": "**타이틀 → 던전 탐색 → 전투 → 층 이동 → 게임 오버(또는 엔딩).** 전체 흐름을 먼저 그려 두면 긴 코드도 어느 부분이 어떤 장면인지 찾기 쉬워요.",
+          "id": "u12-l1-e1"
+        },
+        {
+          "type": "order",
+          "prompt": "RPG의 전체 흐름을 순서대로 배열하세요.",
+          "lines": [
+            "타이틀",
+            "던전 탐색",
+            "전투",
+            "층 이동",
+            "엔딩"
+          ],
+          "mono": false,
+          "explain": "타이틀에서 시작해 탐색·전투·층 이동을 거쳐 엔딩으로 가요.",
+          "id": "u12-l1-e2"
+        },
+        {
+          "type": "concept",
+          "title": "리소스 파일",
+          "body": "이미지·사운드는 **프로그램이 기대하는 폴더 구조 그대로** 두고, 경로는 **상대 경로**로 써요.",
+          "id": "u12-l1-e3"
+        },
+        {
+          "type": "mcq",
+          "prompt": "상대 경로의 예는?",
+          "choices": [
+            "\"C:/Users/me/game/img/hero.png\"",
+            "\"img/hero.png\"",
+            "\"https://example.com/hero.png\"",
+            "\"D:\""
+          ],
+          "answer": 1,
+          "explain": "상대 경로는 프로그램 위치를 기준으로 한 경로예요.",
+          "id": "u12-l1-e4"
+        }
+      ],
+      "source": [
+        "12-1",
+        "12-2"
+      ]
+    },
+    {
+      "id": "u12-l2",
+      "title": "큰 프로그램 읽기",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "블록 단위로 읽기",
+          "body": "수백 줄짜리 프로그램은 **'상수·변수 선언 → 그리기 함수 → 처리 함수 → 메인 루프'**처럼 블록으로 나눠 읽어요.",
+          "id": "u12-l2-e1"
+        },
+        {
+          "type": "order",
+          "prompt": "큰 프로그램의 일반적인 배치 순서를 배열하세요.",
+          "lines": [
+            "상수·변수 선언",
+            "그리기 함수",
+            "처리 함수",
+            "메인 루프"
+          ],
+          "mono": false,
+          "explain": "필요한 값과 함수를 먼저 정의하고 메인 루프는 마지막에 둬요.",
+          "id": "u12-l2-e2"
+        },
+        {
+          "type": "concept",
+          "title": "메인 루프 = 교통정리",
+          "body": "메인 루프는 장면 번호에 따라 함수를 호출하는 **'교통정리'**만 하고, 실제 일은 기능별 함수가 맡아요.",
+          "id": "u12-l2-e3"
+        },
+        {
+          "type": "fill",
+          "prompt": "장면에 맞는 함수를 호출하세요.",
+          "code": "def main():\n    if scene == 0:\n        title()\n    ___ scene == 1:\n        dungeon()\n    ___:\n        battle()",
+          "tiles": [
+            "elif",
+            "else",
+            "if",
+            "while"
+          ],
+          "answer": [
+            "elif",
+            "else"
+          ],
+          "explain": "두 번째 조건은 elif, 나머지 모든 경우는 else예요.",
+          "id": "u12-l2-e4"
+        }
+      ],
+      "source": [
+        "12-3",
+        "12-4"
+      ]
+    },
+    {
+      "id": "u12-l3",
+      "title": "파일 처리와 세이브",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "파이썬에서의 파일 처리",
+          "body": "**open()**으로 파일을 열어 읽고(read) 써요(write). **with 문**을 쓰면 블록이 끝날 때 파일이 자동으로 닫혀요. 세이브 데이터는 **json 모듈**로 딕셔너리를 그대로 저장하면 편리해요.",
+          "code": "import json\nwith open(\"save.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump({\"floor\": 1}, f)",
+          "variant": "column",
+          "id": "u12-l3-e1"
+        },
+        {
+          "type": "fill",
+          "prompt": "세이브 데이터를 파일에 저장하세요.",
+          "code": "with ___(\"save.json\", \"w\", encoding=\"utf-8\") as f:\n    json.___(data, f)",
+          "tiles": [
+            "open",
+            "dump",
+            "load",
+            "read",
+            "file"
+          ],
+          "answer": [
+            "open",
+            "dump"
+          ],
+          "explain": "open으로 열고 json.dump로 저장해요.",
+          "id": "u12-l3-e2"
+        },
+        {
+          "type": "mcq",
+          "prompt": "세이브 파일을 불러올 때 쓰는 함수는?",
+          "choices": [
+            "json.dump",
+            "json.load",
+            "json.save",
+            "json.open"
+          ],
+          "answer": 1,
+          "explain": "저장은 dump, 불러오기는 load예요.",
+          "id": "u12-l3-e3"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "import json\ntext = json.dumps({\"floor\": 3})\nprint(json.loads(text)[\"floor\"] + 1)",
+          "choices": [
+            "4",
+            "3",
+            "31",
+            "오류"
+          ],
+          "answer": 0,
+          "explain": "문자열로 바꿨다가 다시 딕셔너리로 읽어서 3 + 1 = 4예요.",
+          "id": "u12-l3-e4"
+        },
+        {
+          "type": "order",
+          "prompt": "세이브 파일이 없으면 기본값을 주는 함수를 완성하세요.",
+          "lines": [
+            "def load_game():",
+            "    try:",
+            "        with open(\"save.json\") as f:",
+            "            return json.load(f)",
+            "    except FileNotFoundError:",
+            "        return {\"floor\": 1}"
+          ],
+          "mono": true,
+          "explain": "try 안에서 열어 보고, 파일이 없으면 except에서 기본값을 돌려줘요.",
+          "id": "u12-l3-e5"
+        }
+      ],
+      "source": [
+        "COLUMN"
+      ]
+    },
+    {
+      "id": "u12-l4",
+      "title": "단원 평가",
+      "kind": "quiz",
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "with open(...) as f: 를 쓰는 가장 큰 장점은?",
+          "choices": [
+            "파일이 커진다",
+            "블록이 끝나면 파일이 자동으로 닫힌다",
+            "읽기만 가능하다",
+            "속도가 2배"
+          ],
+          "answer": 1,
+          "explain": "close()를 잊는 실수를 막아 줍니다.",
+          "id": "u12-l4-e1"
+        },
+        {
+          "type": "mcq",
+          "prompt": "세이브 파일이 아직 없을 때 발생하는 예외는?",
+          "choices": [
+            "ValueError",
+            "FileNotFoundError",
+            "KeyError",
+            "IndexError"
+          ],
+          "answer": 1,
+          "explain": "try/except로 잡아 기본값을 돌려주면 첫 실행도 문제없습니다.",
+          "id": "u12-l4-e2"
+        },
+        {
+          "type": "mcq",
+          "prompt": "큰 프로그램에서 메인 루프가 맡기 좋은 역할은?",
+          "choices": [
+            "모든 처리를 직접 수행",
+            "장면에 맞는 함수를 호출하는 분기",
+            "파일 저장만",
+            "아무것도 하지 않음"
+          ],
+          "answer": 1,
+          "explain": "역할을 나누면 읽기와 수정이 쉬워집니다.",
+          "id": "u12-l4-e3"
+        }
+      ],
+      "source": [
+        "확인 퀴즈"
+      ],
+      "mixFromUnit": 2
+    }
+  ]
+}

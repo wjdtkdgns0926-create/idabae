@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 2,
+  "courseId": "python",
+  "unitId": "u14",
+  "version": "f7afa11eb8",
+  "title": "부록 · 미니 프로젝트 도전",
+  "lessons": [
+    {
+      "id": "u14-l1",
+      "title": "단어 학습 소프트",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "도전 · 영어 단어 학습 소프트",
+          "body": "단어장(딕셔너리)에서 무작위로 출제하고 **정답률과 틀린 단어를 기록**해요. 지금 쓰고 있는 이 앱의 가장 기본적인 형태예요!",
+          "id": "u14-l1-e1"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "words = {\"apple\": \"사과\", \"river\": \"강\"}\nprint(words[\"river\"])",
+          "choices": [
+            "river",
+            "강",
+            "사과",
+            "오류"
+          ],
+          "answer": 1,
+          "explain": "딕셔너리[키]로 뜻을 꺼내요.",
+          "id": "u14-l1-e2"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "total = 4\nwrong = 1\nprint((total - wrong) / total * 100)",
+          "choices": [
+            "75",
+            "75.0",
+            "25.0",
+            "3"
+          ],
+          "answer": 1,
+          "explain": "3 / 4 × 100 = 75.0 (/ 의 결과는 실수)",
+          "id": "u14-l1-e3"
+        },
+        {
+          "type": "concept",
+          "title": "도전 · 한 번에 미로 칠하기",
+          "body": "모든 길을 한 번씩만 지나며 칠하는 한붓그리기 퍼즐이에요. 8장의 미로에 '이미 칠한 칸으로는 이동 불가', '움직일 수 없으면 실패' 규칙과 리셋 버튼을 더해 보세요.",
+          "id": "u14-l1-e4"
+        }
+      ],
+      "source": [
+        "부록"
+      ]
+    },
+    {
+      "id": "u14-l2",
+      "title": "블록 격파",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "도전 · 블록 격파",
+          "body": "공의 좌표에 속도(dx, dy)를 매 프레임 더하고, 벽이나 패들에 닿으면 **그 방향 속도의 부호를 바꿔** 반사시켜요. 블록은 2차원 리스트로 관리하고 맞으면 0으로 바꿔요.",
+          "id": "u14-l2-e1"
+        },
+        {
+          "type": "fill",
+          "prompt": "좌우 벽에 닿으면 공을 반사시키세요.",
+          "code": "if ball_x < 0 or ball_x > WIDTH:\n    dx = ___",
+          "tiles": [
+            "-dx",
+            "dx",
+            "0",
+            "dy"
+          ],
+          "answer": [
+            "-dx"
+          ],
+          "explain": "부호를 바꾸면 반대 방향으로 튕겨요.",
+          "id": "u14-l2-e2"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "dx = 5\ndx = -dx\ndx = -dx\nprint(dx)",
+          "choices": [
+            "5",
+            "-5",
+            "0",
+            "10"
+          ],
+          "answer": 0,
+          "explain": "두 번 반사하면 원래 방향으로 돌아와요.",
+          "id": "u14-l2-e3"
+        }
+      ],
+      "source": [
+        "부록"
+      ]
+    }
+  ]
+}

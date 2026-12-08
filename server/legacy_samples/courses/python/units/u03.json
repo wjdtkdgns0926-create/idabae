@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 2,
+  "courseId": "python",
+  "unitId": "u03",
+  "version": "1cccdd85b7",
+  "title": "프로그래밍 기초",
+  "lessons": [
+    {
+      "id": "u03-l1",
+      "title": "변수와 자료형",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "변수",
+          "body": "변수는 값에 이름표를 붙여 저장하는 상자예요. **=** 는 '같다'가 아니라 **'오른쪽 값을 왼쪽에 넣는다'**는 뜻이에요.",
+          "code": "score = 0\nscore = score + 10\nscore += 5     # 줄여 쓰기\nprint(score)   # 15",
+          "id": "u03-l1-e1"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "hp = 30\nhp -= 8\nhp += 3\nprint(hp)",
+          "choices": [
+            "25",
+            "41",
+            "22",
+            "27"
+          ],
+          "answer": 0,
+          "explain": "30 - 8 = 22, 22 + 3 = 25",
+          "id": "u03-l1-e2"
+        },
+        {
+          "type": "concept",
+          "title": "자료형",
+          "body": "주요 자료형은 **int**(정수), **float**(실수), **str**(문자열), **bool**(True/False)이에요.",
+          "id": "u03-l1-e3"
+        },
+        {
+          "type": "mcq",
+          "prompt": "3.14의 자료형은?",
+          "choices": [
+            "int",
+            "float",
+            "str",
+            "bool"
+          ],
+          "answer": 1,
+          "explain": "소수점이 있는 수는 float(실수)예요.",
+          "id": "u03-l1-e4"
+        },
+        {
+          "type": "mcq",
+          "prompt": "True의 자료형은?",
+          "choices": [
+            "str",
+            "int",
+            "bool",
+            "float"
+          ],
+          "answer": 2,
+          "explain": "True와 False는 bool(참/거짓) 자료형이에요.",
+          "id": "u03-l1-e5"
+        }
+      ],
+      "source": [
+        "3-1"
+      ]
+    },
+    {
+      "id": "u03-l2",
+      "title": "리스트",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "리스트",
+          "body": "여러 값을 순서대로 담는 자료형이에요. **인덱스는 0부터** 시작하고, **-1은 마지막** 요소예요.",
+          "code": "items = [\"검\", \"방패\", \"포션\"]\nprint(items[0])   # 검\nprint(items[-1])  # 포션",
+          "id": "u03-l2-e1"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "nums = [10, 20, 30]\nprint(nums[1])",
+          "choices": [
+            "10",
+            "20",
+            "30",
+            "오류"
+          ],
+          "answer": 1,
+          "explain": "인덱스는 0부터라 nums[1]은 두 번째 값이에요.",
+          "id": "u03-l2-e2"
+        },
+        {
+          "type": "concept",
+          "title": "추가와 길이",
+          "body": "**append()**로 끝에 추가하고, **len()**으로 길이를 구해요.",
+          "code": "items.append(\"열쇠\")\nprint(len(items))  # 4",
+          "id": "u03-l2-e3"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "bag = [\"사과\"]\nbag.append(\"빵\")\nbag.append(\"물\")\nprint(len(bag))",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": 2,
+          "explain": "처음 1개 + append 2번 = 3개",
+          "id": "u03-l2-e4"
+        },
+        {
+          "type": "fill",
+          "prompt": "리스트 끝에 '골드'를 추가하세요.",
+          "code": "inventory = [\"검\"]\ninventory.___(\"골드\")",
+          "tiles": [
+            "append",
+            "add",
+            "push",
+            "insert"
+          ],
+          "answer": [
+            "append"
+          ],
+          "explain": "리스트 끝에 추가할 때는 append()를 써요.",
+          "id": "u03-l2-e5"
+        }
+      ],
+      "source": [
+        "3-2"
+      ]
+    },
+    {
+      "id": "u03-l3",
+      "title": "조건 분기",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "if / elif / else",
+          "body": "조건에 따라 다른 코드를 실행해요. 비교 연산자(**==, !=, <, >=**)와 논리 연산자(**and, or, not**)를 조합해요.",
+          "code": "hp = 5\nif hp <= 0:\n    print(\"게임 오버\")\nelif hp < 10:\n    print(\"위험!\")\nelse:\n    print(\"건강\")",
+          "id": "u03-l3-e1"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "x = 7\nif x > 10:\n    print(\"큼\")\nelif x > 5:\n    print(\"중간\")\nelse:\n    print(\"작음\")",
+          "choices": [
+            "큼",
+            "중간",
+            "작음",
+            "중간\n작음"
+          ],
+          "answer": 1,
+          "explain": "7 > 10은 거짓, 7 > 5는 참이라 elif 블록만 실행돼요.",
+          "id": "u03-l3-e2"
+        },
+        {
+          "type": "mcq",
+          "prompt": "'같지 않다'를 나타내는 비교 연산자는?",
+          "choices": [
+            "=",
+            "==",
+            "!=",
+            "<>"
+          ],
+          "answer": 2,
+          "explain": "!= 는 '같지 않다', == 는 '같다'예요.",
+          "id": "u03-l3-e3"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "a = 3\nb = 8\nprint(a > 1 and b < 5)",
+          "choices": [
+            "True",
+            "False",
+            "3",
+            "오류"
+          ],
+          "answer": 1,
+          "explain": "and는 둘 다 참이어야 참. b < 5가 거짓이라 False예요.",
+          "id": "u03-l3-e4"
+        },
+        {
+          "type": "fill",
+          "prompt": "점수가 60 이상이면 '합격'을 출력하세요.",
+          "code": "score = 75\n___ score >= 60:\n    print(\"합격\")",
+          "tiles": [
+            "if",
+            "for",
+            "while",
+            "def"
+          ],
+          "answer": [
+            "if"
+          ],
+          "explain": "조건에 따라 실행할 때는 if를 써요.",
+          "id": "u03-l3-e5"
+        }
+      ],
+      "source": [
+        "3-3"
+      ]
+    },
+    {
+      "id": "u03-l4",
+      "title": "반복",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "for와 range()",
+          "body": "정해진 횟수만큼 반복할 땐 **for와 range()**를 써요. range(시작, 끝)에서 **끝 값은 포함되지 않아요.**",
+          "code": "for i in range(1, 4):\n    print(i)   # 1, 2, 3",
+          "id": "u03-l4-e1"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "for i in range(3):\n    print(i)",
+          "choices": [
+            "1\n2\n3",
+            "0\n1\n2",
+            "0\n1\n2\n3",
+            "3"
+          ],
+          "answer": 1,
+          "explain": "range(3)은 0부터 시작해 3 직전까지예요.",
+          "id": "u03-l4-e2"
+        },
+        {
+          "type": "concept",
+          "title": "while, break, continue",
+          "body": "조건이 참인 동안 반복할 땐 **while**. **break**는 반복을 빠져나오고, **continue**는 이번 회차만 건너뛰어요.",
+          "id": "u03-l4-e3"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "total = 0\nfor n in range(1, 5):\n    total += n\nprint(total)",
+          "choices": [
+            "10",
+            "15",
+            "4",
+            "6"
+          ],
+          "answer": 0,
+          "explain": "1 + 2 + 3 + 4 = 10 (5는 포함되지 않아요)",
+          "id": "u03-l4-e4"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "for i in range(5):\n    if i == 3:\n        break\n    print(i)",
+          "choices": [
+            "0\n1\n2",
+            "0\n1\n2\n3",
+            "3\n4",
+            "0\n1\n2\n4"
+          ],
+          "answer": 0,
+          "explain": "i가 3이 되는 순간 break로 반복을 빠져나와요.",
+          "id": "u03-l4-e5"
+        },
+        {
+          "type": "order",
+          "prompt": "1부터 3까지 출력하는 while 문을 완성하세요.",
+          "lines": [
+            "n = 1",
+            "while n <= 3:",
+            "    print(n)",
+            "    n += 1"
+          ],
+          "mono": true,
+          "explain": "시작값 → 조건 → 출력 → 1 증가. n += 1이 없으면 무한 반복이에요.",
+          "id": "u03-l4-e6"
+        }
+      ],
+      "source": [
+        "3-4"
+      ]
+    },
+    {
+      "id": "u03-l5",
+      "title": "함수",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "def",
+          "body": "**def**로 자주 쓰는 처리를 묶어 이름을 붙여요. 매개변수로 값을 받고 **return**으로 결과를 돌려줘요.",
+          "code": "def double(x):\n    return x * 2\n\nprint(double(5))  # 10",
+          "id": "u03-l5-e1"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "def add(a, b):\n    return a + b\n\nprint(add(2, 3) * 2)",
+          "choices": [
+            "5",
+            "10",
+            "7",
+            "232"
+          ],
+          "answer": 1,
+          "explain": "add(2, 3)은 5를 돌려주고, 5 * 2 = 10이에요.",
+          "id": "u03-l5-e2"
+        },
+        {
+          "type": "fill",
+          "prompt": "결과 값을 돌려주도록 빈칸을 채우세요.",
+          "code": "def square(n):\n    ___ n * n",
+          "tiles": [
+            "return",
+            "print",
+            "def",
+            "break"
+          ],
+          "answer": [
+            "return"
+          ],
+          "explain": "return 뒤의 값이 함수를 부른 곳으로 돌아가요.",
+          "id": "u03-l5-e3"
+        },
+        {
+          "type": "order",
+          "prompt": "등급을 돌려주는 함수를 완성하세요.",
+          "lines": [
+            "def grade(score):",
+            "    if score >= 90:",
+            "        return \"A\"",
+            "    else:",
+            "        return \"B\""
+          ],
+          "mono": true,
+          "explain": "def 다음 줄부터 들여쓰기 한 칸, if/else 안은 두 칸이에요.",
+          "id": "u03-l5-e4"
+        },
+        {
+          "type": "concept",
+          "title": "게임 개발비는 얼마나 드나요? (1편)",
+          "body": "개발비의 대부분은 **인건비**예요. '인원 × 기간 × 1인당 월 비용'으로 대략 추산할 수 있어서, 규모가 클수록 기간 관리가 중요해요.",
+          "variant": "column",
+          "id": "u03-l5-e5"
+        },
+        {
+          "type": "mcq",
+          "prompt": "5명이 10개월 동안, 1인당 월 400만 원이면 인건비는?",
+          "choices": [
+            "2,000만 원",
+            "4억 원",
+            "2억 원",
+            "5,000만 원"
+          ],
+          "answer": 2,
+          "explain": "5 × 10 × 400만 원 = 2억 원",
+          "id": "u03-l5-e6"
+        }
+      ],
+      "source": [
+        "3-5",
+        "COLUMN"
+      ]
+    },
+    {
+      "id": "u03-l6",
+      "title": "단원 평가",
+      "kind": "quiz",
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "list(range(1, 5))의 결과는?",
+          "choices": [
+            "[1, 2, 3, 4, 5]",
+            "[1, 2, 3, 4]",
+            "[0, 1, 2, 3, 4]",
+            "[2, 3, 4, 5]"
+          ],
+          "answer": 1,
+          "explain": "range의 끝 값은 포함되지 않습니다.",
+          "id": "u03-l6-e1"
+        },
+        {
+          "type": "mcq",
+          "prompt": "items = [\"검\", \"방패\", \"포션\"] 일 때 items[-1]은?",
+          "choices": [
+            "검",
+            "방패",
+            "포션",
+            "오류"
+          ],
+          "answer": 2,
+          "explain": "-1은 마지막 요소를 뜻합니다.",
+          "id": "u03-l6-e2"
+        },
+        {
+          "type": "mcq",
+          "prompt": "함수가 결과 값을 돌려줄 때 쓰는 키워드는?",
+          "choices": [
+            "def",
+            "print",
+            "return",
+            "break"
+          ],
+          "answer": 2,
+          "explain": "return 뒤의 값이 호출한 곳으로 돌아갑니다.",
+          "id": "u03-l6-e3"
+        }
+      ],
+      "source": [
+        "확인 퀴즈"
+      ],
+      "mixFromUnit": 2
+    }
+  ]
+}

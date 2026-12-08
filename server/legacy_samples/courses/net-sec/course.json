@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 2,
+  "courseId": "net-sec",
+  "version": "ecbf1815e3",
+  "title": "네트워크 보안",
+  "icon": "🔥",
+  "units": [
+    {
+      "id": "u01",
+      "number": 1,
+      "title": "보안 장비와 네트워크 설계",
+      "bonus": false,
+      "goal": "방화벽 규칙을 읽고, IDS/IPS·DMZ·VPN의 역할을 설명할 수 있다.",
+      "summary": "필요한 것만 허용하고 나머지는 차단. 공개 서버는 DMZ에, 원격 접속은 VPN으로.",
+      "color": "#00CD9C",
+      "version": "379f79b2bb",
+      "lessons": [
+        {
+          "id": "u01-l1",
+          "title": "방화벽과 IDS·IPS",
+          "kind": "lesson",
+          "exerciseCount": 5
+        },
+        {
+          "id": "u01-l2",
+          "title": "DMZ와 VPN",
+          "kind": "lesson",
+          "exerciseCount": 5
+        },
+        {
+          "id": "u01-l3",
+          "title": "단원 평가",
+          "kind": "quiz",
+          "exerciseCount": 5
+        }
+      ]
+    },
+    {
+      "id": "u02",
+      "number": 2,
+      "title": "네트워크 공격의 원리와 대응",
+      "bonus": false,
+      "goal": "DoS·DDoS, 스니핑, 스푸핑의 원리를 이해하고 로그에서 징후를 찾아 대응책을 고를 수 있다.",
+      "summary": "가용성 공격엔 필터링·요청 제한, 엿보기엔 암호화, 속이기엔 검증.",
+      "color": "#2B70C9",
+      "version": "c1e615d8bb",
+      "lessons": [
+        {
+          "id": "u02-l1",
+          "title": "서비스 거부 공격",
+          "kind": "lesson",
+          "exerciseCount": 5
+        },
+        {
+          "id": "u02-l2",
+          "title": "스니핑과 스푸핑",
+          "kind": "lesson",
+          "exerciseCount": 5
+        },
+        {
+          "id": "u02-l3",
+          "title": "단원 평가",
+          "kind": "quiz",
+          "exerciseCount": 5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "clipCount": 55,
+  "voices": {
+    "narrator": {
+      "label": "내레이터",
+      "gender": "여",
+      "age": "30대",
+      "desc": "차분하고 또렷한 해설. 이야기의 장면 설명",
+      "browser": {
+        "pitch": 0.95,
+        "rate": 1.0
+      }
+    },
+    "host_f": {
+      "label": "여성 진행자",
+      "gender": "여",
+      "age": "20~30대",
+      "desc": "밝고 경쾌한 라디오 진행자",
+      "browser": {
+        "pitch": 1.15,
+        "rate": 1.08
+      }
+    },
+    "host_m": {
+      "label": "남성 진행자",
+      "gender": "남",
+      "age": "30대",
+      "desc": "부드럽고 안정적인 진행자·강사",
+      "browser": {
+        "pitch": 1.0,
+        "rate": 1.02
+      }
+    },
+    "expert_m": {
+      "label": "중년 남성 전문가",
+      "gender": "남",
+      "age": "40~50대",
+      "desc": "신뢰감 있는 연구원·기자·선배",
+      "browser": {
+        "pitch": 0.8,
+        "rate": 0.98
+      }
+    },
+    "expert_f": {
+      "label": "여성 전문가",
+      "gender": "여",
+      "age": "30~40대",
+      "desc": "똑 부러지는 선배·강사",
+      "browser": {
+        "pitch": 1.05,
+        "rate": 1.05
+      }
+    },
+    "young_m": {
+      "label": "20대 남성",
+      "gender": "남",
+      "age": "20대",
+      "desc": "활기찬 신입·학생·청취자",
+      "browser": {
+        "pitch": 1.12,
+        "rate": 1.1
+      }
+    },
+    "young_f": {
+      "label": "20대 여성",
+      "gender": "여",
+      "age": "20대",
+      "desc": "밝은 신입·학생",
+      "browser": {
+        "pitch": 1.28,
+        "rate": 1.1
+      }
+    },
+    "child": {
+      "label": "어린이",
+      "gender": "여",
+      "age": "10대 초반",
+      "desc": "귀여운 초등·중학생",
+      "browser": {
+        "pitch": 1.5,
+        "rate": 1.08
+      }
+    }
+  }
+}

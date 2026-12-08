@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 2,
+  "courseId": "cpp",
+  "unitId": "u01",
+  "version": "ab22062ac3",
+  "title": "출력과 변수",
+  "lessons": [
+    {
+      "id": "u01-l1",
+      "title": "첫 C++ 프로그램",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "C++ 프로그램의 뼈대",
+          "body": "C++ 프로그램은 **main 함수**에서 시작해요. `std::cout`과 `<<`로 화면에 출력하고, 문장 끝에는 **세미콜론(;)**을 붙여요.",
+          "code": "#include <iostream>\n\nint main() {\n    std::cout << \"Hello, C++!\" << std::endl;\n    return 0;\n}",
+          "id": "u01-l1-e1"
+        },
+        {
+          "type": "order",
+          "prompt": "Hello 프로그램을 순서대로 배열하세요.",
+          "lines": [
+            "#include <iostream>",
+            "int main() {",
+            "    std::cout << \"Hello\";",
+            "    return 0;",
+            "}"
+          ],
+          "mono": true,
+          "explain": "헤더 포함 → main 시작 → 출력 → 종료 값 반환 → 닫기",
+          "id": "u01-l1-e2"
+        },
+        {
+          "type": "fill",
+          "prompt": "화면에 출력하세요.",
+          "code": "std::___ << \"안녕\" << std::endl;",
+          "tiles": [
+            "cout",
+            "cin",
+            "print",
+            "printf"
+          ],
+          "answer": [
+            "cout"
+          ],
+          "explain": "출력은 cout(console output), 입력은 cin이에요.",
+          "id": "u01-l1-e3"
+        },
+        {
+          "type": "ox",
+          "prompt": "C++에서 문장 끝의 세미콜론(;)은 생략해도 된다.",
+          "answer": false,
+          "explain": "세미콜론이 빠지면 컴파일 오류가 나요.",
+          "id": "u01-l1-e4"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "std::cout << 3 + 4 * 2;",
+          "choices": [
+            "14",
+            "11",
+            "3+4*2",
+            "오류"
+          ],
+          "answer": 1,
+          "explain": "곱셈이 먼저예요. 4 × 2 = 8, 3 + 8 = 11",
+          "lang": "cpp",
+          "id": "u01-l1-e5"
+        }
+      ]
+    },
+    {
+      "id": "u01-l2",
+      "title": "변수와 자료형",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "변수 선언",
+          "body": "C++는 변수를 만들 때 **자료형을 먼저** 써요.",
+          "code": "int age = 20;          // 정수\ndouble pi = 3.14;      // 실수\nchar grade = 'A';      // 문자 하나\nbool ok = true;        // 참/거짓\nstd::string name = \"Kim\";",
+          "id": "u01-l2-e1"
+        },
+        {
+          "type": "mcq",
+          "prompt": "실수 3.14를 담기에 알맞은 자료형은?",
+          "choices": [
+            "int",
+            "double",
+            "char",
+            "bool"
+          ],
+          "answer": 1,
+          "explain": "소수점이 있는 수는 double(또는 float)이에요.",
+          "id": "u01-l2-e2"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "int a = 7;\nint b = 2;\nstd::cout << a / b;",
+          "choices": [
+            "3.5",
+            "3",
+            "4",
+            "오류"
+          ],
+          "answer": 1,
+          "explain": "정수끼리 나누면 소수점 아래가 버려져요.",
+          "lang": "cpp",
+          "id": "u01-l2-e3"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "int a = 7;\nint b = 2;\nstd::cout << a % b;",
+          "choices": [
+            "1",
+            "3",
+            "3.5",
+            "0"
+          ],
+          "answer": 0,
+          "explain": "%는 나머지예요. 7 ÷ 2 = 3 … 1",
+          "lang": "cpp",
+          "id": "u01-l2-e4"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "double x = 7;\nstd::cout << x / 2;",
+          "choices": [
+            "3",
+            "3.5",
+            "4",
+            "오류"
+          ],
+          "answer": 1,
+          "explain": "한쪽이 실수(double)면 결과도 실수예요.",
+          "lang": "cpp",
+          "id": "u01-l2-e5"
+        }
+      ]
+    },
+    {
+      "id": "u01-l3",
+      "title": "C++는 어떻게 태어났을까",
+      "kind": "lecture",
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "C++ 이름의 `++`가 뜻하는 것은?",
+          "choices": [
+            "값을 1 늘리는 증가 연산자",
+            "두 번 더하기",
+            "주석 기호",
+            "버전 번호 2"
+          ],
+          "answer": 0,
+          "explain": "'C에서 한 단계 발전했다'는 뜻을 담은 이름이에요.",
+          "id": "u01-l3-e1"
+        }
+      ],
+      "slides": [
+        {
+          "icon": "🏢",
+          "title": "벨 연구소의 한 연구원",
+          "body": "1979년, 벨 연구소의 **비야네 스트롭스트룹**은 C 언어에 '클래스'를 더하는 연구를 시작했어요. 처음 이름은 **'C with Classes'** 였어요.",
+          "voice": "host_m",
+          "clip": "a2a4bedc9edc7f97"
+        },
+        {
+          "icon": "➕",
+          "title": "왜 하필 ++ 일까?",
+          "body": "1983년에 **C++** 라는 이름이 붙었어요. `++`는 값을 1 늘리는 증가 연산자예요. 'C에서 한 단계 발전한 언어'라는 재치 있는 이름이죠.",
+          "code": "int version = 1;\nversion++;   // 2가 됨",
+          "voice": "host_m",
+          "clip": "998afe5095803a40"
+        },
+        {
+          "icon": "🎮",
+          "title": "어디에 쓰일까?",
+          "body": "C++는 **빠른 속도**가 필요한 곳에서 많이 쓰여요. 게임 엔진, 웹 브라우저, 운영체제의 일부, 금융 거래 시스템 등이 대표적이에요.",
+          "voice": "host_m",
+          "clip": "65116e5cee4d38b4"
+        },
+        {
+          "icon": "📚",
+          "title": "계속 발전하는 언어",
+          "body": "C++는 국제 표준으로 관리돼요. **C++98** 이후 **C++11, 14, 17, 20, 23** 처럼 몇 년마다 새 기능이 더해지고 있어요. 오래됐지만 지금도 현역이에요!",
+          "voice": "host_m",
+          "clip": "2f45dc5c10660f61"
+        }
+      ],
+      "voice": "host_m",
+      "teacher": {
+        "name": "강 강사",
+        "icon": "👨‍🏫"
+      }
+    },
+    {
+      "id": "u01-l4",
+      "title": "단원 평가",
+      "kind": "quiz",
+      "exercises": [],
+      "source": [
+        "단원 종합"
+      ],
+      "mixFromUnit": 5
+    }
+  ]
+}

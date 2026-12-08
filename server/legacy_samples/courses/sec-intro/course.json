@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "courseId": "sec-intro",
+  "version": "f2e75afc25",
+  "title": "정보보안 개론",
+  "icon": "🛡️",
+  "units": [
+    {
+      "id": "u01",
+      "number": 1,
+      "title": "정보보안의 목표와 기본 용어",
+      "bonus": false,
+      "goal": "CIA 3요소와 자산·위협·취약점·위험의 관계를 설명할 수 있다.",
+      "summary": "보안 = 기밀성·무결성·가용성 지키기. 위험은 위협이 취약점을 통해 자산에 주는 피해 가능성.",
+      "color": "#58CC02",
+      "version": "9897e5ca22",
+      "lessons": [
+        {
+          "id": "u01-l1",
+          "title": "CIA 3요소",
+          "kind": "lesson",
+          "exerciseCount": 6
+        },
+        {
+          "id": "u01-l2",
+          "title": "위협·취약점·위험",
+          "kind": "lesson",
+          "exerciseCount": 6
+        },
+        {
+          "id": "u01-l3",
+          "title": "보안관제센터 첫 출근",
+          "kind": "story",
+          "exerciseCount": 1,
+          "mediaSize": 9
+        },
+        {
+          "id": "u01-l4",
+          "title": "단원 평가",
+          "kind": "quiz",
+          "exerciseCount": 5
+        }
+      ]
+    },
+    {
+      "id": "u02",
+      "number": 2,
+      "title": "인증·인가와 보안 통제",
+      "bonus": false,
+      "goal": "인증과 인가를 구분하고, 보안 통제의 종류와 심층 방어·최소 권한 원칙을 설명할 수 있다.",
+      "summary": "인증 = 누구인가, 인가 = 무엇을 할 수 있나. 보안은 여러 겹으로, 권한은 꼭 필요한 만큼만.",
+      "color": "#1CB0F6",
+      "version": "bdc167cb4f",
+      "lessons": [
+        {
+          "id": "u02-l1",
+          "title": "인증과 인가",
+          "kind": "lesson",
+          "exerciseCount": 5
+        },
+        {
+          "id": "u02-l2",
+          "title": "보안 라디오 — 다중 인증 특집",
+          "kind": "radio",
+          "exerciseCount": 2,
+          "mediaSize": 13
+        },
+        {
+          "id": "u02-l3",
+          "title": "보안 통제와 보안 원칙",
+          "kind": "lesson",
+          "exerciseCount": 7
+        },
+        {
+          "id": "u02-l4",
+          "title": "단원 평가",
+          "kind": "quiz",
+          "exerciseCount": 5
+        }
+      ]
+    }
+  ]
+}

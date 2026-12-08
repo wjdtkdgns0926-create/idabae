@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 2,
+  "courseId": "python",
+  "unitId": "u10",
+  "version": "449cd79539",
+  "title": "Pygame 사용법",
+  "lessons": [
+    {
+      "id": "u10-l1",
+      "title": "설치와 기본 구조",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "Pygame 설치",
+          "body": "명령 프롬프트에서 **pip install pygame**으로 설치해요. import pygame이 오류 없이 되면 준비 완료!",
+          "id": "u10-l1-e1"
+        },
+        {
+          "type": "fill",
+          "prompt": "Pygame을 설치하는 명령을 완성하세요.",
+          "code": "___ install pygame",
+          "tiles": [
+            "pip",
+            "python",
+            "import",
+            "get"
+          ],
+          "answer": [
+            "pip"
+          ],
+          "explain": "pip는 파이썬 패키지 설치 도구예요.",
+          "id": "u10-l1-e2"
+        },
+        {
+          "type": "concept",
+          "title": "Pygame 시스템",
+          "body": "**pygame.init()** → **display.set_mode()**로 화면 생성 → 무한 루프 안에서 이벤트 처리·그리기·**display.update()** 반복. **Clock.tick(fps)**로 초당 프레임 수를 고정해요.",
+          "id": "u10-l1-e3"
+        },
+        {
+          "type": "order",
+          "prompt": "Pygame 기본 구조를 순서대로 배열하세요.",
+          "lines": [
+            "pygame.init()",
+            "screen = pygame.display.set_mode((480, 320))",
+            "while True:",
+            "    screen.fill((0, 0, 0))",
+            "    pygame.display.update()",
+            "    clock.tick(30)"
+          ],
+          "mono": true,
+          "explain": "초기화 → 화면 생성 → 반복(지우고 그리기 → 화면 반영 → 프레임 고정)",
+          "id": "u10-l1-e4"
+        }
+      ],
+      "source": [
+        "10-1",
+        "10-2"
+      ]
+    },
+    {
+      "id": "u10-l2",
+      "title": "이미지와 도형",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "이미지 그리기",
+          "body": "**pygame.image.load()**로 이미지를 읽고 **screen.blit(이미지, (x, y))**로 그려요. transform 모듈로 회전·확대할 수 있어요.",
+          "id": "u10-l2-e1"
+        },
+        {
+          "type": "fill",
+          "prompt": "이미지를 (100, 50)에 그리세요.",
+          "code": "screen.___(img, (100, 50))",
+          "tiles": [
+            "blit",
+            "draw",
+            "show",
+            "paint"
+          ],
+          "answer": [
+            "blit"
+          ],
+          "explain": "Pygame에서 이미지를 화면에 그리는 함수는 blit이에요.",
+          "id": "u10-l2-e2"
+        },
+        {
+          "type": "concept",
+          "title": "도형 그리기",
+          "body": "**pygame.draw.rect(), circle(), line(), polygon()**으로 도형을 그려요. 색은 **(R, G, B) 튜플**로 지정해요.",
+          "id": "u10-l2-e3"
+        },
+        {
+          "type": "mcq",
+          "prompt": "노란색에 가장 가까운 값은?",
+          "choices": [
+            "(255, 255, 0)",
+            "(0, 0, 255)",
+            "(255, 0, 255)",
+            "(0, 0, 0)"
+          ],
+          "answer": 0,
+          "explain": "빨강 + 초록 = 노랑이에요.",
+          "id": "u10-l2-e4"
+        }
+      ],
+      "source": [
+        "10-3",
+        "10-4"
+      ]
+    },
+    {
+      "id": "u10-l3",
+      "title": "입력과 사운드",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "키 입력",
+          "body": "**pygame.key.get_pressed()**는 지금 눌린 키 상태를 한 번에 돌려줘서 연속 이동에 좋아요. **KEYDOWN 이벤트**는 '누른 순간' 한 번만 처리할 때 써요.",
+          "id": "u10-l3-e1"
+        },
+        {
+          "type": "mcq",
+          "prompt": "점프처럼 '누른 순간 한 번'만 처리하려면?",
+          "choices": [
+            "get_pressed()",
+            "KEYDOWN 이벤트",
+            "mouse.get_pos()",
+            "clock.tick()"
+          ],
+          "answer": 1,
+          "explain": "KEYDOWN은 누른 순간에 한 번만 발생해요.",
+          "id": "u10-l3-e2"
+        },
+        {
+          "type": "concept",
+          "title": "마우스 입력",
+          "body": "**pygame.mouse.get_pos()**로 위치, get_pressed()로 버튼 상태를 얻고, **MOUSEBUTTONDOWN** 이벤트로 클릭 순간을 감지해요.",
+          "id": "u10-l3-e3"
+        },
+        {
+          "type": "fill",
+          "prompt": "마우스 위치를 얻으세요.",
+          "code": "mx, my = pygame.mouse.___()",
+          "tiles": [
+            "get_pos",
+            "get_pressed",
+            "position",
+            "pos"
+          ],
+          "answer": [
+            "get_pos"
+          ],
+          "explain": "get_pos()는 (x, y) 튜플을 돌려줘요.",
+          "id": "u10-l3-e4"
+        },
+        {
+          "type": "concept",
+          "title": "사운드",
+          "body": "효과음은 **pygame.mixer.Sound(파일).play()**, 배경음악은 **pygame.mixer.music.load(파일)** 후 **play(-1)**로 무한 반복해요.",
+          "id": "u10-l3-e5"
+        },
+        {
+          "type": "mcq",
+          "prompt": "배경음악을 무한 반복하려면?",
+          "choices": [
+            "music.play(0)",
+            "music.play(-1)",
+            "music.loop()",
+            "Sound.play(99)"
+          ],
+          "answer": 1,
+          "explain": "play(-1)은 무한 반복이에요.",
+          "id": "u10-l3-e6"
+        },
+        {
+          "type": "concept",
+          "title": "Pygame 한국어 사용하기",
+          "body": "Pygame 기본 글꼴에는 한글이 없어 네모로 깨져요. **pygame.font.SysFont(\"malgungothic\", 크기)**처럼 한글 글꼴을 지정하거나 TTF 파일을 불러와요.",
+          "variant": "column",
+          "id": "u10-l3-e7"
+        }
+      ],
+      "source": [
+        "10-5",
+        "10-6",
+        "10-7",
+        "COLUMN"
+      ]
+    },
+    {
+      "id": "u10-l4",
+      "title": "단원 평가",
+      "kind": "quiz",
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "Pygame에서 그린 내용을 실제 화면에 반영하는 함수는?",
+          "choices": [
+            "screen.fill()",
+            "pygame.display.update()",
+            "clock.tick()",
+            "pygame.init()"
+          ],
+          "answer": 1,
+          "explain": "update()(또는 flip())를 호출해야 화면이 바뀝니다.",
+          "id": "u10-l4-e1"
+        },
+        {
+          "type": "mcq",
+          "prompt": "방향키를 누르고 있는 동안 계속 움직이게 하려면?",
+          "choices": [
+            "KEYDOWN 이벤트만 사용",
+            "pygame.key.get_pressed() 사용",
+            "mixer 사용",
+            "mouse.get_pos() 사용"
+          ],
+          "answer": 1,
+          "explain": "get_pressed()는 매 프레임 현재 눌림 상태를 알려 줍니다.",
+          "id": "u10-l4-e2"
+        },
+        {
+          "type": "mcq",
+          "prompt": "Pygame에서 한글이 네모로 깨지는 주된 이유는?",
+          "choices": [
+            "파이썬 버전 문제",
+            "기본 글꼴에 한글이 없어서",
+            "화면 크기가 작아서",
+            "fps가 낮아서"
+          ],
+          "answer": 1,
+          "explain": "한글을 지원하는 글꼴을 지정해야 합니다.",
+          "id": "u10-l4-e3"
+        }
+      ],
+      "source": [
+        "확인 퀴즈"
+      ],
+      "mixFromUnit": 2
+    }
+  ]
+}

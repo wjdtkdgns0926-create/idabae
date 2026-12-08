@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 2,
+  "courseId": "comp-arch",
+  "version": "cad40c0898",
+  "title": "컴퓨터 구조",
+  "icon": "🖥️",
+  "units": [
+    {
+      "id": "u01",
+      "number": 1,
+      "title": "컴퓨터의 구성 요소",
+      "bonus": false,
+      "goal": "CPU·메모리·저장장치의 역할과 기억장치 계층, 명령어 처리 과정을 설명할 수 있다.",
+      "summary": "CPU는 두뇌, RAM은 작업대, SSD는 창고. CPU는 인출→해독→실행을 반복한다.",
+      "color": "#CE82FF",
+      "version": "06383d50ee",
+      "lessons": [
+        {
+          "id": "u01-l1",
+          "title": "CPU·메모리·저장장치",
+          "kind": "lesson",
+          "exerciseCount": 5
+        },
+        {
+          "id": "u01-l2",
+          "title": "프로그램이 실행되는 과정",
+          "kind": "lesson",
+          "exerciseCount": 5
+        },
+        {
+          "id": "u01-l3",
+          "title": "단원 평가",
+          "kind": "quiz",
+          "exerciseCount": 5
+        }
+      ]
+    },
+    {
+      "id": "u02",
+      "number": 2,
+      "title": "데이터 표현",
+      "bonus": false,
+      "goal": "2진수·16진수와 문자 인코딩을 이해하고, 인코딩과 암호화를 구분할 수 있다.",
+      "summary": "8비트 = 1바이트(0~255). 16진수 한 자리 = 4비트. 인코딩은 암호화가 아니다.",
+      "color": "#FF9600",
+      "version": "7bec391600",
+      "lessons": [
+        {
+          "id": "u02-l1",
+          "title": "2진수와 16진수",
+          "kind": "lesson",
+          "exerciseCount": 6
+        },
+        {
+          "id": "u02-l2",
+          "title": "문자와 인코딩",
+          "kind": "lesson",
+          "exerciseCount": 5
+        },
+        {
+          "id": "u02-l3",
+          "title": "단원 평가",
+          "kind": "quiz",
+          "exerciseCount": 5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "courseId": "net-basics",
+  "unitId": "u02",
+  "version": "26d955c447",
+  "title": "TCP·UDP와 주요 프로토콜",
+  "lessons": [
+    {
+      "id": "u02-l1",
+      "title": "TCP와 UDP",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "TCP vs UDP",
+          "body": "**TCP**: 연결을 맺고 순서·도착을 확인하는 신뢰성 있는 전송 (웹, 이메일)\n**UDP**: 확인 없이 빠르게 보내는 전송 (실시간 영상, 게임, DNS 조회)",
+          "id": "u02-l1-e1"
+        },
+        {
+          "type": "concept",
+          "title": "3-way 핸드셰이크",
+          "body": "TCP는 통신 전에 세 번 주고받아 연결을 맺어요.\n① 클라이언트 → SYN\n② 서버 → SYN + ACK\n③ 클라이언트 → ACK",
+          "id": "u02-l1-e2"
+        },
+        {
+          "type": "order",
+          "prompt": "TCP 연결 수립 순서를 배열하세요.",
+          "lines": [
+            "SYN",
+            "SYN + ACK",
+            "ACK"
+          ],
+          "mono": false,
+          "explain": "요청 → 수락과 응답 → 확인 순서예요.",
+          "id": "u02-l1-e3"
+        },
+        {
+          "type": "mcq",
+          "prompt": "화상 통화처럼 약간의 손실보다 속도가 중요한 서비스에 알맞은 것은?",
+          "choices": [
+            "TCP",
+            "UDP",
+            "FTP",
+            "ARP"
+          ],
+          "answer": 1,
+          "explain": "UDP는 재전송을 기다리지 않아 지연이 적어요.",
+          "id": "u02-l1-e4"
+        },
+        {
+          "type": "ox",
+          "prompt": "UDP는 데이터가 도착했는지 확인 응답(ACK)을 받는다.",
+          "answer": false,
+          "explain": "확인 응답은 TCP의 특징이에요.",
+          "id": "u02-l1-e5"
+        }
+      ]
+    },
+    {
+      "id": "u02-l2",
+      "title": "DNS와 HTTP",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "DNS",
+          "body": "사람이 기억하기 쉬운 **도메인 이름**(example.com)을 **IP 주소**로 바꿔 주는 시스템이에요. 인터넷의 전화번호부예요.",
+          "id": "u02-l2-e1"
+        },
+        {
+          "type": "mcq",
+          "prompt": "브라우저에 주소를 입력했을 때 가장 먼저 필요한 일은?",
+          "choices": [
+            "도메인을 IP 주소로 바꾸기 (DNS 조회)",
+            "HTML 그리기",
+            "쿠키 삭제",
+            "파일 다운로드"
+          ],
+          "answer": 0,
+          "explain": "어디로 보낼지(IP)를 알아야 요청을 보낼 수 있어요.",
+          "id": "u02-l2-e2"
+        },
+        {
+          "type": "concept",
+          "title": "HTTP 요청과 응답",
+          "body": "브라우저가 **요청**(GET, POST 등)을 보내면 서버가 **상태 코드**와 함께 **응답**해요.\n200 성공 · 301/302 이동 · 401 인증 필요 · 403 권한 없음 · 404 없음 · 500 서버 오류",
+          "id": "u02-l2-e3"
+        },
+        {
+          "type": "mcq",
+          "prompt": "로그인은 했지만 권한이 없는 페이지에 들어갔을 때 흔히 받는 상태 코드는?",
+          "choices": [
+            "200",
+            "403",
+            "404",
+            "500"
+          ],
+          "answer": 1,
+          "explain": "403 Forbidden은 '누군지는 알지만 허락되지 않음'이에요.",
+          "id": "u02-l2-e4"
+        },
+        {
+          "type": "ox",
+          "prompt": "HTTPS는 HTTP 통신을 TLS로 암호화한 것이다.",
+          "answer": true,
+          "explain": "그래서 중간에서 내용을 엿보거나 바꾸기 어려워요.",
+          "id": "u02-l2-e5"
+        }
+      ]
+    },
+    {
+      "id": "u02-l3",
+      "title": "주소창에 입력하고 화면이 뜨기까지",
+      "kind": "lecture",
+      "exercises": [
+        {
+          "type": "order",
+          "prompt": "웹 페이지가 뜨기까지의 순서를 배열하세요.",
+          "lines": [
+            "DNS로 IP 찾기",
+            "TCP 연결 맺기",
+            "TLS로 암호화 준비",
+            "HTTP 요청과 응답",
+            "화면 그리기"
+          ],
+          "mono": false,
+          "explain": "주소 찾기 → 연결 → 암호화 → 요청·응답 → 화면",
+          "id": "u02-l3-e1"
+        }
+      ],
+      "slides": [
+        {
+          "icon": "⌨️",
+          "title": "여행의 시작",
+          "body": "브라우저 주소창에 **www.example.com** 을 입력하고 Enter! 이 짧은 순간에 어떤 일이 일어나는지 다섯 장면으로 따라가 볼게요.",
+          "voice": "expert_f",
+          "clip": "bef3011ea5f6c98a"
+        },
+        {
+          "icon": "📖",
+          "title": "① 주소 찾기 (DNS)",
+          "body": "컴퓨터는 이름이 아니라 **IP 주소**로 통신해요. 그래서 먼저 DNS에 '이 이름의 IP가 뭐예요?' 하고 물어봐요. 전화번호부에서 번호를 찾는 단계예요.",
+          "voice": "expert_f",
+          "clip": "3a19756637d3600e"
+        },
+        {
+          "icon": "🤝",
+          "title": "② 연결 맺기 (TCP)",
+          "body": "IP를 알았으면 서버와 **3-way 핸드셰이크**로 연결을 맺어요. SYN → SYN+ACK → ACK, 세 번의 인사예요.",
+          "voice": "expert_f",
+          "clip": "e76c44bd82e28e12"
+        },
+        {
+          "icon": "🔐",
+          "title": "③ 암호화 준비 (TLS)",
+          "body": "HTTPS라면 서버가 **인증서**를 보내고, 브라우저가 검증한 뒤 이번 대화에 쓸 **대칭키**를 안전하게 나눠 가져요. 주소창의 자물쇠가 이 단계의 결과예요.",
+          "voice": "expert_f",
+          "clip": "32087de9f2c32fcf"
+        },
+        {
+          "icon": "📨",
+          "title": "④ 요청과 응답 (HTTP)",
+          "body": "브라우저가 'GET /' 요청을 보내면 서버가 **상태 코드 200**과 함께 HTML을 보내 줘요. 이어서 이미지·CSS·스크립트도 하나씩 요청해요.",
+          "voice": "expert_f",
+          "clip": "38aa6bf1a3f0e8ef"
+        },
+        {
+          "icon": "🖼️",
+          "title": "⑤ 화면 그리기",
+          "body": "브라우저가 HTML 구조를 읽고, CSS로 모양을 입히고, 스크립트를 실행해 화면을 완성해요. 이 모든 게 보통 1초도 안 걸려요!",
+          "voice": "expert_f",
+          "clip": "1dd737177fae576d"
+        }
+      ],
+      "voice": "expert_f",
+      "teacher": {
+        "name": "윤 강사",
+        "icon": "👩‍🏫"
+      }
+    },
+    {
+      "id": "u02-l4",
+      "title": "단원 평가",
+      "kind": "quiz",
+      "exercises": [],
+      "source": [
+        "단원 종합"
+      ],
+      "mixFromUnit": 5
+    }
+  ]
+}

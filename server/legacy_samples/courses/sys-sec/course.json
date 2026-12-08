@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "courseId": "sys-sec",
+  "version": "9cbc0ed8d8",
+  "title": "시스템 보안",
+  "icon": "🖧",
+  "units": [
+    {
+      "id": "u01",
+      "number": 1,
+      "title": "계정과 로그",
+      "bonus": false,
+      "goal": "계정 파일에서 위험한 설정을 찾고, 인증 로그로 침입 흔적을 찾아 차단할 수 있다.",
+      "summary": "UID 0은 관리자. 실패가 쌓인 뒤의 성공은 위험 신호. 로그는 지우지 말고 분석.",
+      "color": "#FFC800",
+      "version": "dc6c339812",
+      "lessons": [
+        {
+          "id": "u01-l1",
+          "title": "계정 관리",
+          "kind": "lesson",
+          "exerciseCount": 5
+        },
+        {
+          "id": "u01-l2",
+          "title": "로그로 침입 흔적 찾기",
+          "kind": "lesson",
+          "exerciseCount": 5
+        },
+        {
+          "id": "u01-l3",
+          "title": "접근 통제 모델",
+          "kind": "lesson",
+          "exerciseCount": 6
+        },
+        {
+          "id": "u01-l4",
+          "title": "단원 평가",
+          "kind": "quiz",
+          "exerciseCount": 5
+        }
+      ]
+    },
+    {
+      "id": "u02",
+      "number": 2,
+      "title": "서버 보안 점검 (모의 실습)",
+      "bonus": false,
+      "goal": "설정 파일 권한, 열린 서비스, 업데이트 상태를 점검하고 안전하게 조치할 수 있다.",
+      "summary": "먼저 확인하고 나중에 조치. 민감 파일은 640 이하, 안 쓰는 서비스는 끄고, 업데이트는 꾸준히.",
+      "color": "#A570FF",
+      "version": "80ad40da49",
+      "lessons": [
+        {
+          "id": "u02-l1",
+          "title": "설정 파일 점검",
+          "kind": "lesson",
+          "exerciseCount": 4
+        },
+        {
+          "id": "u02-l2",
+          "title": "서비스와 업데이트",
+          "kind": "lesson",
+          "exerciseCount": 4
+        },
+        {
+          "id": "u02-l3",
+          "title": "단원 평가",
+          "kind": "quiz",
+          "exerciseCount": 5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 2,
+  "courseId": "python",
+  "unitId": "u05",
+  "version": "901a04c2e0",
+  "title": "CUI로 미니 게임 만들기",
+  "lessons": [
+    {
+      "id": "u05-l1",
+      "title": "CUI와 퀴즈 게임",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "CUI와 GUI",
+          "body": "**CUI**는 문자 입력·출력으로, **GUI**는 창·버튼·그림으로 조작해요. 로직을 먼저 CUI로 검증하면 GUI로 옮기기 쉬워요.",
+          "id": "u05-l1-e1"
+        },
+        {
+          "type": "mcq",
+          "prompt": "로직을 먼저 CUI로 만들어 보는 이유는?",
+          "choices": [
+            "CUI가 더 예뻐서",
+            "화면 걱정 없이 규칙을 검증하기 쉬워서",
+            "GUI는 파이썬에서 불가능해서",
+            "속도가 10배 빨라서"
+          ],
+          "answer": 1,
+          "explain": "화면 작업 없이 게임 규칙이 맞는지 먼저 확인할 수 있어요.",
+          "id": "u05-l1-e2"
+        },
+        {
+          "type": "concept",
+          "title": "퀴즈 게임 구조",
+          "body": "문제와 정답을 각각 **리스트에 같은 순서로** 넣고, 반복문으로 출제해 입력값과 비교해요. 입력은 **strip()**으로 앞뒤 공백을 지우고 비교하면 실수가 줄어요.",
+          "id": "u05-l1-e3"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "reply = \"  서울 \"\nprint(reply.strip() == \"서울\")",
+          "choices": [
+            "True",
+            "False",
+            "서울",
+            "오류"
+          ],
+          "answer": 0,
+          "explain": "strip()이 앞뒤 공백을 지워서 \"서울\"과 같아져요.",
+          "id": "u05-l1-e4"
+        },
+        {
+          "type": "order",
+          "prompt": "퀴즈 채점 반복문을 완성하세요.",
+          "lines": [
+            "for i in range(len(questions)):",
+            "    reply = input(questions[i])",
+            "    if reply.strip() == answers[i]:",
+            "        score += 1"
+          ],
+          "mono": true,
+          "explain": "문제 수만큼 반복 → 입력 → 비교 → 맞으면 점수 +1",
+          "id": "u05-l1-e5"
+        }
+      ],
+      "source": [
+        "5-1",
+        "5-2"
+      ]
+    },
+    {
+      "id": "u05-l2",
+      "title": "주사위 게임",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "주사위로 말 움직이기",
+          "body": "**random.randint(1, 6)**으로 주사위를 굴리고, 말의 위치 변수에 눈의 수를 더해요. 마지막 칸에 닿으면 골인!",
+          "code": "pos = 0\nwhile pos < 20:\n    pos += random.randint(1, 6)\nprint(\"골인!\")",
+          "id": "u05-l2-e1"
+        },
+        {
+          "type": "fill",
+          "prompt": "말 위치에 주사위 눈을 더하세요.",
+          "code": "pos ___ random.randint(1, 6)",
+          "tiles": [
+            "+=",
+            "=",
+            "==",
+            "-="
+          ],
+          "answer": [
+            "+="
+          ],
+          "explain": "+= 는 기존 값에 더해서 다시 저장해요.",
+          "id": "u05-l2-e2"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "pos = 17\ndice = 4\npos += dice\nif pos >= 20:\n    print(\"골인!\")\nelse:\n    print(pos)",
+          "choices": [
+            "21",
+            "골인!",
+            "17",
+            "20"
+          ],
+          "answer": 1,
+          "explain": "17 + 4 = 21, 20 이상이라 골인!이에요.",
+          "id": "u05-l2-e3"
+        }
+      ],
+      "source": [
+        "5-3"
+      ]
+    },
+    {
+      "id": "u05-l3",
+      "title": "사라진 알파벳",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "사라진 알파벳 게임",
+          "body": "A~Z 중 하나를 빼고 보여 준 뒤 빠진 것을 맞히는 게임이에요. **time.time()**으로 시작·종료 시각을 재서 '걸린 시간'을 점수로 써요.",
+          "id": "u05-l3-e1"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "letters = \"ABCDE\"\nprint(letters.replace(\"C\", \"\"))",
+          "choices": [
+            "ABDE",
+            "ABCDE",
+            "AB DE",
+            "C"
+          ],
+          "answer": 0,
+          "explain": "replace(\"C\", \"\")는 C를 빈 문자열로 바꿔요.",
+          "id": "u05-l3-e2"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "print(\"python\".upper())",
+          "choices": [
+            "python",
+            "Python",
+            "PYTHON",
+            "오류"
+          ],
+          "answer": 2,
+          "explain": "upper()는 모두 대문자로 바꿔요.",
+          "id": "u05-l3-e3"
+        },
+        {
+          "type": "order",
+          "prompt": "걸린 시간을 재는 코드를 완성하세요.",
+          "lines": [
+            "start = time.time()",
+            "guess = input(\"빠진 알파벳은? \")",
+            "elapsed = time.time() - start",
+            "print(f\"{elapsed:.1f}초\")"
+          ],
+          "mono": true,
+          "explain": "시작 시각 기록 → 입력 대기 → 종료 시각 - 시작 시각 → 출력",
+          "id": "u05-l3-e4"
+        },
+        {
+          "type": "concept",
+          "title": "게임 개발비는 얼마나 드나요? (2편)",
+          "body": "인건비 외에도 장비·소프트웨어 라이선스, 사운드·성우 외주, 마케팅, 서버 운영비가 들어요. 출시 이후 운영·업데이트 비용도 계획해야 해요.",
+          "variant": "column",
+          "id": "u05-l3-e5"
+        }
+      ],
+      "source": [
+        "5-4",
+        "COLUMN"
+      ]
+    },
+    {
+      "id": "u05-l4",
+      "title": "단원 평가",
+      "kind": "quiz",
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "버튼·창·그림으로 조작하는 화면 방식은?",
+          "choices": [
+            "CUI",
+            "GUI",
+            "CLI",
+            "API"
+          ],
+          "answer": 1,
+          "explain": "GUI는 Graphical User Interface의 약자입니다.",
+          "id": "u05-l4-e1"
+        },
+        {
+          "type": "mcq",
+          "prompt": "입력 문자열의 앞뒤 공백을 지우는 메서드는?",
+          "choices": [
+            "split()",
+            "strip()",
+            "upper()",
+            "replace()"
+          ],
+          "answer": 1,
+          "explain": "strip()은 양쪽 공백·줄바꿈을 제거합니다.",
+          "id": "u05-l4-e2"
+        },
+        {
+          "type": "mcq",
+          "prompt": "경과 시간을 재는 올바른 방법은?",
+          "choices": [
+            "time.sleep()을 두 번 호출",
+            "time.time() 값 두 개의 차이",
+            "random.random() 사용",
+            "calendar.month() 사용"
+          ],
+          "answer": 1,
+          "explain": "시작 시각과 끝 시각의 차이가 경과 시간입니다.",
+          "id": "u05-l4-e3"
+        }
+      ],
+      "source": [
+        "확인 퀴즈"
+      ],
+      "mixFromUnit": 2
+    }
+  ]
+}

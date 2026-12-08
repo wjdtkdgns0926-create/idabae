@@ -1,0 +1,668 @@
+# 정보보안 개론 — 정식 과정 원고 (과목 정보)
+# 이 파일과 units/*.yaml 을 고친 뒤  DB_만들기.bat  (또는 python tools/build_db.py) 를 실행하면 앱에 반영돼요.
+
+id: sec-intro
+title: 정보보안 개론
+icon: "🛡️"
+category: security
+level: 기초
+level_range: 기초 → 대학원 심화
+color: "#58CC02"
+prerequisites: []
+description: >-
+  정보보안기사(2027~2029 출제기준) 「정보보안 일반」 전 범위를 시험 수준까지, 그리고 각 유닛 끝의
+  '심화' 레슨에서 대학원 수업에서 읽는 논문·표준까지 다뤄요.
+
+# 아직 제작 중인 유닛 (과목 경로에 회색으로 보여요)
+planned:
+  - number: 3
+    part: "1부 기본 개념"
+    title: "공격의 큰 그림"
+    goal: "공격을 사회공학과 기술적 공격으로 나누고, 단계마다 어디서 막을 수 있는지 설명한다. (심화) 침입 킬체인과 ATT&CK 같은 공격 모델의 쓰임과 한계"
+  - number: 4
+    part: "1부 기본 개념"
+    title: "보안 설계 원칙"
+    goal: "최소 권한, 심층 방어, 제로 트러스트를 상황에 적용한다. (심화) Saltzer–Schroeder(1975) 설계 원칙 원문 읽기"
+  - number: 5
+    part: "2부 보안 요소 기술"
+    title: "식별과 인증 ①"
+    goal: "인증 요소, 패스워드 저장, OTP, 다중 인증의 원리를 설명한다. (심화) Morris–Thompson(1979), Bonneau(2012)의 패스워드 대체 평가 틀"
+  - number: 6
+    part: "2부 보안 요소 기술"
+    title: "식별과 인증 ②"
+    goal: "생체 인증 오류율, SSO와 커버로스, OAuth와 OIDC, FIDO를 비교한다. (심화) Needham–Schroeder 프로토콜과 BAN 논리"
+  - number: 7
+    part: "2부 보안 요소 기술"
+    title: "접근통제"
+    goal: "DAC, MAC, RBAC, ABAC와 접근통제 행렬을 설계 관점에서 비교한다. (심화) Lampson(1971) 접근 행렬, HRU 안전성 문제, Sandhu RBAC"
+  - number: 8
+    part: "2부 보안 요소 기술"
+    title: "보안 모델"
+    goal: "BLP, Biba, Clark–Wilson, 만리장성 모델의 규칙과 한계를 설명한다. (심화) 원 논문의 형식 정의와 정보 흐름 관점"
+  - number: 9
+    part: "3부 암호"
+    title: "암호학 첫걸음"
+    goal: "고전 암호, 케르크호프스 원리, 공격 모델을 설명한다. (심화) Shannon(1949)의 완전 비밀성과 안전성 정의"
+  - number: 10
+    part: "3부 암호"
+    title: "대칭키 암호"
+    goal: "블록 암호 구조와 운용 모드의 안전성 차이를 설명한다. (심화) IND-CPA, IND-CCA 안전성 개념"
+  - number: 11
+    part: "3부 암호"
+    title: "공개키 암호"
+    goal: "키 분배 문제와 DH, RSA, ECC의 원리를 계산으로 확인한다. (심화) Diffie–Hellman(1976), RSA(1978) 원 논문"
+  - number: 12
+    part: "3부 암호"
+    title: "해시·MAC·블록체인"
+    goal: "해시의 저항성, HMAC, 작업증명을 설명한다. (심화) 랜덤 오라클 모델과 Nakamoto(2008)"
+  - number: 13
+    part: "3부 암호"
+    title: "전자서명과 PKI"
+    goal: "서명 검증, 인증서 체계, 폐지 확인을 설명한다. (심화) 서명의 위조 불가능성(EUF-CMA) 정의"
+  - number: 14
+    part: "3부 암호"
+    title: "키 관리와 키 분배"
+    goal: "키 수명주기와 KDC, 커버로스의 키 분배를 설명한다. (심화) Dolev–Yao 공격자 모델과 프로토콜 검증"
+  - number: 15
+    part: "4부 지도와 동향"
+    title: "보안 분야 둘러보기"
+    goal: "시스템, 네트워크, 웹, 클라우드, 관리 분야의 핵심 질문을 안다."
+  - number: 16
+    part: "4부 지도와 동향"
+    title: "최신 보안 동향"
+    goal: "양자내성암호, 동형암호, AI 보안의 쟁점을 설명한다. (심화) Shor(1994), FIPS 203·204·205, Gentry(2009)"
+  - number: 17
+    part: "마무리"
+    title: "종합 평가"
+    goal: "출제기준 「정보보안 일반」 형식의 모의 평가와 심화 서술형 평가를 통과한다."
+
+# 근거 문헌 — 레슨의 refs: [키] 로 연결
+references:
+  exam2027:
+    authors: 한국방송통신전파진흥원
+    year: 2026
+    title: 정보보안기사 출제기준 (적용기간 2027.1.1~2029.12.31)
+    venue: 자격검정 출제기준
+  fips199:
+    authors: NIST
+    year: 2004
+    title: "FIPS PUB 199: Standards for Security Categorization of Federal Information and Information Systems"
+    venue: Federal Information Processing Standards
+    url: https://csrc.nist.gov/pubs/fips/199/final
+  parker1998:
+    authors: Donn B. Parker
+    year: 1998
+    title: "Fighting Computer Crime: A New Framework for Protecting Information"
+    venue: John Wiley & Sons
+    note: 파커 육각형(Parkerian Hexad) 제안
+  rmias2013:
+    authors: [Yulia Cherdantseva, Jeremy Hilton]
+    year: 2013
+    title: A Reference Model of Information Assurance & Security
+    venue: ARES 2013 (SecOnt Workshop), IEEE
+    url: https://users.cs.cf.ac.uk/Y.V.Cherdantseva/RMIAS.pdf
+  rmias2016:
+    authors: [Yulia Cherdantseva, Jeremy Hilton, Omer Rana, Wendy Ivins]
+    year: 2016
+    title: A multifaceted evaluation of the reference model of information assurance & security
+    venue: Computers & Security 63, 45–66
+    url: https://doi.org/10.1016/j.cose.2016.09.007
+  anderson-moore2006:
+    authors: [Ross Anderson, Tyler Moore]
+    year: 2006
+    title: The Economics of Information Security
+    venue: Science 314(5799), 610–613
+    url: https://doi.org/10.1126/science.1130992
+  herley2009:
+    authors: Cormac Herley
+    year: 2009
+    title: "So Long, And No Thanks for the Externalities: The Rational Rejection of Security Advice by Users"
+    venue: New Security Paradigms Workshop (NSPW), 133–144
+  iso31000:
+    authors: ISO
+    year: 2018
+    title: "ISO 31000:2018 Risk management — Guidelines"
+    venue: International Organization for Standardization
+  fair2025:
+    authors: FAIR Institute / The Open Group
+    year: 2025
+    title: Factor Analysis of Information Risk (FAIR) Standard v3.0 · Open FAIR (O-RT, O-RA)
+    venue: FAIR Institute
+  cox2008:
+    authors: Louis Anthony (Tony) Cox Jr.
+    year: 2008
+    title: What's Wrong with Risk Matrices?
+    venue: Risk Analysis 28(2), 497–512
+    url: https://doi.org/10.1111/j.1539-6924.2008.01030.x
+  stride1999:
+    authors: [Loren Kohnfelder, Praerit Garg]
+    year: 1999
+    title: The Threats to Our Products
+    venue: Microsoft Interface (사내 간행물)
+  schneier1999:
+    authors: Bruce Schneier
+    year: 1999
+    title: "Attack Trees: Modeling Security Threats"
+    venue: Dr. Dobb's Journal, December 1999
+    url: https://www.schneier.com/academic/archives/1999/12/attack_trees.html
+  mauw2005:
+    authors: [Sjouke Mauw, Martijn Oostdijk]
+    year: 2005
+    title: Foundations of Attack Trees
+    venue: ICISC 2005, LNCS 3935, 186–198
+    url: https://doi.org/10.1007/11734727_17
+  gordon-loeb2002:
+    authors: [Lawrence A. Gordon, Martin P. Loeb]
+    year: 2002
+    title: The Economics of Information Security Investment
+    venue: ACM Transactions on Information and System Security 5(4), 438–457
+  hausken2006:
+    authors: Kjell Hausken
+    year: 2006
+    title: "Returns to information security investment: The effect of alternative information security breach functions on optimal investment and sensitivity to vulnerability"
+    venue: Information Systems Frontiers 8(5)
+    url: https://doi.org/10.1007/s10796-006-9011-6
+  # ── 유닛 3: 공격의 큰 그림 ──
+  hutchins2011:
+    authors: [Eric M. Hutchins, Michael J. Cloppert, Rohan M. Amin]
+    year: 2011
+    title: Intelligence-Driven Computer Network Defense Informed by Analysis of Adversary Campaigns and Intrusion Kill Chains
+    venue: Leading Issues in Information Warfare & Security Research 1, Lockheed Martin
+    url: https://securityandtechnology.org/wp-content/uploads/2020/07/lm-white-paper-intel-driven-defense.pdf
+    note: 침입 킬체인 7단계와 방어 행동 매트릭스
+  strom2018:
+    authors: [Blake E. Strom, Andy Applebaum, Doug P. Miller, Kathryn C. Nickels, Adam G. Pennington, Cody B. Thomas]
+    year: 2018
+    title: "MITRE ATT&CK: Design and Philosophy"
+    venue: MITRE Product MP180360 (2020 개정)
+    url: https://www.mitre.org/news-insights/publication/mitre-attck-design-and-philosophy
+  diamond2013:
+    authors: [Sergio Caltagirone, Andrew Pendergast, Christopher Betz]
+    year: 2013
+    title: The Diamond Model of Intrusion Analysis
+    venue: Center for Cyber Intelligence Analysis and Threat Research, Technical Report (DTIC ADA586960)
+  dhamija2006:
+    authors: [Rachna Dhamija, J. D. Tygar, Marti Hearst]
+    year: 2006
+    title: Why Phishing Works
+    venue: Proc. ACM CHI 2006, 581–590
+    url: https://doi.org/10.1145/1124772.1124861
+  # ── 유닛 4: 보안 설계 원칙 ──
+  saltzer1975:
+    authors: [Jerome H. Saltzer, Michael D. Schroeder]
+    year: 1975
+    title: The Protection of Information in Computer Systems
+    venue: Proceedings of the IEEE 63(9), 1278–1308
+    url: https://web.mit.edu/Saltzer/www/publications/protection/
+  anderson1972:
+    authors: James P. Anderson
+    year: 1972
+    title: Computer Security Technology Planning Study
+    venue: ESD-TR-73-51, U.S. Air Force Electronic Systems Division
+    note: 참조 모니터 개념
+  sp800-207:
+    authors: [Scott Rose, Oliver Borchert, Stu Mitchell, Sean Connelly]
+    year: 2020
+    title: "NIST SP 800-207: Zero Trust Architecture"
+    venue: NIST Special Publication
+    url: https://doi.org/10.6028/NIST.SP.800-207
+  # ── 유닛 5: 식별과 인증 ① ──
+  morris1979:
+    authors: [Robert Morris, Ken Thompson]
+    year: 1979
+    title: "Password Security: A Case History"
+    venue: Communications of the ACM 22(11), 594–597
+    url: https://doi.org/10.1145/359168.359172
+  bonneau2012:
+    authors: [Joseph Bonneau, Cormac Herley, Paul C. van Oorschot, Frank Stajano]
+    year: 2012
+    title: "The Quest to Replace Passwords: A Framework for Comparative Evaluation of Web Authentication Schemes"
+    venue: IEEE Symposium on Security and Privacy 2012
+    url: https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-817.pdf
+  sp800-63b4:
+    authors: [David Temoshok, James L. Fenton, Yee-Yin Choong, Naomi Lefkovitz, Andrew Regenscheid, Ryan Galluzzo, Justin P. Richer]
+    year: 2025
+    title: "NIST SP 800-63B-4: Digital Identity Guidelines — Authentication and Authenticator Management"
+    venue: NIST Special Publication (2025년 7월 최종)
+    url: https://doi.org/10.6028/NIST.SP.800-63B-4
+  rfc4226:
+    authors: [D. M'Raihi, M. Bellare, F. Hoornaert, D. Naccache, O. Ranen]
+    year: 2005
+    title: "HOTP: An HMAC-Based One-Time Password Algorithm"
+    venue: IETF RFC 4226
+    url: https://www.rfc-editor.org/rfc/rfc4226
+  rfc6238:
+    authors: [D. M'Raihi, S. Machani, M. Pei, J. Rydell]
+    year: 2011
+    title: "TOTP: Time-Based One-Time Password Algorithm"
+    venue: IETF RFC 6238
+    url: https://www.rfc-editor.org/rfc/rfc6238
+  # ── 유닛 6: 식별과 인증 ② ──
+  needham1978:
+    authors: [Roger M. Needham, Michael D. Schroeder]
+    year: 1978
+    title: Using Encryption for Authentication in Large Networks of Computers
+    venue: Communications of the ACM 21(12), 993–999
+    url: https://doi.org/10.1145/359657.359659
+  denning1981:
+    authors: [Dorothy E. Denning, Giovanni Maria Sacco]
+    year: 1981
+    title: Timestamps in Key Distribution Protocols
+    venue: Communications of the ACM 24(8), 533–536
+  lowe1996:
+    authors: Gavin Lowe
+    year: 1996
+    title: Breaking and Fixing the Needham-Schroeder Public-Key Protocol Using FDR
+    venue: TACAS 1996, LNCS 1055, 147–166
+    url: https://doi.org/10.1007/3-540-61042-1_43
+  ban1990:
+    authors: [Michael Burrows, Martín Abadi, Roger Needham]
+    year: 1990
+    title: A Logic of Authentication
+    venue: ACM Transactions on Computer Systems 8(1), 18–36
+  rfc9700:
+    authors: [T. Lodderstedt, J. Bradley, A. Labunets, D. Fett]
+    year: 2025
+    title: Best Current Practice for OAuth 2.0 Security
+    venue: IETF RFC 9700 (BCP 240)
+    url: https://www.rfc-editor.org/rfc/rfc9700
+  # ── 유닛 7: 접근통제 ──
+  lampson1974:
+    authors: Butler W. Lampson
+    year: 1974
+    title: Protection
+    venue: ACM SIGOPS Operating Systems Review 8(1), 18–24 (원발표 1971)
+  hru1976:
+    authors: [Michael A. Harrison, Walter L. Ruzzo, Jeffrey D. Ullman]
+    year: 1976
+    title: Protection in Operating Systems
+    venue: Communications of the ACM 19(8), 461–471
+  sandhu1996:
+    authors: [Ravi S. Sandhu, Edward J. Coyne, Hal L. Feinstein, Charles E. Youman]
+    year: 1996
+    title: Role-Based Access Control Models
+    venue: IEEE Computer 29(2), 38–47
+  hardy1988:
+    authors: Norm Hardy
+    year: 1988
+    title: "The Confused Deputy: (or why capabilities might have been invented)"
+    venue: ACM SIGOPS Operating Systems Review 22(4), 36–38
+  sp800-162:
+    authors: [Vincent C. Hu, David Ferraiolo, Rick Kuhn, et al.]
+    year: 2014
+    title: "NIST SP 800-162: Guide to Attribute Based Access Control (ABAC) Definition and Considerations"
+    venue: NIST Special Publication
+    url: https://doi.org/10.6028/NIST.SP.800-162
+  # ── 유닛 8: 보안 모델 ──
+  blp1976:
+    authors: [D. Elliott Bell, Leonard J. LaPadula]
+    year: 1976
+    title: "Secure Computer System: Unified Exposition and Multics Interpretation"
+    venue: MITRE MTR-2997 / ESD-TR-75-306 (1973년 MTR-2547의 정리판)
+  biba1977:
+    authors: Kenneth J. Biba
+    year: 1977
+    title: Integrity Considerations for Secure Computer Systems
+    venue: MITRE MTR-3153 / ESD-TR-76-372
+  clarkwilson1987:
+    authors: [David D. Clark, David R. Wilson]
+    year: 1987
+    title: A Comparison of Commercial and Military Computer Security Policies
+    venue: IEEE Symposium on Security and Privacy 1987, 184–194
+    url: https://doi.org/10.1109/SP.1987.10001
+  brewernash1989:
+    authors: [David F. C. Brewer, Michael J. Nash]
+    year: 1989
+    title: The Chinese Wall Security Policy
+    venue: IEEE Symposium on Security and Privacy 1989, 206–214
+  mclean1987:
+    authors: John McLean
+    year: 1987
+    title: Reasoning About Security Models
+    venue: IEEE Symposium on Security and Privacy 1987, 123–131
+    url: https://doi.org/10.1109/SP.1987.10020
+  goguen1982:
+    authors: [Joseph A. Goguen, José Meseguer]
+    year: 1982
+    title: Security Policies and Security Models
+    venue: IEEE Symposium on Security and Privacy 1982, 11–20
+    url: https://doi.org/10.1109/SP.1982.10014
+  denning1976:
+    authors: Dorothy E. Denning
+    year: 1976
+    title: A Lattice Model of Secure Information Flow
+    venue: Communications of the ACM 19(5), 236–243
+  # ── 3부 암호 (U09~U14) ──
+  kerckhoffs1883:
+    authors: Auguste Kerckhoffs
+    year: 1883
+    title: La cryptographie militaire
+    venue: Journal des sciences militaires IX, 5–38 (1월), 161–191 (2월)
+    url: https://www.petitcolas.net/kerckhoffs/
+  shannon1949:
+    authors: Claude E. Shannon
+    year: 1949
+    title: Communication Theory of Secrecy Systems
+    venue: Bell System Technical Journal 28(4), 656–715
+    url: https://doi.org/10.1002/j.1538-7305.1949.tb00928.x
+  gm1984:
+    authors: [Shafi Goldwasser, Silvio Micali]
+    year: 1984
+    title: Probabilistic Encryption
+    venue: Journal of Computer and System Sciences 28(2), 270–299
+    url: https://doi.org/10.1016/0022-0000(84)90070-9
+  bdjr1997:
+    authors: [Mihir Bellare, Anand Desai, Eron Jokipii, Phillip Rogaway]
+    year: 1997
+    title: "A Concrete Security Treatment of Symmetric Encryption"
+    venue: 38th IEEE FOCS, 394–403
+  bn2000:
+    authors: [Mihir Bellare, Chanathip Namprempre]
+    year: 2000
+    title: "Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm"
+    venue: ASIACRYPT 2000, LNCS 1976, 531–545 (확장판 Journal of Cryptology 21(4), 2008)
+    url: https://eprint.iacr.org/2000/025
+  vaudenay2002:
+    authors: Serge Vaudenay
+    year: 2002
+    title: "Security Flaws Induced by CBC Padding — Applications to SSL, IPSEC, WTLS..."
+    venue: EUROCRYPT 2002, LNCS 2332, 534–546
+    url: https://doi.org/10.1007/3-540-46035-7_35
+  sweet32:
+    authors: [Karthikeyan Bhargavan, Gaëtan Leurent]
+    year: 2016
+    title: "On the Practical (In-)Security of 64-bit Block Ciphers: Collision Attacks on HTTP over TLS and OpenVPN"
+    venue: ACM CCS 2016
+    url: https://sweet32.info/
+  sp800-38d:
+    authors: Morris Dworkin (NIST)
+    year: 2007
+    title: "SP 800-38D: Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC"
+    venue: NIST Special Publication
+    url: https://csrc.nist.gov/pubs/sp/800/38/d/final
+  dh1976:
+    authors: [Whitfield Diffie, Martin E. Hellman]
+    year: 1976
+    title: New Directions in Cryptography
+    venue: IEEE Transactions on Information Theory IT-22(6), 644–654
+    url: https://doi.org/10.1109/TIT.1976.1055638
+  rsa1978:
+    authors: [Ronald L. Rivest, Adi Shamir, Leonard M. Adleman]
+    year: 1978
+    title: A Method for Obtaining Digital Signatures and Public-Key Cryptosystems
+    venue: Communications of the ACM 21(2), 120–126
+    url: https://doi.org/10.1145/359340.359342
+  koblitz1987:
+    authors: Neal Koblitz
+    year: 1987
+    title: Elliptic Curve Cryptosystems
+    venue: Mathematics of Computation 48(177), 203–209
+    url: https://doi.org/10.2307/2007884
+  miller1985:
+    authors: Victor S. Miller
+    year: 1985
+    title: Use of Elliptic Curves in Cryptography
+    venue: CRYPTO '85, LNCS 218, 417–426
+    url: https://doi.org/10.1007/3-540-39799-X_31
+  oaep1994:
+    authors: [Mihir Bellare, Phillip Rogaway]
+    year: 1994
+    title: Optimal Asymmetric Encryption
+    venue: EUROCRYPT '94, LNCS 950, 92–111
+  bleichenbacher1998:
+    authors: Daniel Bleichenbacher
+    year: 1998
+    title: "Chosen Ciphertext Attacks Against Protocols Based on the RSA Encryption Standard PKCS #1"
+    venue: CRYPTO '98, LNCS 1462, 1–12
+    url: https://doi.org/10.1007/BFb0055716
+  shoup2001:
+    authors: Victor Shoup
+    year: 2001
+    title: OAEP Reconsidered
+    venue: CRYPTO 2001 (ePrint 2000/060)
+    url: https://eprint.iacr.org/2000/060
+  sp800-57:
+    authors: Elaine Barker (NIST)
+    year: 2020
+    title: "SP 800-57 Part 1 Rev. 5: Recommendation for Key Management: Part 1 – General"
+    venue: NIST Special Publication
+    url: https://doi.org/10.6028/NIST.SP.800-57pt1r5
+  bck1996:
+    authors: [Mihir Bellare, Ran Canetti, Hugo Krawczyk]
+    year: 1996
+    title: Keying Hash Functions for Message Authentication
+    venue: CRYPTO '96, LNCS 1109, 1–15
+    url: https://doi.org/10.1007/3-540-68697-5_1
+  rfc2104:
+    authors: [H. Krawczyk, M. Bellare, R. Canetti]
+    year: 1997
+    title: "RFC 2104: HMAC: Keyed-Hashing for Message Authentication"
+    venue: IETF
+    url: https://www.rfc-editor.org/rfc/rfc2104
+  br1993:
+    authors: [Mihir Bellare, Phillip Rogaway]
+    year: 1993
+    title: "Random Oracles are Practical: A Paradigm for Designing Efficient Protocols"
+    venue: 1st ACM CCS, 62–73
+  cgh2004:
+    authors: [Ran Canetti, Oded Goldreich, Shai Halevi]
+    year: 2004
+    title: The Random Oracle Methodology, Revisited
+    venue: Journal of the ACM 51(4), 557–594 (초판 STOC 1998)
+    url: https://doi.org/10.1145/1008731.1008734
+  shattered2017:
+    authors: [Marc Stevens, Elie Bursztein, Pierre Karpman, Ange Albertini, Yarik Markov]
+    year: 2017
+    title: The First Collision for Full SHA-1
+    venue: CRYPTO 2017, LNCS 10401
+    url: https://doi.org/10.1007/978-3-319-63688-7_19
+  nakamoto2008:
+    authors: Satoshi Nakamoto
+    year: 2008
+    title: "Bitcoin: A Peer-to-Peer Electronic Cash System"
+    venue: 백서
+    url: https://bitcoin.org/bitcoin.pdf
+  eyal2014:
+    authors: [Ittay Eyal, Emin Gün Sirer]
+    year: 2014
+    title: "Majority Is Not Enough: Bitcoin Mining Is Vulnerable"
+    venue: Financial Cryptography 2014, LNCS 8437, 436–454
+    url: https://doi.org/10.1007/978-3-662-45472-5_28
+  gmr1988:
+    authors: [Shafi Goldwasser, Silvio Micali, Ronald L. Rivest]
+    year: 1988
+    title: A Digital Signature Scheme Secure Against Adaptive Chosen-Message Attacks
+    venue: SIAM Journal on Computing 17(2), 281–308
+    url: https://doi.org/10.1137/0217017
+  fiatshamir1986:
+    authors: [Amos Fiat, Adi Shamir]
+    year: 1986
+    title: "How to Prove Yourself: Practical Solutions to Identification and Signature Problems"
+    venue: CRYPTO '86, LNCS 263, 186–194
+    url: https://doi.org/10.1007/3-540-47721-7_12
+  schnorr1991:
+    authors: Claus P. Schnorr
+    year: 1991
+    title: Efficient Signature Generation by Smart Cards
+    venue: Journal of Cryptology 4(3), 161–174
+  ps2000:
+    authors: [David Pointcheval, Jacques Stern]
+    year: 2000
+    title: Security Arguments for Digital Signatures and Blind Signatures
+    venue: Journal of Cryptology 13(3), 361–396
+    url: https://doi.org/10.1007/s001450010003
+  ed25519:
+    authors: [Daniel J. Bernstein, Niels Duif, Tanja Lange, Peter Schwabe, Bo-Yin Yang]
+    year: 2012
+    title: High-Speed High-Security Signatures
+    venue: Journal of Cryptographic Engineering 2(2), 77–89
+    url: https://doi.org/10.1007/s13389-012-0027-1
+  rfc5280:
+    authors: [D. Cooper 외]
+    year: 2008
+    title: "RFC 5280: Internet X.509 Public Key Infrastructure Certificate and CRL Profile"
+    venue: IETF
+    url: https://www.rfc-editor.org/rfc/rfc5280
+  rfc9162:
+    authors: [B. Laurie, E. Messeri, R. Stradling]
+    year: 2021
+    title: "RFC 9162: Certificate Transparency Version 2.0"
+    venue: IETF (RFC 6962 대체)
+    url: https://www.rfc-editor.org/rfc/rfc9162
+  ellison2000:
+    authors: [Carl Ellison, Bruce Schneier]
+    year: 2000
+    title: "Ten Risks of PKI: What You're Not Being Told About Public Key Infrastructure"
+    venue: Computer Security Journal 16(1), 1–7
+    url: https://www.schneier.com/academic/archives/2000/01/ten_risks_of_pki_wha.html
+  sc081:
+    authors: CA/Browser Forum
+    year: 2025
+    title: "Ballot SC-081v3: Introduce Schedule of Reducing Validity and Data Reuse Periods"
+    venue: CA/B Forum
+    url: https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/
+  dolevyao1983:
+    authors: [Danny Dolev, Andrew C. Yao]
+    year: 1983
+    title: On the Security of Public Key Protocols
+    venue: IEEE Transactions on Information Theory 29(2), 198–208
+    url: https://doi.org/10.1109/TIT.1983.1056650
+  br1993ake:
+    authors: [Mihir Bellare, Phillip Rogaway]
+    year: 1993
+    title: Entity Authentication and Key Distribution
+    venue: CRYPTO '93, LNCS 773, 232–249
+    url: https://doi.org/10.1007/3-540-48329-2_21
+  ck2001:
+    authors: [Ran Canetti, Hugo Krawczyk]
+    year: 2001
+    title: Analysis of Key-Exchange Protocols and Their Use for Building Secure Channels
+    venue: EUROCRYPT 2001, LNCS 2045, 453–474
+    url: https://doi.org/10.1007/3-540-44987-6_28
+  blanchet2001:
+    authors: Bruno Blanchet
+    year: 2001
+    title: An Efficient Cryptographic Protocol Verifier Based on Prolog Rules
+    venue: 14th IEEE CSFW, 82–96
+    url: https://doi.org/10.1109/CSFW.2001.930138
+  tamarin2013:
+    authors: [Simon Meier, Benedikt Schmidt, Cas Cremers, David Basin]
+    year: 2013
+    title: The TAMARIN Prover for the Symbolic Analysis of Security Protocols
+    venue: CAV 2013, LNCS 8044, 696–701
+    url: https://doi.org/10.1007/978-3-642-39799-8_48
+  cremers2017:
+    authors: [Cas Cremers, Marko Horvat, Jonathan Hoyland, Sam Scott, Thyla van der Merwe]
+    year: 2017
+    title: A Comprehensive Symbolic Analysis of TLS 1.3
+    venue: ACM CCS 2017, 1773–1788
+    url: https://doi.org/10.1145/3133956.3134063
+  abadirogaway2002:
+    authors: [Martín Abadi, Phillip Rogaway]
+    year: 2002
+    title: "Reconciling Two Views of Cryptography (The Computational Soundness of Formal Encryption)"
+    venue: Journal of Cryptology 15(2), 103–127
+    url: https://doi.org/10.1007/s00145-001-0014-7
+  rfc8446:
+    authors: E. Rescorla
+    year: 2018
+    title: "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3"
+    venue: IETF
+    url: https://www.rfc-editor.org/rfc/rfc8446
+  nrs2014:
+    authors: [Chanathip Namprempre, Phillip Rogaway, Thomas Shrimpton]
+    year: 2014
+    title: Reconsidering Generic Composition
+    venue: EUROCRYPT 2014, LNCS 8441
+    url: https://doi.org/10.1007/978-3-642-55220-5_15
+  bellare2006:
+    authors: Mihir Bellare
+    year: 2006
+    title: "New Proofs for NMAC and HMAC: Security without Collision-Resistance"
+    venue: CRYPTO 2006, LNCS 4117
+    url: https://eprint.iacr.org/2006/043
+  # ── 4부·마무리 (U15~U17) ──
+  nistcsf2:
+    authors: NIST
+    year: 2024
+    title: "The NIST Cybersecurity Framework (CSF) 2.0"
+    venue: NIST CSWP 29
+    url: https://www.nist.gov/cyberframework
+  shor1997:
+    authors: Peter W. Shor
+    year: 1997
+    title: Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer
+    venue: SIAM Journal on Computing 26(5), 1484–1509 (초판 FOCS 1994, 124–134)
+    url: https://doi.org/10.1137/S0097539795293172
+  grover1996:
+    authors: Lov K. Grover
+    year: 1996
+    title: A Fast Quantum Mechanical Algorithm for Database Search
+    venue: 28th ACM STOC, 212–219
+    url: https://arxiv.org/abs/quant-ph/9605043
+  gidney2025:
+    authors: Craig Gidney
+    year: 2025
+    title: How to Factor 2048 Bit RSA Integers with Less than a Million Noisy Qubits
+    venue: arXiv:2505.15917
+    url: https://arxiv.org/abs/2505.15917
+  fips203:
+    authors: NIST
+    year: 2024
+    title: "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)"
+    venue: Federal Information Processing Standards (FIPS 204 ML-DSA, FIPS 205 SLH-DSA와 함께 2024-08-13 발표)
+    url: https://csrc.nist.gov/pubs/fips/203/final
+  nistpqc:
+    authors: NIST
+    year: 2025
+    title: Post-Quantum Cryptography Standardization (HQC 선정, NIST IR 8545)
+    venue: NIST CSRC
+    url: https://csrc.nist.gov/pqc-standardization
+  nistir8547:
+    authors: NIST
+    year: 2026
+    title: "NIST IR 8547: Transition to Post-Quantum Cryptography Standards"
+    venue: NIST Interagency/Internal Report (최종판 2026-10-27, 초안 2024-11)
+    url: https://csrc.nist.gov/pubs/ir/8547/ipd
+  mosca2018:
+    authors: Michele Mosca
+    year: 2018
+    title: "Cybersecurity in an Era with Quantum Computers: Will We Be Ready?"
+    venue: IEEE Security & Privacy 16(5) (초판 ePrint 2015/1075)
+    url: https://eprint.iacr.org/2015/1075
+  regev2009:
+    authors: Oded Regev
+    year: 2009
+    title: On Lattices, Learning with Errors, Random Linear Codes, and Cryptography
+    venue: Journal of the ACM 56(6), Article 34 (초판 STOC 2005)
+    url: https://doi.org/10.1145/1568318.1568324
+  gentry2009:
+    authors: Craig Gentry
+    year: 2009
+    title: Fully Homomorphic Encryption Using Ideal Lattices
+    venue: 41st ACM STOC, 169–178
+    url: https://crypto.stanford.edu/craig/
+  szegedy2014:
+    authors: [Christian Szegedy, Wojciech Zaremba, Ilya Sutskever, Joan Bruna, Dumitru Erhan, Ian Goodfellow, Rob Fergus]
+    year: 2014
+    title: Intriguing Properties of Neural Networks
+    venue: ICLR 2014
+    url: https://arxiv.org/abs/1312.6199
+  goodfellow2015:
+    authors: [Ian J. Goodfellow, Jonathon Shlens, Christian Szegedy]
+    year: 2015
+    title: Explaining and Harnessing Adversarial Examples
+    venue: ICLR 2015
+    url: https://arxiv.org/abs/1412.6572
+  greshake2023:
+    authors: [Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten Holz, Mario Fritz]
+    year: 2023
+    title: "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection"
+    venue: 16th ACM AISec Workshop (AISec@CCS 2023), 79–90
+    url: https://arxiv.org/abs/2302.12173
+  owaspllm2025:
+    authors: OWASP GenAI Security Project
+    year: 2024
+    title: OWASP Top 10 for LLM Applications 2025
+    venue: OWASP
+    url: https://genai.owasp.org/llm-top-10/

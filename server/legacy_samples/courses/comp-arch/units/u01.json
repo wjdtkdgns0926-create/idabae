@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "courseId": "comp-arch",
+  "unitId": "u01",
+  "version": "06383d50ee",
+  "title": "컴퓨터의 구성 요소",
+  "lessons": [
+    {
+      "id": "u01-l1",
+      "title": "CPU·메모리·저장장치",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "컴퓨터의 핵심 부품",
+          "body": "**CPU**: 명령을 해석하고 계산하는 두뇌\n**메모리(RAM)**: 실행 중인 프로그램과 데이터를 잠시 두는 작업대\n**저장장치(SSD·HDD)**: 전원이 꺼져도 데이터를 보관하는 창고",
+          "id": "u01-l1-e1"
+        },
+        {
+          "type": "mcq",
+          "prompt": "전원이 꺼지면 내용이 사라지는 장치는?",
+          "choices": [
+            "SSD",
+            "HDD",
+            "RAM",
+            "USB 메모리"
+          ],
+          "answer": 2,
+          "explain": "RAM은 휘발성 메모리라 전원이 꺼지면 내용이 사라져요.",
+          "id": "u01-l1-e2"
+        },
+        {
+          "type": "concept",
+          "title": "기억장치 계층",
+          "body": "CPU에 가까울수록 **빠르지만 작고 비싸요**.\n레지스터 → 캐시 → 메인 메모리(RAM) → 보조기억장치(SSD·HDD)",
+          "id": "u01-l1-e3"
+        },
+        {
+          "type": "order",
+          "prompt": "빠른 것부터 느린 것 순서로 배열하세요.",
+          "lines": [
+            "레지스터",
+            "캐시",
+            "RAM",
+            "SSD"
+          ],
+          "mono": false,
+          "explain": "CPU 안의 레지스터가 가장 빠르고, 보조기억장치가 가장 느려요.",
+          "id": "u01-l1-e4"
+        },
+        {
+          "type": "ox",
+          "prompt": "캐시 메모리는 RAM보다 용량이 크다.",
+          "answer": false,
+          "explain": "캐시는 RAM보다 빠르지만 용량은 훨씬 작아요.",
+          "id": "u01-l1-e5"
+        }
+      ]
+    },
+    {
+      "id": "u01-l2",
+      "title": "프로그램이 실행되는 과정",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "명령어 사이클",
+          "body": "CPU는 명령을 **인출(Fetch) → 해독(Decode) → 실행(Execute)** 하는 과정을 반복해요. 다음에 실행할 명령의 주소는 **프로그램 카운터(PC)** 레지스터가 기억해요.",
+          "id": "u01-l2-e1"
+        },
+        {
+          "type": "order",
+          "prompt": "CPU의 명령 처리 순서를 배열하세요.",
+          "lines": [
+            "인출 (Fetch)",
+            "해독 (Decode)",
+            "실행 (Execute)"
+          ],
+          "mono": false,
+          "explain": "가져오고, 무슨 명령인지 해석하고, 실행해요.",
+          "id": "u01-l2-e2"
+        },
+        {
+          "type": "mcq",
+          "prompt": "다음에 실행할 명령어의 주소를 담는 레지스터는?",
+          "choices": [
+            "누산기 (AC)",
+            "프로그램 카운터 (PC)",
+            "명령 레지스터 (IR)",
+            "스택 포인터 (SP)"
+          ],
+          "answer": 1,
+          "explain": "프로그램 카운터가 다음 명령의 위치를 가리켜요.",
+          "id": "u01-l2-e3"
+        },
+        {
+          "type": "concept",
+          "title": "보안과의 연결: 버퍼 오버플로",
+          "body": "프로그램이 정해진 메모리 공간보다 많은 데이터를 쓰면 옆 공간을 덮어써요. 오래된 대표 취약점이라 **입력 길이 검사**와 **안전한 함수 사용**이 중요해요.",
+          "id": "u01-l2-e4"
+        },
+        {
+          "type": "mcq",
+          "prompt": "버퍼 오버플로를 막는 기본 습관은?",
+          "choices": [
+            "입력 길이를 검사한다",
+            "메모리를 늘린다",
+            "CPU를 바꾼다",
+            "주석을 단다"
+          ],
+          "answer": 0,
+          "explain": "받을 공간보다 긴 입력이 들어오지 않게 검사하는 것이 출발점이에요.",
+          "id": "u01-l2-e5"
+        }
+      ]
+    },
+    {
+      "id": "u01-l3",
+      "title": "단원 평가",
+      "kind": "quiz",
+      "exercises": [],
+      "source": [
+        "단원 종합"
+      ],
+      "mixFromUnit": 5
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 2,
+  "courseId": "sec-history",
+  "version": "8f15f4e334",
+  "title": "해킹과 보안의 역사",
+  "icon": "📜",
+  "units": [
+    {
+      "id": "u01",
+      "number": 1,
+      "title": "초창기 웜과 인터넷 대란",
+      "bonus": false,
+      "goal": "초창기 웜과 1.25 인터넷 대란이 퍼진 원리를 이해하고, 이후 생긴 대응 체계를 설명할 수 있다.",
+      "summary": "웜은 스스로 퍼진다. 패치는 '나온 것'이 아니라 '적용한 것'만 효과가 있다.",
+      "color": "#1CB0F6",
+      "version": "860fe4f268",
+      "lessons": [
+        {
+          "id": "u01-l1",
+          "title": "모리스 웜과 ILOVEYOU",
+          "kind": "lesson",
+          "exerciseCount": 7
+        },
+        {
+          "id": "u01-l2",
+          "title": "1.25 인터넷 대란 (2003)",
+          "kind": "lesson",
+          "exerciseCount": 6
+        },
+        {
+          "id": "u01-l3",
+          "title": "그날의 라디오 — 2003년 1월 25일 (재구성)",
+          "kind": "radio",
+          "exerciseCount": 1,
+          "mediaSize": 12
+        },
+        {
+          "id": "u01-l4",
+          "title": "단원 평가",
+          "kind": "quiz",
+          "exerciseCount": 5
+        }
+      ]
+    },
+    {
+      "id": "u02",
+      "number": 2,
+      "title": "물리 접근과 윈도우 계정 보호의 역사",
+      "bonus": false,
+      "goal": "꺼진 컴퓨터가 왜 다른 위험에 놓이는지 이해하고, 윈도우가 계정 정보를 지키기 위해 바뀌어 온 과정을 설명할 수 있다.",
+      "summary": "실행 중엔 잠겨 있어도, 전원이 꺼진 디스크는 다른 OS에겐 그냥 데이터. 그래서 디스크 전체 암호화가 핵심.",
+      "color": "#CE82FF",
+      "version": "896ce7a153",
+      "lessons": [
+        {
+          "id": "u02-l1",
+          "title": "실행 중일 때와 꺼졌을 때",
+          "kind": "lesson",
+          "exerciseCount": 7
+        },
+        {
+          "id": "u02-l2",
+          "title": "윈도우는 어떻게 막아 왔나",
+          "kind": "lesson",
+          "exerciseCount": 8
+        },
+        {
+          "id": "u02-l3",
+          "title": "단원 평가",
+          "kind": "quiz",
+          "exerciseCount": 5
+        }
+      ]
+    },
+    {
+      "id": "u03",
+      "number": 3,
+      "title": "대규모 사이버 공격과 교훈",
+      "bonus": false,
+      "goal": "DDoS 대란과 랜섬웨어 대유행의 원리를 이해하고, 각각의 핵심 방어와 역사적 의미를 설명할 수 있다.",
+      "summary": "DDoS는 좀비 PC를 동원한 물량전, 랜섬웨어는 패치 안 한 틈을 노린다. 평소 관리와 백업이 답.",
+      "color": "#FF9600",
+      "version": "edf65484ec",
+      "lessons": [
+        {
+          "id": "u03-l1",
+          "title": "7.7 DDoS 대란 (2009)",
+          "kind": "lesson",
+          "exerciseCount": 6
+        },
+        {
+          "id": "u03-l2",
+          "title": "3.20 전산 대란과 워너크라이",
+          "kind": "lesson",
+          "exerciseCount": 7
+        },
+        {
+          "id": "u03-l3",
+          "title": "역사가 주는 교훈",
+          "kind": "lesson",
+          "exerciseCount": 4
+        },
+        {
+          "id": "u03-l4",
+          "title": "단원 평가",
+          "kind": "quiz",
+          "exerciseCount": 5
+        }
+      ]
+    }
+  ]
+}

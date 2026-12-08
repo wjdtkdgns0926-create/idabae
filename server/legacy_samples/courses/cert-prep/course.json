@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 2,
+  "courseId": "cert-prep",
+  "version": "6a648d03e9",
+  "title": "정보보안 자격증 대비",
+  "icon": "🎓",
+  "units": [
+    {
+      "id": "u01",
+      "number": 1,
+      "title": "종합 모의고사",
+      "bonus": false,
+      "goal": "여러 과목에 걸친 개념을 섞어서 풀며 실전 감각을 기른다.",
+      "summary": "틀린 문제는 오답 노트로 모아 과목별로 다시 복습하자.",
+      "color": "#3FB500",
+      "version": "fc55d57efd",
+      "lessons": [
+        {
+          "id": "u01-l1",
+          "title": "모의고사 1회",
+          "kind": "quiz",
+          "exerciseCount": 8
+        },
+        {
+          "id": "u01-l2",
+          "title": "모의고사 2회",
+          "kind": "quiz",
+          "exerciseCount": 8
+        }
+      ]
+    }
+  ]
+}

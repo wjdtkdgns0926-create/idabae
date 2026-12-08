@@ -1,0 +1,14 @@
+{
+  "설명": "배역별로 쓸 Azure 한국어 음성. voice가 이 지역에서 안 되면 fallback 순서대로 씀. rate·pitch는 '+5%' '-4%'처럼 적음. 목소리_미리듣기.bat로 들어 보고 바꿔도 돼요. 바꾼 뒤에는 음성파일_만들기.bat -Force -Role 배역 으로 다시 만드세요.",
+  "outputFormat": "audio-24khz-48kbitrate-mono-mp3",
+  "roles": {
+    "narrator": { "voice": "ko-KR-SunHiNeural",    "fallback": ["ko-KR-JiMinNeural", "ko-KR-YuJinNeural"],   "rate": "-3%", "pitch": "+0%" },
+    "host_f":   { "voice": "ko-KR-JiMinNeural",    "fallback": ["ko-KR-SeoHyeonNeural", "ko-KR-SunHiNeural"], "rate": "+5%", "pitch": "+2%" },
+    "host_m":   { "voice": "ko-KR-InJoonNeural",   "fallback": ["ko-KR-GookMinNeural", "ko-KR-HyunsuNeural"], "rate": "+0%", "pitch": "+0%" },
+    "expert_m": { "voice": "ko-KR-BongJinNeural",  "fallback": ["ko-KR-GookMinNeural", "ko-KR-InJoonNeural"], "rate": "-3%", "pitch": "-4%" },
+    "expert_f": { "voice": "ko-KR-YuJinNeural",    "fallback": ["ko-KR-SunHiNeural", "ko-KR-JiMinNeural"],    "rate": "+0%", "pitch": "-2%" },
+    "young_m":  { "voice": "ko-KR-HyunsuNeural",   "fallback": ["ko-KR-HyunsuMultilingualNeural", "ko-KR-GookMinNeural"], "rate": "+6%", "pitch": "+2%" },
+    "young_f":  { "voice": "ko-KR-SeoHyeonNeural", "fallback": ["ko-KR-SoonBokNeural", "ko-KR-JiMinNeural"],  "rate": "+6%", "pitch": "+3%" },
+    "child":    { "voice": "ko-KR-SoonBokNeural",  "fallback": ["ko-KR-SeoHyeonNeural"],                       "rate": "+4%", "pitch": "+12%" }
+  }
+}

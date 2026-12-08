@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 2,
+  "courseId": "comp-arch",
+  "unitId": "u02",
+  "version": "7bec391600",
+  "title": "데이터 표현",
+  "lessons": [
+    {
+      "id": "u02-l1",
+      "title": "2진수와 16진수",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "비트와 바이트",
+          "body": "컴퓨터는 0과 1(**비트**)로 모든 것을 표현해요. **8비트 = 1바이트**이고, 1바이트로 0~255(2⁸ = 256가지)를 나타낼 수 있어요.",
+          "id": "u02-l1-e1"
+        },
+        {
+          "type": "mcq",
+          "prompt": "2진수 1010은 10진수로 얼마일까요?",
+          "choices": [
+            "8",
+            "10",
+            "12",
+            "1010"
+          ],
+          "answer": 1,
+          "explain": "8 + 0 + 2 + 0 = 10",
+          "id": "u02-l1-e2"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "print(0b1101)",
+          "choices": [
+            "13",
+            "11",
+            "1101",
+            "15"
+          ],
+          "answer": 0,
+          "explain": "0b는 2진수 표기예요. 8 + 4 + 0 + 1 = 13",
+          "id": "u02-l1-e3"
+        },
+        {
+          "type": "concept",
+          "title": "16진수",
+          "body": "16진수는 0~9와 A~F(10~15)를 써요. **4비트가 16진수 한 자리**라서 바이트를 짧게 쓸 때 편해요.\n예: 1111 1111(2진수) = FF(16진수) = 255",
+          "id": "u02-l1-e4"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "print(0xFF)",
+          "choices": [
+            "255",
+            "FF",
+            "256",
+            "16"
+          ],
+          "answer": 0,
+          "explain": "0x는 16진수 표기예요. FF = 15×16 + 15 = 255",
+          "id": "u02-l1-e5"
+        },
+        {
+          "type": "mcq",
+          "prompt": "IPv4 주소의 한 칸(예: 192.168.0.1의 192)은 몇 비트일까요?",
+          "choices": [
+            "4비트",
+            "8비트",
+            "16비트",
+            "32비트"
+          ],
+          "answer": 1,
+          "explain": "각 칸이 0~255라 8비트예요. 네 칸을 합치면 32비트예요.",
+          "id": "u02-l1-e6"
+        }
+      ]
+    },
+    {
+      "id": "u02-l2",
+      "title": "문자와 인코딩",
+      "kind": "lesson",
+      "exercises": [
+        {
+          "type": "concept",
+          "title": "문자 인코딩",
+          "body": "문자도 숫자로 저장돼요. 영어는 **ASCII**(예: 'A' = 65), 한글을 포함한 전 세계 문자는 주로 **UTF-8**을 써요.",
+          "id": "u02-l2-e1"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "print(ord('A'))",
+          "choices": [
+            "65",
+            "97",
+            "A",
+            "1"
+          ],
+          "answer": 0,
+          "explain": "ord()는 문자의 코드 값을 알려 줘요.",
+          "id": "u02-l2-e2"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "print(chr(97))",
+          "choices": [
+            "a",
+            "A",
+            "97",
+            "오류"
+          ],
+          "answer": 0,
+          "explain": "chr()는 코드 값을 문자로 바꿔요. 97은 소문자 a예요.",
+          "id": "u02-l2-e3"
+        },
+        {
+          "type": "output",
+          "prompt": "이 코드를 실행하면 무엇이 출력될까요?",
+          "code": "print(len(\"보안\".encode(\"utf-8\")))",
+          "choices": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "answer": 2,
+          "explain": "UTF-8에서 한글은 보통 한 글자에 3바이트라 2글자 = 6바이트예요.",
+          "id": "u02-l2-e4"
+        },
+        {
+          "type": "ox",
+          "prompt": "Base64는 데이터를 안전하게 숨기는 암호화 방식이다.",
+          "answer": false,
+          "explain": "Base64는 데이터를 글자로 바꾸는 **인코딩**일 뿐이라 누구나 원래대로 되돌릴 수 있어요.",
+          "id": "u02-l2-e5"
+        }
+      ]
+    },
+    {
+      "id": "u02-l3",
+      "title": "단원 평가",
+      "kind": "quiz",
+      "exercises": [],
+      "source": [
+        "단원 종합"
+      ],
+      "mixFromUnit": 5
+    }
+  ]
+}
