@@ -152,3 +152,76 @@ references:
     title: "Rethinking the Design of the Internet: The End-to-End Arguments vs. the Brave New World"
     venue: ACM Transactions on Internet Technology 1(1), 70–109
     url: https://doi.org/10.1145/383034.383037
+  # ── 2부 아래 계층 ──
+  nyquist1928:
+    authors: Harry Nyquist
+    year: 1928
+    title: Certain Topics in Telegraph Transmission Theory
+    venue: Transactions of the AIEE 47(2), 617–644
+    note: 대역폭 B인 채널로 보낼 수 있는 독립 펄스 수는 초당 2B개
+  shannon1948:
+    authors: Claude E. Shannon
+    year: 1948
+    title: A Mathematical Theory of Communication
+    venue: Bell System Technical Journal 27(3), 379–423 · 27(4), 623–656
+    url: https://doi.org/10.1002/j.1538-7305.1948.tb01338.x
+  hamming1950:
+    authors: Richard W. Hamming
+    year: 1950
+    title: Error Detecting and Error Correcting Codes
+    venue: Bell System Technical Journal 29(2), 147–160
+    url: https://doi.org/10.1002/j.1538-7305.1950.tb00463.x
+  abramson1970:
+    authors: Norman Abramson
+    year: 1970
+    title: "THE ALOHA SYSTEM — Another Alternative for Computer Communications"
+    venue: Proc. AFIPS Fall Joint Computer Conference, vol. 37, 281–285
+    url: https://doi.org/10.1145/1478462.1478502
+  roberts1975:
+    authors: Lawrence G. Roberts
+    year: 1975
+    title: ALOHA Packet System With and Without Slots and Capture
+    venue: ACM SIGCOMM Computer Communication Review 5(2), 28–42
+    url: https://doi.org/10.1145/1024916.1024920
+    note: 1972년 ARPA Satellite System Note 8로 먼저 배포됨
+  metcalfe1976:
+    authors: [Robert M. Metcalfe, David R. Boggs]
+    year: 1976
+    title: "Ethernet: Distributed Packet Switching for Local Computer Networks"
+    venue: Communications of the ACM 19(7), 395–404
+    url: https://doi.org/10.1145/360248.360253
+  bertsekas1992:
+    authors: [Dimitri Bertsekas, Robert Gallager]
+    year: 1992
+    title: Data Networks (2nd ed.)
+    venue: Prentice Hall
+    note: 2장 ARQ(정지-대기 · Go-Back-N · 선택적 재전송)의 효율 분석
+  perlman1985:
+    authors: Radia Perlman
+    year: 1985
+    title: An Algorithm for Distributed Computation of a Spanning Tree in an Extended LAN
+    venue: Proc. SIGCOMM '85, Computer Communication Review 15(4), 44–53
+    url: https://doi.org/10.1145/318951.319004
+  tobagi1975:
+    authors: [Fouad A. Tobagi, Leonard Kleinrock]
+    year: 1975
+    title: "Packet Switching in Radio Channels: Part II — The Hidden Terminal Problem in Carrier Sense Multiple-Access and the Busy-Tone Solution"
+    venue: IEEE Transactions on Communications 23(12), 1417–1433
+    url: https://doi.org/10.1109/TCOM.1975.1092767
+  karn1990:
+    authors: Phil Karn
+    year: 1990
+    title: "MACA — A New Channel Access Method for Packet Radio"
+    venue: ARRL/CRRL Amateur Radio 9th Computer Networking Conference
+  bharghavan1994:
+    authors: [Vaduvur Bharghavan, Alan Demers, Scott Shenker, Lixia Zhang]
+    year: 1994
+    title: "MACAW: A Media Access Protocol for Wireless LAN's"
+    venue: Proc. ACM SIGCOMM '94 (London)
+    url: https://doi.org/10.1145/190809.190334
+  bianchi2000:
+    authors: Giuseppe Bianchi
+    year: 2000
+    title: Performance Analysis of the IEEE 802.11 Distributed Coordination Function
+    venue: IEEE Journal on Selected Areas in Communications 18(3), 535–547
+    url: https://doi.org/10.1109/49.840210
