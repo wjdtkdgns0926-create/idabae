@@ -225,3 +225,194 @@ references:
     title: Performance Analysis of the IEEE 802.11 Distributed Coordination Function
     venue: IEEE Journal on Selected Areas in Communications 18(3), 535–547
     url: https://doi.org/10.1109/49.840210
+  # ── 3부 인터넷 계층 ──
+  rfc791:
+    authors: Jon Postel (ed.)
+    year: 1981
+    title: "Internet Protocol (RFC 791)"
+    venue: IETF Internet Standard
+    url: https://www.rfc-editor.org/rfc/rfc791
+  rfc950:
+    authors: [Jeffrey Mogul, Jon Postel]
+    year: 1985
+    title: "Internet Standard Subnetting Procedure (RFC 950)"
+    venue: IETF Internet Standard
+    url: https://www.rfc-editor.org/rfc/rfc950
+  rfc1918:
+    authors: [Yakov Rekhter, Robert Moskowitz, Daniel Karrenberg, Geert Jan de Groot, Eliot Lear]
+    year: 1996
+    title: "Address Allocation for Private Internets (RFC 1918)"
+    venue: IETF Best Current Practice
+    url: https://www.rfc-editor.org/rfc/rfc1918
+  rfc4632:
+    authors: [Vince Fuller, Tony Li]
+    year: 2006
+    title: "Classless Inter-domain Routing (CIDR): The Internet Address Assignment and Aggregation Plan (RFC 4632)"
+    venue: IETF Best Current Practice (RFC 1519 대체)
+    url: https://www.rfc-editor.org/rfc/rfc4632
+  waldvogel1997:
+    authors: [Marcel Waldvogel, George Varghese, Jon Turner, Bernhard Plattner]
+    year: 1997
+    title: Scalable High Speed IP Routing Lookups
+    venue: Proc. ACM SIGCOMM '97, Computer Communication Review 27(4), 25–36
+    url: https://doi.org/10.1145/263105.263136
+  gupta1998:
+    authors: [Pankaj Gupta, Steven Lin, Nick McKeown]
+    year: 1998
+    title: Routing Lookups in Hardware at Memory Access Speeds
+    venue: Proc. IEEE INFOCOM '98, vol. 3, 1240–1247
+  nro2011:
+    authors: Number Resource Organization
+    year: 2011
+    title: "Free Pool of IPv4 Address Space Depleted (보도자료, 2011-02-03)"
+    venue: NRO
+    url: https://www.nro.net/ipv4-free-pool-depleted
+  rfc826:
+    authors: David C. Plummer
+    year: 1982
+    title: "An Ethernet Address Resolution Protocol (RFC 826)"
+    venue: IETF Internet Standard
+    url: https://www.rfc-editor.org/rfc/rfc826
+  rfc792:
+    authors: Jon Postel
+    year: 1981
+    title: "Internet Control Message Protocol (RFC 792)"
+    venue: IETF Internet Standard
+    url: https://www.rfc-editor.org/rfc/rfc792
+  rfc2131:
+    authors: Ralph Droms
+    year: 1997
+    title: "Dynamic Host Configuration Protocol (RFC 2131)"
+    venue: IETF Draft Standard
+    url: https://www.rfc-editor.org/rfc/rfc2131
+  kent1987:
+    authors: [Christopher A. Kent, Jeffrey C. Mogul]
+    year: 1987
+    title: Fragmentation Considered Harmful
+    venue: Proc. ACM SIGCOMM '87 (개정판 DEC WRL Research Report 87/3)
+    url: https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/dec/tech_reports/WRL-87-3.pdf
+  rfc1191:
+    authors: [Jeffrey Mogul, Steve Deering]
+    year: 1990
+    title: "Path MTU Discovery (RFC 1191)"
+    venue: IETF Draft Standard
+    url: https://www.rfc-editor.org/rfc/rfc1191
+  rfc3022:
+    authors: [Pyda Srisuresh, Kjeld Egevang]
+    year: 2001
+    title: "Traditional IP Network Address Translator (RFC 3022)"
+    venue: IETF Informational
+    url: https://www.rfc-editor.org/rfc/rfc3022
+  rfc2993:
+    authors: Tony Hain
+    year: 2000
+    title: "Architectural Implications of NAT (RFC 2993)"
+    venue: IETF Informational
+    url: https://www.rfc-editor.org/rfc/rfc2993
+  rfc8445:
+    authors: [Ari Keränen, Christer Holmberg, Jonathan Rosenberg]
+    year: 2018
+    title: "Interactive Connectivity Establishment (ICE) (RFC 8445)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc8445
+  rfc8200:
+    authors: [Steve Deering, Robert Hinden]
+    year: 2017
+    title: "Internet Protocol, Version 6 (IPv6) Specification (RFC 8200)"
+    venue: IETF Internet Standard
+    url: https://www.rfc-editor.org/rfc/rfc8200
+  rfc4291:
+    authors: [Robert Hinden, Steve Deering]
+    year: 2006
+    title: "IP Version 6 Addressing Architecture (RFC 4291)"
+    venue: IETF Draft Standard
+    url: https://www.rfc-editor.org/rfc/rfc4291
+  rfc5952:
+    authors: [Seiichi Kawamura, Masanobu Kawashima]
+    year: 2010
+    title: "A Recommendation for IPv6 Address Text Representation (RFC 5952)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc5952
+  rfc4862:
+    authors: [Susan Thomson, Thomas Narten, Tatuya Jinmei]
+    year: 2007
+    title: "IPv6 Stateless Address Autoconfiguration (RFC 4862)"
+    venue: IETF Draft Standard
+    url: https://www.rfc-editor.org/rfc/rfc4862
+  rfc7217:
+    authors: Fernando Gont
+    year: 2014
+    title: "A Method for Generating Semantically Opaque Interface Identifiers with IPv6 SLAAC (RFC 7217)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc7217
+  rfc8981:
+    authors: [Fernando Gont, Suresh Krishnan, Thomas Narten, Richard Draves]
+    year: 2021
+    title: "Temporary Address Extensions for Stateless Address Autoconfiguration in IPv6 (RFC 8981)"
+    venue: IETF Proposed Standard (RFC 4941 대체)
+    url: https://www.rfc-editor.org/rfc/rfc8981
+  rfc8064:
+    authors: [Fernando Gont, Alissa Cooper, Dave Thaler, Will Liu]
+    year: 2017
+    title: "Recommendation on Stable IPv6 Interface Identifiers (RFC 8064)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc8064
+  czyz2014:
+    authors: [Jakub Czyz, Mark Allman, Jing Zhang, Scott Iekel-Johnson, Eric Osterweil, Michael Bailey]
+    year: 2014
+    title: Measuring IPv6 Adoption
+    venue: Proc. ACM SIGCOMM 2014, 87–98
+    url: https://doi.org/10.1145/2619239.2626295
+  dijkstra1959:
+    authors: Edsger W. Dijkstra
+    year: 1959
+    title: A Note on Two Problems in Connexion with Graphs
+    venue: Numerische Mathematik 1, 269–271
+    url: https://doi.org/10.1007/BF01386390
+  bellman1958:
+    authors: Richard Bellman
+    year: 1958
+    title: On a Routing Problem
+    venue: Quarterly of Applied Mathematics 16(1), 87–90
+  rfc2453:
+    authors: Gary Malkin
+    year: 1998
+    title: "RIP Version 2 (RFC 2453)"
+    venue: IETF Internet Standard
+    url: https://www.rfc-editor.org/rfc/rfc2453
+  rfc2328:
+    authors: John Moy
+    year: 1998
+    title: "OSPF Version 2 (RFC 2328)"
+    venue: IETF Internet Standard
+    url: https://www.rfc-editor.org/rfc/rfc2328
+  rfc4271:
+    authors: [Yakov Rekhter, Tony Li, Susan Hares]
+    year: 2006
+    title: "A Border Gateway Protocol 4 (BGP-4) (RFC 4271)"
+    venue: IETF Draft Standard
+    url: https://www.rfc-editor.org/rfc/rfc4271
+  gao2001:
+    authors: [Lixin Gao, Jennifer Rexford]
+    year: 2001
+    title: Stable Internet Routing Without Global Coordination
+    venue: IEEE/ACM Transactions on Networking 9(6), 681–692
+    url: https://www.cs.princeton.edu/~jrex/papers/ton01-stable.pdf
+  griffin2002:
+    authors: [Timothy G. Griffin, F. Bruce Shepherd, Gordon Wilfong]
+    year: 2002
+    title: The Stable Paths Problem and Interdomain Routing
+    venue: IEEE/ACM Transactions on Networking 10(2), 232–243
+    url: https://www.cs.princeton.edu/courses/archive/fall14/cos561/papers/SPP02.pdf
+  rfc6598:
+    authors: [Jason Weil, Victor Kuarsingh, Chris Donley, Christopher Liljenstolpe, Marla Azinger]
+    year: 2012
+    title: "IANA-Reserved IPv4 Prefix for Shared Address Space (RFC 6598)"
+    venue: IETF Best Current Practice
+    url: https://www.rfc-editor.org/rfc/rfc6598
+  rfc7872:
+    authors: [Fernando Gont, J. Linkova, T. Chown, W. Liu]
+    year: 2016
+    title: "Observations on the Dropping of Packets with IPv6 Extension Headers in the Real World (RFC 7872)"
+    venue: IETF Informational
+    url: https://www.rfc-editor.org/rfc/rfc7872

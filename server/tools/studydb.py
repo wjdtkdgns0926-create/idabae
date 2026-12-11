@@ -134,7 +134,8 @@ def convert_item(raw, where, ck):
         ck.need(all(not isinstance(x, (dict, list)) for x in ch), where,
                 "보기 중에 ': '가 들어 있어 표로 읽힌 것이 있어요. 그 보기를 따옴표로 감싸 주세요")
         ck.need(len(set(map(str, ch))) == len(ch), where, "같은 보기가 두 번 있어요")
-        split = [i for i in range(1, len(ch)) if re.match(r"^\d{3}\D", str(ch[i])) and re.search(r"\d$", str(ch[i - 1]))]
+        # "1,840개"가 "1"과 "840개"로 갈라진 경우를 잡아요. IP 주소(192.168…)나 범위("224 ~ 239")는 제외해요.
+        split = [i for i in range(1, len(ch)) if re.match(r"^\d{3}[^\d.\s]", str(ch[i])) and re.search(r"\d$", str(ch[i - 1]))]
         ck.need(not split, where, "숫자의 쉼표(1,840) 때문에 보기가 둘로 나뉜 것 같아요. 보기를 따옴표로 감싸 주세요")
         a = f.get("answer")
         ck.need(isinstance(a, int) and 0 <= a < len(ch), where, f"answer({a})가 보기 범위를 벗어나요")
