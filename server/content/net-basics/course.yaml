@@ -416,3 +416,111 @@ references:
     title: "Observations on the Dropping of Packets with IPv6 Extension Headers in the Real World (RFC 7872)"
     venue: IETF Informational
     url: https://www.rfc-editor.org/rfc/rfc7872
+  rfc6335:
+    authors: [Michelle Cotton, Lars Eggert, Joe Touch, Magnus Westerlund, Stuart Cheshire]
+    year: 2011
+    title: "Internet Assigned Numbers Authority (IANA) Procedures for the Management of the Service Name and Transport Protocol Port Number Registry (RFC 6335)"
+    venue: IETF Best Current Practice (BCP 165)
+    url: https://www.rfc-editor.org/rfc/rfc6335
+  rfc768:
+    authors: Jon Postel
+    year: 1980
+    title: "User Datagram Protocol (RFC 768)"
+    venue: IETF Internet Standard (STD 6)
+    url: https://www.rfc-editor.org/rfc/rfc768
+  rfc8085:
+    authors: [Lars Eggert, Gorry Fairhurst, Greg Shepherd]
+    year: 2017
+    title: "UDP Usage Guidelines (RFC 8085)"
+    venue: IETF Best Current Practice (BCP 145)
+    url: https://www.rfc-editor.org/rfc/rfc8085
+  rfc9293:
+    authors: Wesley Eddy (ed.)
+    year: 2022
+    title: "Transmission Control Protocol (TCP) (RFC 9293)"
+    venue: IETF Internet Standard (STD 7)
+    url: https://www.rfc-editor.org/rfc/rfc9293
+  rfc4987:
+    authors: Wesley Eddy
+    year: 2007
+    title: "TCP SYN Flooding Attacks and Common Mitigations (RFC 4987)"
+    venue: IETF Informational
+    url: https://www.rfc-editor.org/rfc/rfc4987
+  rfc6298:
+    authors: [Vern Paxson, Mark Allman, Jerry Chu, Matt Sargent]
+    year: 2011
+    title: "Computing TCP's Retransmission Timer (RFC 6298)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc6298
+  rfc6528:
+    authors: [Fernando Gont, Steven M. Bellovin]
+    year: 2012
+    title: "Defending against Sequence Number Attacks (RFC 6528, RFC 9293에 통합)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc6528
+  rfc5681:
+    authors: [Mark Allman, Vern Paxson, Ethan Blanton]
+    year: 2009
+    title: "TCP Congestion Control (RFC 5681)"
+    venue: IETF Draft Standard
+    url: https://www.rfc-editor.org/rfc/rfc5681
+  cerf1974:
+    authors: [Vinton G. Cerf, Robert E. Kahn]
+    year: 1974
+    title: A Protocol for Packet Network Intercommunication
+    venue: IEEE Transactions on Communications COM-22(5), 637–648
+    url: https://doi.org/10.1109/TCOM.1974.1092259
+  akkoyunlu1975:
+    authors: [E. A. Akkoyunlu, K. Ekanadham, R. V. Huber]
+    year: 1975
+    title: Some Constraints and Tradeoffs in the Design of Network Communications
+    venue: Proc. 5th ACM Symposium on Operating Systems Principles (SOSP '75), 67–74
+    url: https://doi.org/10.1145/800213.806523
+  rfc896:
+    authors: John Nagle
+    year: 1984
+    title: "Congestion Control in IP/TCP Internetworks (RFC 896)"
+    venue: IETF RFC
+    url: https://www.rfc-editor.org/rfc/rfc896
+  rfc2018:
+    authors: [Matt Mathis, Jamshid Mahdavi, Sally Floyd, Allyn Romanow]
+    year: 1996
+    title: "TCP Selective Acknowledgment Options (RFC 2018)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc2018
+  rfc3168:
+    authors: [K. K. Ramakrishnan, Sally Floyd, David L. Black]
+    year: 2001
+    title: "The Addition of Explicit Congestion Notification (ECN) to IP (RFC 3168)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc3168
+  rfc9438:
+    authors: [Lisong Xu, Sangtae Ha, Injong Rhee, Vidhi Goel, Lars Eggert (ed.)]
+    year: 2023
+    title: "CUBIC for Fast and Long-Distance Networks (RFC 9438)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc9438
+  jacobson1988:
+    authors: [Van Jacobson, Michael J. Karels]
+    year: 1988
+    title: Congestion Avoidance and Control
+    venue: Proc. SIGCOMM '88, Computer Communication Review 18(4), 314–329
+    url: https://www.cs.bu.edu/fac/matta/Teaching/cs655-papers/p314-jacobson.pdf
+  chiu1989:
+    authors: [Dah-Ming Chiu, Raj Jain]
+    year: 1989
+    title: Analysis of the Increase and Decrease Algorithms for Congestion Avoidance in Computer Networks
+    venue: Computer Networks and ISDN Systems 17(1), 1–14
+    url: https://doi.org/10.1016/0169-7552(89)90019-6
+  mathis1997:
+    authors: [Matthew Mathis, Jeffrey Semke, Jamshid Mahdavi, Teunis Ott]
+    year: 1997
+    title: The Macroscopic Behavior of the TCP Congestion Avoidance Algorithm
+    venue: ACM SIGCOMM Computer Communication Review 27(3), 67–82
+    url: https://doi.org/10.1145/263932.264023
+  cardwell2016:
+    authors: [Neal Cardwell, Yuchung Cheng, C. Stephen Gunn, Soheil Hassas Yeganeh, Van Jacobson]
+    year: 2016
+    title: "BBR: Congestion-Based Congestion Control"
+    venue: ACM Queue 14(5), 20–53
+    url: https://doi.org/10.1145/3012426.3022184
