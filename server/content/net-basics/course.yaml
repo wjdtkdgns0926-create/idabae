@@ -524,3 +524,159 @@ references:
     title: "BBR: Congestion-Based Congestion Control"
     venue: ACM Queue 14(5), 20–53
     url: https://doi.org/10.1145/3012426.3022184
+  rfc1034:
+    authors: Paul Mockapetris
+    year: 1987
+    title: "Domain Names — Concepts and Facilities (RFC 1034)"
+    venue: IETF Internet Standard (STD 13)
+    url: https://www.rfc-editor.org/rfc/rfc1034
+  rfc1035:
+    authors: Paul Mockapetris
+    year: 1987
+    title: "Domain Names — Implementation and Specification (RFC 1035)"
+    venue: IETF Internet Standard (STD 13)
+    url: https://www.rfc-editor.org/rfc/rfc1035
+  rfc2308:
+    authors: Mark Andrews
+    year: 1998
+    title: "Negative Caching of DNS Queries (DNS NCACHE) (RFC 2308)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc2308
+  rfc5452:
+    authors: [A. Hubert, R. van Mook]
+    year: 2009
+    title: "Measures for Making DNS More Resilient against Forged Answers (RFC 5452)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc5452
+  rfc4033:
+    authors: [Roy Arends, Rob Austein, Matt Larson, Dan Massey, Scott Rose]
+    year: 2005
+    title: "DNS Security Introduction and Requirements (RFC 4033)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc4033
+  rfc7858:
+    authors: [Zi Hu, Liang Zhu, John Heidemann, Allison Mankin, Duane Wessels, Paul Hoffman]
+    year: 2016
+    title: "Specification for DNS over Transport Layer Security (TLS) (RFC 7858)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc7858
+  rfc8484:
+    authors: [Paul Hoffman, Patrick McManus]
+    year: 2018
+    title: "DNS Queries over HTTPS (DoH) (RFC 8484)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc8484
+  rfc9156:
+    authors: [Stéphane Bortzmeyer, Ralph Dolmans, Paul Hoffman]
+    year: 2021
+    title: "DNS Query Name Minimisation to Improve Privacy (RFC 9156)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc9156
+  mockapetris1988:
+    authors: [Paul V. Mockapetris, Kevin J. Dunlap]
+    year: 1988
+    title: Development of the Domain Name System
+    venue: Proc. SIGCOMM '88, Computer Communication Review 18(4), 123–133
+    url: https://www.cs.princeton.edu/courses/archive/fall08/cos561/papers/mockapetris88.pdf
+  jung2002:
+    authors: [Jaeyeon Jung, Emil Sit, Hari Balakrishnan, Robert Morris]
+    year: 2002
+    title: DNS Performance and the Effectiveness of Caching
+    venue: IEEE/ACM Transactions on Networking 10(5), 589–603
+    url: https://www.cs.princeton.edu/courses/archive/fall06/cos561/papers/jung02.pdf
+  rfc9110:
+    authors: [Roy T. Fielding (ed.), Mark Nottingham (ed.), Julian Reschke (ed.)]
+    year: 2022
+    title: "HTTP Semantics (RFC 9110)"
+    venue: IETF Internet Standard (STD 97)
+    url: https://www.rfc-editor.org/rfc/rfc9110
+  rfc9113:
+    authors: [Martin Thomson (ed.), Cory Benfield (ed.)]
+    year: 2022
+    title: "HTTP/2 (RFC 9113)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc9113
+  rfc9114:
+    authors: Mike Bishop (ed.)
+    year: 2022
+    title: "HTTP/3 (RFC 9114)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc9114
+  rfc9000:
+    authors: [Jana Iyengar (ed.), Martin Thomson (ed.)]
+    year: 2021
+    title: "QUIC: A UDP-Based Multiplexed and Secure Transport (RFC 9000)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc9000
+  rfc6265:
+    authors: Adam Barth
+    year: 2011
+    title: "HTTP State Management Mechanism (RFC 6265)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc6265
+  rfc5321:
+    authors: John Klensin
+    year: 2008
+    title: "Simple Mail Transfer Protocol (RFC 5321)"
+    venue: IETF Draft Standard
+    url: https://www.rfc-editor.org/rfc/rfc5321
+  rfc6409:
+    authors: [Randall Gellens, John Klensin]
+    year: 2011
+    title: "Message Submission for Mail (RFC 6409)"
+    venue: IETF Internet Standard (STD 72)
+    url: https://www.rfc-editor.org/rfc/rfc6409
+  rfc9051:
+    authors: [Alexey Melnikov (ed.), Barry Leiba (ed.)]
+    year: 2021
+    title: "Internet Message Access Protocol (IMAP) — Version 4rev2 (RFC 9051)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc9051
+  rfc1939:
+    authors: [John G. Myers, Marshall T. Rose]
+    year: 1996
+    title: "Post Office Protocol — Version 3 (RFC 1939)"
+    venue: IETF Internet Standard (STD 53)
+    url: https://www.rfc-editor.org/rfc/rfc1939
+  rfc4251:
+    authors: [Tatu Ylonen, Chris Lonvick (ed.)]
+    year: 2006
+    title: "The Secure Shell (SSH) Protocol Architecture (RFC 4251)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc4251
+  rfc959:
+    authors: [Jon Postel, Joyce Reynolds]
+    year: 1985
+    title: "File Transfer Protocol (FTP) (RFC 959)"
+    venue: IETF Internet Standard (STD 9)
+    url: https://www.rfc-editor.org/rfc/rfc959
+  rfc3411:
+    authors: [David Harrington, Randy Presuhn, Bert Wijnen]
+    year: 2002
+    title: "An Architecture for Describing SNMP Management Frameworks (RFC 3411)"
+    venue: IETF Internet Standard (STD 62)
+    url: https://www.rfc-editor.org/rfc/rfc3411
+  rfc5905:
+    authors: [David L. Mills, Jim Martin (ed.), Jack Burbank, William Kasch]
+    year: 2010
+    title: "Network Time Protocol Version 4: Protocol and Algorithms Specification (RFC 5905)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc5905
+  rfc1001:
+    authors: NetBIOS Working Group
+    year: 1987
+    title: "Protocol Standard for a NetBIOS Service on a TCP/UDP Transport: Concepts and Methods (RFC 1001)"
+    venue: IETF Internet Standard (STD 19)
+    url: https://www.rfc-editor.org/rfc/rfc1001
+  langley2017:
+    authors: [Adam Langley, Alistair Riddoch, Alyssa Wilk, Antonio Vicente, Charles Krasic, et al.]
+    year: 2017
+    title: "The QUIC Transport Protocol: Design and Internet-Scale Deployment"
+    venue: Proc. ACM SIGCOMM 2017, 183–196
+    url: https://doi.org/10.1145/3098822.3098842
+  stoica2001:
+    authors: [Ion Stoica, Robert Morris, David Karger, M. Frans Kaashoek, Hari Balakrishnan]
+    year: 2001
+    title: "Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications"
+    venue: Proc. ACM SIGCOMM '01 (San Diego)
+    url: https://pdos.csail.mit.edu/archive/6.824-2012/papers/stoica-chord.pdf
