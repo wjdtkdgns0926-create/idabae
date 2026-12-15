@@ -680,3 +680,57 @@ references:
     title: "Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications"
     venue: Proc. ACM SIGCOMM '01 (San Diego)
     url: https://pdos.csail.mit.edu/archive/6.824-2012/papers/stoica-chord.pdf
+  rfc3927:
+    authors: [Stuart Cheshire, Bernard Aboba, Erik Guttman]
+    year: 2005
+    title: "Dynamic Configuration of IPv4 Link-Local Addresses (RFC 3927)"
+    venue: IETF Proposed Standard
+    url: https://www.rfc-editor.org/rfc/rfc3927
+  augustin2006:
+    authors: [Brice Augustin, Xavier Cuvellier, Benjamin Orgogozo, Fabien Viger, Timur Friedman, Matthieu Latapy, Clémence Magnien, Renata Teixeira]
+    year: 2006
+    title: Avoiding Traceroute Anomalies with Paris Traceroute
+    venue: Proc. ACM Internet Measurement Conference (IMC '06), 153–158
+    url: https://dblp.org/rec/conf/imc/AugustinCOVFLMT06.html
+  viger2008:
+    authors: [Fabien Viger, Brice Augustin, Xavier Cuvellier, Clémence Magnien, Matthieu Latapy, Timur Friedman, Renata Teixeira]
+    year: 2008
+    title: Detection, Understanding, and Prevention of Traceroute Measurement Artifacts
+    venue: Computer Networks 52(5), 998–1018
+    url: https://doi.org/10.1016/j.comnet.2007.11.017
+  mccanne1993:
+    authors: [Steven McCanne, Van Jacobson]
+    year: 1993
+    title: "The BSD Packet Filter: A New Architecture for User-level Packet Capture"
+    venue: Proc. USENIX Winter 1993 Conference (San Diego), 259–270
+    url: https://www.usenix.org/conference/usenix-winter-1993-conference/bsd-packet-filter-new-architecture-user-level-packet
+  mckeown2008:
+    authors: [Nick McKeown, Tom Anderson, Hari Balakrishnan, Guru Parulkar, Larry Peterson, Jennifer Rexford, Scott Shenker, Jonathan Turner]
+    year: 2008
+    title: "OpenFlow: Enabling Innovation in Campus Networks"
+    venue: ACM SIGCOMM Computer Communication Review 38(2), 69–74 (편집자 노트, 동료 평가 없음)
+    url: https://doi.org/10.1145/1355734.1355746
+  feamster2014:
+    authors: [Nick Feamster, Jennifer Rexford, Ellen Zegura]
+    year: 2014
+    title: "The Road to SDN: An Intellectual History of Programmable Networks"
+    venue: ACM SIGCOMM Computer Communication Review 44(2), 87–98
+    url: https://courses.cs.washington.edu/courses/cse550/20au/papers/CSE550.SDN.pdf
+  alfares2008:
+    authors: [Mohammad Al-Fares, Alexander Loukissas, Amin Vahdat]
+    year: 2008
+    title: A Scalable, Commodity Data Center Network Architecture
+    venue: Proc. ACM SIGCOMM 2008, 63–74
+    url: https://doi.org/10.1145/1402958.1402967
+  rfc7348:
+    authors: [M. Mahalingam, D. Dutt, K. Duda, P. Agarwal, L. Kreeger, T. Sridhar, M. Bursell, C. Wright]
+    year: 2014
+    title: "Virtual eXtensible Local Area Network (VXLAN) (RFC 7348)"
+    venue: IETF Informational
+    url: https://www.rfc-editor.org/rfc/rfc7348
+  mell2011:
+    authors: [Peter Mell, Timothy Grance]
+    year: 2011
+    title: "The NIST Definition of Cloud Computing (SP 800-145)"
+    venue: NIST Special Publication 800-145
+    url: https://doi.org/10.6028/NIST.SP.800-145
