@@ -1,0 +1,172 @@
+# 네트워크 보안 — 정식 과정 원고 (과목 정보)
+# 이 파일과 units/*.yaml 을 고친 뒤  DB_만들기.bat  (또는 python tools/build_db.py) 를 실행하면 앱에 반영돼요.
+# 원칙: 공격은 '원리 → 약한 곳 → 막는 법 → 알아채는 법'까지만. 공격 절차 · 도구 사용법 · 코드는 넣지 않아요.
+
+id: net-sec
+title: 네트워크 보안
+icon: "🔥"
+category: security
+level: 중급
+level_range: 중급 → 대학원 심화
+color: "#00CD9C"
+prerequisites: [net-basics, sec-intro]
+description: >-
+  정보보안기사(2027~2029 출제기준) 「네트워크 보안」의 공격 원리와 대응, 보안 프로토콜, 보안 장비와 관제를
+  시험 · 실무 수준까지, 그리고 각 유닛 끝의 '심화' 레슨에서 원 논문 · RFC · 측정 연구까지 다뤄요.
+
+# 아직 제작 중인 유닛 (과목 경로에 회색으로 보여요)
+planned:
+  - number: 3
+    part: "2부 계층별 공격의 원리와 대응"
+    title: "2계층 — 스니핑과 스푸핑"
+    goal: "ARP 스푸핑 · MAC 플러딩 · DHCP 스푸핑의 원리와 포트 보안 · DHCP 스누핑 · DAI · 802.1X 대응을 설명한다"
+  - number: 4
+    part: "2부 계층별 공격의 원리와 대응"
+    title: "3 · 4계층 — IP · TCP 공격"
+    goal: "IP 스푸핑 · 순서 번호 예측 · 세션 가로채기의 원리와 출발지 검증(BCP 38 · uRPF) 대응을 설명한다"
+  - number: 5
+    part: "2부 계층별 공격의 원리와 대응"
+    title: "서비스 거부(DoS · DDoS)"
+    goal: "자원 · 대역폭 · 응용 고갈과 반사 · 증폭의 원리, SYN 쿠키 · RTBH · 스크러빙 대응을 설명한다. (심화) 백스캐터와 증폭률 계산"
+  - number: 6
+    part: "2부 계층별 공격의 원리와 대응"
+    title: "응용 서비스 · 원격 접속 공격"
+    goal: "DNS · 메일 · 원격 접속 서비스의 약점과 SPF · DKIM · DMARC · 접속 통제 대응을 설명한다"
+  - number: 7
+    part: "3부 보안 프로토콜"
+    title: "SSL/TLS"
+    goal: "TLS 1.2 · 1.3 핸드셰이크와 인증서 검증, 전방 비밀성, HSTS, TLS 가로채기를 설명한다"
+  - number: 8
+    part: "3부 보안 프로토콜"
+    title: "IPsec과 VPN"
+    goal: "AH · ESP, 전송 · 터널 모드, IKEv2, SSL VPN, WireGuard를 비교한다"
+  - number: 9
+    part: "3부 보안 프로토콜"
+    title: "무선 LAN 보안"
+    goal: "WEP의 실패, WPA2 · WPA3, 802.1X/EAP, 가짜 AP 대응을 설명한다"
+  - number: 10
+    part: "4부 방어 장비와 아키텍처"
+    title: "방화벽과 DMZ"
+    goal: "방화벽 종류와 규칙 순서, DMZ 설계, NAT 정책을 판단한다. (심화) 규칙 이상 분석"
+  - number: 11
+    part: "4부 방어 장비와 아키텍처"
+    title: "IDS · IPS"
+    goal: "시그니처 · 이상 탐지, 배치 방식, 오탐 · 미탐을 설명한다. (심화) 기저율 오류 계산"
+  - number: 12
+    part: "4부 방어 장비와 아키텍처"
+    title: "접근 통제 장비와 경계"
+    goal: "NAC · 망분리 · WAF · UTM · Anti-DDoS · 허니팟의 역할을 비교한다"
+  - number: 13
+    part: "5부 관제와 분석"
+    title: "로그 · 패킷 분석과 관제"
+    goal: "장비별 로그와 NetFlow를 읽고 SIEM에서 상관 분석한다"
+  - number: 14
+    part: "5부 관제와 분석"
+    title: "역추적과 악성코드 분석 도구"
+    goal: "IP 역추적의 어려움과 기법, 악성코드 분석 도구의 원리를 설명한다. (심화) 확률적 패킷 표시 계산"
+  - number: 15
+    part: "6부 차세대 네트워크 보안"
+    title: "SASE · ZTNA · XDR"
+    goal: "SSE · SASE, ZTNA와 VPN의 차이, EDR · NDR · XDR · SOAR를 설명한다"
+  - number: 16
+    part: "마무리"
+    title: "종합 평가"
+    goal: "과목 전체 범위의 모의 평가와 심화 종합 평가"
+
+references:
+  exam2027:
+    authors: 한국방송통신전파진흥원
+    year: 2026
+    title: 정보보안기사 출제기준 (적용기간 2027.1.1~2029.12.31) — 네트워크 보안 › 네트워크 기반 공격기술의 이해 및 대응 · 네트워크 보안 기술
+    venue: 자격검정 출제기준
+  exam2027p:
+    authors: 한국방송통신전파진흥원
+    year: 2026
+    title: 정보보안기사 실기 출제기준 (적용기간 2027.1.1~2029.12.31) — 정보보안 실무 › 네트워크 보안
+    venue: 자격검정 출제기준
+  lawnet48:
+    authors: 대한민국 국회
+    year: 2024
+    title: 정보통신망 이용촉진 및 정보보호 등에 관한 법률 제48조(정보통신망 침해행위 등의 금지) · 제71조(벌칙) — 2024. 1. 23. 개정
+    venue: 법률
+  scourt2021do1533:
+    authors: 대법원
+    year: 2022
+    title: 대법원 2022. 5. 12. 선고 2021도1533 판결 (정보통신망 침입에서 접근권한을 정하는 주체)
+    venue: 판례
+  nist800115:
+    authors: [Karen Scarfone, Murugiah Souppaya, Amanda Cody, Angela Orebaugh]
+    year: 2008
+    title: "Technical Guide to Information Security Testing and Assessment"
+    venue: NIST Special Publication 800-115
+    url: https://doi.org/10.6028/NIST.SP.800-115
+  bellovin1989:
+    authors: Steven M. Bellovin
+    year: 1989
+    title: Security Problems in the TCP/IP Protocol Suite
+    venue: ACM SIGCOMM Computer Communication Review 19(2), 32–48
+  bellovin2004:
+    authors: Steven M. Bellovin
+    year: 2004
+    title: "A Look Back at \"Security Problems in the TCP/IP Protocol Suite\""
+    venue: 20th Annual Computer Security Applications Conference (ACSAC), 229–249
+    url: https://academiccommons.columbia.edu/doi/10.7916/D8CZ3DVD
+  rfc3552:
+    authors: [Eric Rescorla, Brian Korver]
+    year: 2003
+    title: "Guidelines for Writing RFC Text on Security Considerations (BCP 72)"
+    venue: IETF RFC 3552
+    url: https://www.rfc-editor.org/rfc/rfc3552
+  rfc7258:
+    authors: [Stephen Farrell, Hannes Tschofenig]
+    year: 2014
+    title: "Pervasive Monitoring Is an Attack (BCP 188)"
+    venue: IETF RFC 7258
+    url: https://doi.org/10.17487/RFC7258
+  dolevyao1983:
+    authors: [Danny Dolev, Andrew C. Yao]
+    year: 1983
+    title: On the Security of Public Key Protocols
+    venue: IEEE Transactions on Information Theory 29(2), 198–208
+    url: https://doi.org/10.1109/TIT.1983.1056650
+  rfc9293:
+    authors: Wesley M. Eddy (ed.)
+    year: 2022
+    title: Transmission Control Protocol (TCP)
+    venue: IETF RFC 9293 (STD 7)
+    url: https://www.rfc-editor.org/rfc/rfc9293
+  rfc6528:
+    authors: [Fernando Gont, Steven M. Bellovin]
+    year: 2012
+    title: Defending against Sequence Number Attacks
+    venue: IETF RFC 6528
+    url: https://www.rfc-editor.org/rfc/rfc6528
+  rfc1122:
+    authors: Robert Braden (ed.)
+    year: 1989
+    title: "Requirements for Internet Hosts — Communication Layers"
+    venue: IETF RFC 1122
+    url: https://www.rfc-editor.org/rfc/rfc1122
+  jung2004:
+    authors: [Jaeyeon Jung, Vern Paxson, Arthur W. Berger, Hari Balakrishnan]
+    year: 2004
+    title: Fast Portscan Detection Using Sequential Hypothesis Testing
+    venue: IEEE Symposium on Security and Privacy, 211–225
+    url: https://doi.org/10.1109/SECPRI.2004.1301325
+  wald1947:
+    authors: Abraham Wald
+    year: 1947
+    title: Sequential Analysis
+    venue: John Wiley & Sons
+  durumeric2013:
+    authors: [Zakir Durumeric, Eric Wustrow, J. Alex Halderman]
+    year: 2013
+    title: "ZMap: Fast Internet-wide Scanning and Its Security Applications"
+    venue: 22nd USENIX Security Symposium, 605–620
+    url: https://www.usenix.org/conference/usenixsecurity13/technical-sessions/paper/durumeric
+  durumeric2024:
+    authors: [Zakir Durumeric, David Adrian, Phillip Stephens, Eric Wustrow, J. Alex Halderman]
+    year: 2024
+    title: Ten Years of ZMap
+    venue: ACM Internet Measurement Conference (IMC '24)
+    url: https://doi.org/10.1145/3646547.3689012
