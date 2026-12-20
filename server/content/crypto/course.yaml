@@ -156,3 +156,206 @@ references:
     title: "Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice"
     venue: ACM CCS 2015 (최우수 논문상), CACM 62(1) 2019 재수록
     url: https://doi.org/10.1145/2810103.2813707
+  # ── U03 ──
+  sp80090a:
+    authors: [Elaine Barker, John Kelsey]
+    year: 2015
+    title: Recommendation for Random Number Generation Using Deterministic Random Bit Generators
+    venue: NIST SP 800-90A Rev. 1 (Dual_EC_DRBG 삭제)
+    url: https://doi.org/10.6028/NIST.SP.800-90Ar1
+  sp80090b:
+    authors: [Meltem Sönmez Turan, Elaine Barker, John Kelsey, Kerry McKay, Mary Baish, Michael Boyle]
+    year: 2018
+    title: Recommendation for the Entropy Sources Used for Random Bit Generation
+    venue: NIST SP 800-90B
+    url: https://doi.org/10.6028/NIST.SP.800-90B
+  sp80090c:
+    authors: [Elaine Barker, John Kelsey, Kerry McKay, Allen Roginsky, Meltem Sönmez Turan]
+    year: 2025
+    title: Recommendation for Random Bit Generator (RBG) Constructions
+    venue: NIST SP 800-90C (2025. 9.)
+    url: https://doi.org/10.6028/NIST.SP.800-90C
+  yilek2009:
+    authors: [Scott Yilek, Eric Rescorla, Hovav Shacham, Brandon Enright, Stefan Savage]
+    year: 2009
+    title: "When Private Keys are Public: Results from the 2008 Debian OpenSSL Vulnerability"
+    venue: ACM IMC 2009, 15–27
+    url: https://doi.org/10.1145/1644893.1644896
+  heninger2012:
+    authors: [Nadia Heninger, Zakir Durumeric, Eric Wustrow, J. Alex Halderman]
+    year: 2012
+    title: "Mining Your Ps and Qs: Detection of Widespread Weak Keys in Network Devices"
+    venue: 21st USENIX Security Symposium, 205–220 (최우수 논문상)
+    url: https://factorable.net/paper.html
+  checkoway2014:
+    authors: [Stephen Checkoway, Ruben Niederhagen, Adam Everspaugh, Matthew Green, Tanja Lange, Thomas Ristenpart, Daniel J. Bernstein, Jake Maskiewicz, Hovav Shacham, Matthew Fredrikson]
+    year: 2014
+    title: On the Practical Exploitability of Dual EC in TLS Implementations
+    venue: 23rd USENIX Security Symposium
+    url: https://www.usenix.org/conference/usenixsecurity14/technical-sessions/presentation/checkoway
+  # ── U04 ──
+  daemen2002:
+    authors: [Joan Daemen, Vincent Rijmen]
+    year: 2002
+    title: AES and the Wide Trail Design Strategy / The Design of Rijndael
+    venue: EUROCRYPT 2002, LNCS 2332 · Springer 단행본(2002)
+    url: https://doi.org/10.1007/3-540-46035-7_7
+  sp800232:
+    authors: [Meltem Sönmez Turan, Kerry A. McKay, Donghoon Chang, Jinkeon Kang, John Kelsey]
+    year: 2025
+    title: "Ascon-Based Lightweight Cryptography Standards for Constrained Devices: Authenticated Encryption, Hash, and Extendable Output Functions"
+    venue: NIST SP 800-232 (2025. 8. 13.)
+    url: https://doi.org/10.6028/NIST.SP.800-232
+  bogdanov2011:
+    authors: [Andrey Bogdanov, Dmitry Khovratovich, Christian Rechberger]
+    year: 2011
+    title: Biclique Cryptanalysis of the Full AES
+    venue: ASIACRYPT 2011, LNCS 7073, 344–371
+    url: https://eprint.iacr.org/2011/449
+  lea2013:
+    authors: [Deukjo Hong, Jung-Keun Lee, Dong-Chan Kim, Daesung Kwon, Kwon Ho Ryu, Dong-Geon Lee]
+    year: 2013
+    title: "LEA: A 128-Bit Block Cipher for Fast Encryption on Common Processors"
+    venue: WISA 2013, LNCS 8267 (ISO/IEC 29192-2:2019 수록)
+  aria5794:
+    authors: [J. Lee, J. Lee, J. Kim, D. Kwon, C. Kim]
+    year: 2010
+    title: A Description of the ARIA Encryption Algorithm
+    venue: RFC 5794
+    url: https://www.rfc-editor.org/rfc/rfc5794
+  # ── U05 ──
+  biham1991:
+    authors: [Eli Biham, Adi Shamir]
+    year: 1991
+    title: Differential Cryptanalysis of DES-like Cryptosystems
+    venue: Journal of Cryptology 4(1), 3–72
+    url: https://doi.org/10.1007/BF00630563
+  matsui1993:
+    authors: Mitsuru Matsui
+    year: 1993
+    title: Linear Cryptanalysis Method for DES Cipher
+    venue: EUROCRYPT '93, LNCS 765, 386–397
+    url: https://doi.org/10.1007/3-540-48285-7_33
+  matsui1994:
+    authors: Mitsuru Matsui
+    year: 1994
+    title: The First Experimental Cryptanalysis of the Data Encryption Standard
+    venue: CRYPTO '94, LNCS 839
+    url: https://doi.org/10.1007/3-540-48658-5_1
+  coppersmith1994:
+    authors: Don Coppersmith
+    year: 1994
+    title: The Data Encryption Standard (DES) and Its Strength Against Attacks
+    venue: IBM Journal of Research and Development 38(3), 243–250
+    url: https://doi.org/10.1147/rd.383.0243
+  present2007:
+    authors: [Andrey Bogdanov, Lars R. Knudsen, Gregor Leander, Christof Paar, Axel Poschmann, Matthew J. B. Robshaw, Yannick Seurin, C. Vikkelsoe]
+    year: 2007
+    title: "PRESENT: An Ultra-Lightweight Block Cipher"
+    venue: CHES 2007, LNCS 4727
+  # ── U06 ──
+  rfc8439:
+    authors: [Y. Nir, A. Langley]
+    year: 2018
+    title: ChaCha20 and Poly1305 for IETF Protocols
+    venue: RFC 8439
+    url: https://www.rfc-editor.org/rfc/rfc8439
+  sp80038d:
+    authors: Morris Dworkin
+    year: 2007
+    title: "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC"
+    venue: NIST SP 800-38D
+    url: https://doi.org/10.6028/NIST.SP.800-38D
+  alfardan2013:
+    authors: [Nadhem AlFardan, Daniel J. Bernstein, Kenneth G. Paterson, Bertram Poettering, Jacob C. N. Schuldt]
+    year: 2013
+    title: On the Security of RC4 in TLS
+    venue: 22nd USENIX Security Symposium, 305–320
+    url: https://www.usenix.org/conference/usenixsecurity13/technical-sessions/paper/alfardan
+  rfc7465:
+    authors: A. Popov
+    year: 2015
+    title: Prohibiting RC4 Cipher Suites
+    venue: RFC 7465
+    url: https://www.rfc-editor.org/rfc/rfc7465
+  joux2006:
+    authors: Antoine Joux
+    year: 2006
+    title: Authentication Failures in NIST Version of GCM
+    venue: NIST 공개 의견서 (GCM 표준화 과정)
+  bock2016:
+    authors: [Hanno Böck, Aaron Zauner, Sean Devlin, Juraj Somorovsky, Philipp Jovanovic]
+    year: 2016
+    title: "Nonce-Disrespecting Adversaries: Practical Forgery Attacks on GCM in TLS"
+    venue: 10th USENIX Workshop on Offensive Technologies (WOOT 16)
+    url: https://www.usenix.org/conference/woot16/workshop-program/presentation/bock
+  rs2006:
+    authors: [Phillip Rogaway, Thomas Shrimpton]
+    year: 2006
+    title: A Provable-Security Treatment of the Key-Wrap Problem
+    venue: EUROCRYPT 2006, LNCS 4004 (SIV 제안)
+  rfc8452:
+    authors: [S. Gueron, A. Langley, Y. Lindell]
+    year: 2019
+    title: "AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption"
+    venue: RFC 8452
+    url: https://www.rfc-editor.org/rfc/rfc8452
+  # ── U07 ──
+  merkle1989:
+    authors: Ralph C. Merkle
+    year: 1989
+    title: One Way Hash Functions and DES
+    venue: CRYPTO '89, LNCS 435, 428–446
+  damgard1989:
+    authors: Ivan B. Damgård
+    year: 1989
+    title: A Design Principle for Hash Functions
+    venue: CRYPTO '89, LNCS 435, 416–427
+  rfc2104:
+    authors: [H. Krawczyk, M. Bellare, R. Canetti]
+    year: 1997
+    title: "HMAC: Keyed-Hashing for Message Authentication"
+    venue: RFC 2104
+    url: https://www.rfc-editor.org/rfc/rfc2104
+  fips202:
+    authors: NIST
+    year: 2015
+    title: "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions"
+    venue: FIPS 202 (2015. 8.)
+    url: https://doi.org/10.6028/NIST.FIPS.202
+  bertoni2008:
+    authors: [Guido Bertoni, Joan Daemen, Michaël Peeters, Gilles Van Assche]
+    year: 2008
+    title: On the Indifferentiability of the Sponge Construction
+    venue: EUROCRYPT 2008, LNCS 4965, 181–197
+    url: https://doi.org/10.1007/978-3-540-78967-3_11
+  rfc9106:
+    authors: [A. Biryukov, D. Dinu, D. Khovratovich, S. Josefsson]
+    year: 2021
+    title: Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications
+    venue: RFC 9106 (2021. 9.)
+    url: https://www.rfc-editor.org/rfc/rfc9106
+  sp800132:
+    authors: [Meltem Sönmez Turan, Elaine Barker, William Burr, Lily Chen]
+    year: 2010
+    title: "Recommendation for Password-Based Key Derivation, Part 1: Storage Applications"
+    venue: NIST SP 800-132
+    url: https://doi.org/10.6028/NIST.SP.800-132
+  wang2005md5:
+    authors: [Xiaoyun Wang, Hongbo Yu]
+    year: 2005
+    title: How to Break MD5 and Other Hash Functions
+    venue: EUROCRYPT 2005, LNCS 3494 (최우수 논문상)
+    url: https://doi.org/10.1007/11426639_2
+  wang2005sha1:
+    authors: [Xiaoyun Wang, Yiqun Lisa Yin, Hongbo Yu]
+    year: 2005
+    title: Finding Collisions in the Full SHA-1
+    venue: CRYPTO 2005, LNCS 3621, 17–36 (최우수 논문상)
+    url: https://doi.org/10.1007/11535218_2
+  leurent2020:
+    authors: [Gaëtan Leurent, Thomas Peyrin]
+    year: 2020
+    title: "SHA-1 is a Shambles: First Chosen-Prefix Collision on SHA-1 and Application to the PGP Web of Trust"
+    venue: 29th USENIX Security Symposium, 1839–1856
+    url: https://eprint.iacr.org/2020/014
