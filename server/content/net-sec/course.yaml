@@ -579,3 +579,86 @@ references:
     year: 2025
     title: 국가 망 보안체계(N²SF) 보안 가이드라인
     venue: 국가정보원 (2025. 1. 공개, 이후 개정)
+  # ── 5 · 6부 ──
+  alahmadi2022:
+    authors: [Bushra A. Alahmadi, Louise Axon, Ivan Martinovic]
+    year: 2022
+    title: "99% False Positives: A Qualitative Study of SOC Analysts' Perspectives on Security Alarms"
+    venue: 31st USENIX Security Symposium
+    url: https://www.usenix.org/conference/usenixsecurity22/presentation/alahmadi
+  yang2024:
+    authors: [Limin Yang, Zhi Chen, Chenkai Wang, Zhenning Zhang, Sushruth Booma, Phuong Cao, Constantin Adam, Alexander Withers, Zbigniew Kalbarczyk, Ravishankar K. Iyer, Gang Wang]
+    year: 2024
+    title: "True Attacks, Attack Attempts, or Benign Triggers? An Empirical Measurement of Network Alerts in a Security Operations Center"
+    venue: 33rd USENIX Security Symposium
+    url: https://www.usenix.org/conference/usenixsecurity24/presentation/yang-limin
+  hassan2019:
+    authors: [Wajih Ul Hassan, Shengjian Guo, Ding Li, Zhengzhang Chen, Kangkook Jee, Zhichun Li, Adam Bates]
+    year: 2019
+    title: "NoDoze: Combatting Threat Alert Fatigue with Automated Provenance Triage"
+    venue: NDSS 2019
+    url: https://dx.doi.org/10.14722/ndss.2019.23349
+  rfc3227:
+    authors: [D. Brezinski, T. Killalea]
+    year: 2002
+    title: Guidelines for Evidence Collection and Archiving
+    venue: RFC 3227 (BCP 55)
+    url: https://www.rfc-editor.org/rfc/rfc3227
+  savage2000:
+    authors: [Stefan Savage, David Wetherall, Anna Karlin, Tom Anderson]
+    year: 2000
+    title: Practical Network Support for IP Traceback
+    venue: ACM SIGCOMM 2000, 295–306 (확장판 IEEE/ACM ToN 9(3), 2001)
+    url: https://homes.cs.washington.edu/~tom/pubs/traceback.html
+  snoeren2001:
+    authors: [Alex C. Snoeren, Craig Partridge, Luis A. Sanchez, Christine E. Jones, Fabrice Tchakountio, Stephen T. Kent, W. Timothy Strayer]
+    year: 2001
+    title: Hash-Based IP Traceback
+    venue: ACM SIGCOMM 2001 (확장판 IEEE/ACM ToN 10(6), 2002)
+    url: https://doi.org/10.1109/TNET.2002.804827
+  rossow2012:
+    authors: [Christian Rossow, Christian J. Dietrich, Chris Grier, Christian Kreibich, Vern Paxson, Norbert Pohlmann, Herbert Bos, Maarten van Steen]
+    year: 2012
+    title: "Prudent Practices for Designing Malware Experiments: Status Quo and Outlook"
+    venue: IEEE Symposium on Security and Privacy 2012, 65–79
+    url: https://doi.org/10.1109/SP.2012.14
+  ward2014:
+    authors: [Rory Ward, Betsy Beyer]
+    year: 2014
+    title: "BeyondCorp: A New Approach to Enterprise Security"
+    venue: ";login: 39(6), 6–11"
+    url: https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/
+  osborn2016:
+    authors: [Barclay Osborn, Justin McWilliams, Betsy Beyer, Max Saltonstall]
+    year: 2016
+    title: "BeyondCorp: Design to Deployment at Google"
+    venue: ";login: 41(1)"
+    url: https://www.usenix.org/publications/login/spring2016/osborn
+  nist800207:
+    authors: [Scott Rose, Oliver Borchert, Stu Mitchell, Sean Connelly]
+    year: 2020
+    title: Zero Trust Architecture
+    venue: NIST Special Publication 800-207
+    url: https://doi.org/10.6028/NIST.SP.800-207
+  cisa2023ztmm:
+    authors: CISA
+    year: 2023
+    title: Zero Trust Maturity Model, Version 2.0
+    venue: Cybersecurity and Infrastructure Security Agency (2023. 4.)
+    url: https://www.cisa.gov/sites/default/files/2023-04/zero_trust_maturity_model_v2_508.pdf
+  kisa2024zt:
+    authors: 과학기술정보통신부 · 한국인터넷진흥원
+    year: 2024
+    title: 제로트러스트 가이드라인 2.0
+    venue: 과학기술정보통신부 · KISA (2024. 12.)
+  gartner2019sase:
+    authors: [Lawrence Orans, Joe Skorupa, Neil MacDonald]
+    year: 2019
+    title: The Future of Network Security Is in the Cloud
+    venue: Gartner 보고서 (2019. 8. 30.)
+  arp2022:
+    authors: [Daniel Arp, Erwin Quiring, Feargus Pendlebury, Alexander Warnecke, Fabio Pierazzi, Christian Wressnegger, Lorenzo Cavallaro, Konrad Rieck]
+    year: 2022
+    title: "Dos and Don'ts of Machine Learning in Computer Security"
+    venue: 31st USENIX Security Symposium
+    url: https://www.usenix.org/conference/usenixsecurity22/presentation/arp
