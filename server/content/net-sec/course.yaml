@@ -502,3 +502,80 @@ references:
     title: Opportunistic Wireless Encryption
     venue: IETF RFC 8110
     url: https://www.rfc-editor.org/rfc/rfc8110
+  # ── 4부 ──
+  nist80041:
+    authors: [Karen Scarfone, Paul Hoffman]
+    year: 2009
+    title: Guidelines on Firewalls and Firewall Policy
+    venue: NIST Special Publication 800-41 Rev. 1
+    url: https://doi.org/10.6028/NIST.SP.800-41r1
+  wool2004:
+    authors: Avishai Wool
+    year: 2004
+    title: A Quantitative Study of Firewall Configuration Errors
+    venue: IEEE Computer 37(6), 62–67
+    url: https://doi.org/10.1109/MC.2004.2
+  wool2010:
+    authors: Avishai Wool
+    year: 2010
+    title: "Trends in Firewall Configuration Errors: Measuring the Holes in Swiss Cheese"
+    venue: IEEE Internet Computing 14(4), 58–65
+    url: https://doi.org/10.1109/MIC.2010.29
+  alshaer2004:
+    authors: [Ehab S. Al-Shaer, Hazem H. Hamed]
+    year: 2004
+    title: Modeling and Management of Firewall Policies
+    venue: IEEE Transactions on Network and Service Management 1(1), 2–10
+    url: https://doi.org/10.1109/TNSM.2004.4623689
+  denning1987:
+    authors: Dorothy E. Denning
+    year: 1987
+    title: An Intrusion-Detection Model
+    venue: IEEE Transactions on Software Engineering SE-13(2), 222–232
+    url: https://doi.org/10.1109/TSE.1987.232894
+  paxson1999:
+    authors: Vern Paxson
+    year: 1999
+    title: "Bro: A System for Detecting Network Intruders in Real-Time"
+    venue: Computer Networks 31(23–24), 2435–2463 (초판 USENIX Security 1998)
+    url: https://www.icir.org/vern/papers/bro-CN99.html
+  axelsson2000:
+    authors: Stefan Axelsson
+    year: 2000
+    title: The Base-Rate Fallacy and the Difficulty of Intrusion Detection
+    venue: ACM Transactions on Information and System Security 3(3), 186–205
+    url: https://doi.org/10.1145/357830.357849
+  ptacek1998:
+    authors: [Thomas H. Ptacek, Timothy N. Newsham]
+    year: 1998
+    title: "Insertion, Evasion, and Denial of Service: Eluding Network Intrusion Detection"
+    venue: Secure Networks, Inc. 기술 보고서
+  handley2001:
+    authors: [Mark Handley, Vern Paxson, Christian Kreibich]
+    year: 2001
+    title: "Network Intrusion Detection: Evasion, Traffic Normalization, and End-to-End Protocol Semantics"
+    venue: 10th USENIX Security Symposium, 115–131
+    url: https://www.usenix.org/conference/10th-usenix-security-symposium/network-intrusion-detection-evasion-traffic-normalization
+  sommer2010:
+    authors: [Robin Sommer, Vern Paxson]
+    year: 2010
+    title: "Outside the Closed World: On Using Machine Learning for Network Intrusion Detection"
+    venue: IEEE Symposium on Security and Privacy 2010, 305–316
+    url: https://doi.org/10.1109/SP.2010.25
+  provos2004:
+    authors: Niels Provos
+    year: 2004
+    title: A Virtual Honeypot Framework
+    venue: 13th USENIX Security Symposium, 1–14
+    url: https://www.usenix.org/conference/13th-usenix-security-symposium/virtual-honeypot-framework
+  senate2014target:
+    authors: U.S. Senate Committee on Commerce, Science, and Transportation (Majority Staff)
+    year: 2014
+    title: "A \"Kill Chain\" Analysis of the 2013 Target Data Breach"
+    venue: Majority Staff Report for Chairman Rockefeller, 2014. 3. 26.
+    url: https://www.commerce.senate.gov/services/files/24d3c229-4f2f-405d-b8db-a3a67f183883
+  n2sf2025:
+    authors: 국가정보원
+    year: 2025
+    title: 국가 망 보안체계(N²SF) 보안 가이드라인
+    venue: 국가정보원 (2025. 1. 공개, 이후 개정)
