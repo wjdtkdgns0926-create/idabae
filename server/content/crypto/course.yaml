@@ -1,0 +1,158 @@
+# 암호학 심화 — 정식 과정 원고 (과목 정보)
+# 이 파일과 units/*.yaml 을 고친 뒤  DB_만들기.bat  (또는 python tools/build_db.py) 를 실행하면 앱에 반영돼요.
+# 원칙: 해독 · 공격 연구는 '원리 → 무엇이 약했나 → 설계 · 구현에서 막는 법'까지만. 따라 할 수 있는 공격 절차 · 코드는 넣지 않아요.
+
+id: crypto
+title: 암호학 심화
+icon: "🔐"
+category: security
+level: 심화
+level_range: 중급 → 대학원 심화
+color: "#2B70C9"
+prerequisites: [sec-intro]
+description: >-
+  「정보보안 개론」에서 배운 암호를 한 단계 아래로 내려가, 정수론 · 유한체 같은 수학, 블록 암호의 설계와 해독의 원리,
+  RSA · 타원곡선 · 영지식 증명, 프로토콜과 구현 안전성, 양자내성 · 동형암호까지 다뤄요.
+  각 유닛 끝의 '심화' 레슨에서는 원 논문 · 표준 · 해독 연구까지 읽어요.
+
+# 아직 제작 중인 유닛 (과목 경로에 회색으로 보여요)
+planned:
+  - number: 3
+    part: "1부 수학의 기초"
+    title: "난수와 엔트로피"
+    goal: "진난수 · 의사난수 · DRBG와 엔트로피를 설명하고, 난수 실패가 키 · 논스를 어떻게 깨는지 판단한다"
+  - number: 4
+    part: "2부 대칭키 설계와 해독"
+    title: "블록 암호의 설계"
+    goal: "혼돈 · 확산과 AES 라운드 구조, 국산 · 경량 블록 암호를 설명한다"
+  - number: 5
+    part: "2부 대칭키 설계와 해독"
+    title: "차분 · 선형 해독의 원리"
+    goal: "차분 · 선형 해독의 아이디어와 S-박스 설계 기준을 설명한다. (심화) 필요한 평문 쌍 수 계산"
+  - number: 6
+    part: "2부 대칭키 설계와 해독"
+    title: "스트림 암호와 AEAD 실전"
+    goal: "LFSR · ChaCha20-Poly1305 · GCM 내부 · 논스 오용 저항을 설명한다"
+  - number: 7
+    part: "2부 대칭키 설계와 해독"
+    title: "해시 함수의 설계와 비밀번호 해싱"
+    goal: "머클–담고르 · 스펀지 구조와 비밀번호 해싱(PBKDF2 · scrypt · Argon2)을 비교한다"
+  - number: 8
+    part: "3부 공개키의 깊이"
+    title: "RSA의 깊이"
+    goal: "키 생성 · 소수 판정 · 패딩과 RSA를 둘러싼 공격 연구의 교훈을 설명한다"
+  - number: 9
+    part: "3부 공개키의 깊이"
+    title: "타원곡선의 깊이"
+    goal: "작은 체 위 점 연산을 손으로 계산하고 곡선 선택과 ECDSA 논스의 중요성을 설명한다"
+  - number: 10
+    part: "3부 공개키의 깊이"
+    title: "영지식 증명과 커밋먼트"
+    goal: "완전성 · 건전성 · 영지식과 커밋먼트, zk-SNARK의 큰 그림을 설명한다"
+  - number: 11
+    part: "4부 프로토콜과 구현"
+    title: "키 유도와 보안 메신저"
+    goal: "HKDF와 TLS 1.3 키 스케줄, Signal · MLS의 원리를 설명한다"
+  - number: 12
+    part: "4부 프로토콜과 구현"
+    title: "부채널과 구현 안전성"
+    goal: "타이밍 · 전력 · 캐시 · 결함 부채널의 원리와 상수 시간 · 마스킹 대책을 설명한다"
+  - number: 13
+    part: "4부 프로토콜과 구현"
+    title: "암호를 잘못 쓰는 법과 검증 제도"
+    goal: "흔한 암호 오용과 안전한 API, KCMVP · FIPS 140-3 검증 제도를 설명한다"
+  - number: 14
+    part: "5부 미래의 암호"
+    title: "양자내성 암호의 깊이"
+    goal: "KEM과 FO 변환, 격자 · 해시 기반 서명, 국내 양자내성암호를 설명한다"
+  - number: 15
+    part: "5부 미래의 암호"
+    title: "동형암호 · 비밀분산 · 다자간 계산"
+    goal: "동형암호 · 샤미르 비밀분산 · 다자간 계산의 원리를 설명한다"
+  - number: 16
+    part: "마무리"
+    title: "종합 평가"
+    goal: "과목 전체 범위의 모의 평가와 심화 종합 평가"
+
+references:
+  # ── 1부 ──
+  exam2027:
+    authors: 한국방송통신전파진흥원
+    year: 2026
+    title: 정보보안기사 출제기준 (적용기간 2027.1.1~2029.12.31) — 정보보안 일반 › 암호학
+    venue: 자격검정 출제기준
+  exam2027p:
+    authors: 한국방송통신전파진흥원
+    year: 2026
+    title: 정보보안기사 실기 출제기준 (적용기간 2027.1.1~2029.12.31) — 정보보안 실무 › 암호 (동형 · 경량 암호 포함)
+    venue: 자격검정 출제기준
+  knuth1997:
+    authors: Donald E. Knuth
+    year: 1997
+    title: "The Art of Computer Programming, Vol. 2: Seminumerical Algorithms (3rd ed.)"
+    venue: Addison-Wesley, §4.5.3 유클리드 알고리즘의 분석
+  montgomery1985:
+    authors: Peter L. Montgomery
+    year: 1985
+    title: Modular Multiplication Without Trial Division
+    venue: Mathematics of Computation 44(170), 519–521
+    url: https://doi.org/10.1090/S0025-5718-1985-0777282-X
+  qc1982:
+    authors: [Jean-Jacques Quisquater, C. Couvreur]
+    year: 1982
+    title: Fast Decipherment Algorithm for RSA Public-Key Cryptosystem
+    venue: Electronics Letters 18(21), 905–907
+    url: https://doi.org/10.1049/el:19820617
+  rsa1978:
+    authors: [Ronald L. Rivest, Adi Shamir, Leonard Adleman]
+    year: 1978
+    title: A Method for Obtaining Digital Signatures and Public-Key Cryptosystems
+    venue: Communications of the ACM 21(2), 120–126
+    url: https://doi.org/10.1145/359340.359342
+  bdl2001:
+    authors: [Dan Boneh, Richard A. DeMillo, Richard J. Lipton]
+    year: 2001
+    title: On the Importance of Eliminating Errors in Cryptographic Computations
+    venue: Journal of Cryptology 14(2), 101–119 (초판 EUROCRYPT '97, LNCS 1233, 37–51)
+    url: https://doi.org/10.1007/s001450010016
+  fips197:
+    authors: NIST
+    year: 2023
+    title: Advanced Encryption Standard (AES)
+    venue: FIPS 197 (2001, 2023. 5. 개정판 FIPS 197-upd1)
+    url: https://doi.org/10.6028/NIST.FIPS.197-upd1
+  rfc7919:
+    authors: D. Gillmor
+    year: 2016
+    title: Negotiated Finite Field Diffie-Hellman Ephemeral Parameters for Transport Layer Security (TLS)
+    venue: RFC 7919
+    url: https://www.rfc-editor.org/rfc/rfc7919
+  pohlig1978:
+    authors: [Stephen C. Pohlig, Martin E. Hellman]
+    year: 1978
+    title: An Improved Algorithm for Computing Logarithms over GF(p) and Its Cryptographic Significance
+    venue: IEEE Transactions on Information Theory 24(1), 106–110
+    url: https://doi.org/10.1109/TIT.1978.1055817
+  shanks1971:
+    authors: Daniel Shanks
+    year: 1971
+    title: Class Number, a Theory of Factorization, and Genera
+    venue: Proceedings of Symposia in Pure Mathematics 20, AMS, 415–440
+  pollard1978:
+    authors: J. M. Pollard
+    year: 1978
+    title: Monte Carlo Methods for Index Computation (mod p)
+    venue: Mathematics of Computation 32(143), 918–924
+    url: https://doi.org/10.1090/S0025-5718-1978-0491431-9
+  shoup1997:
+    authors: Victor Shoup
+    year: 1997
+    title: Lower Bounds for Discrete Logarithms and Related Problems
+    venue: EUROCRYPT '97, LNCS 1233, 256–266
+    url: https://doi.org/10.1007/3-540-69053-0_18
+  adrian2015:
+    authors: [David Adrian, Karthikeyan Bhargavan, Zakir Durumeric, Pierrick Gaudry, Matthew Green, J. Alex Halderman, Nadia Heninger, Drew Springall, Emmanuel Thomé, Luke Valenta, Benjamin VanderSloot, Eric Wustrow, Santiago Zanella-Béguelin, Paul Zimmermann]
+    year: 2015
+    title: "Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice"
+    venue: ACM CCS 2015 (최우수 논문상), CACM 62(1) 2019 재수록
+    url: https://doi.org/10.1145/2810103.2813707
