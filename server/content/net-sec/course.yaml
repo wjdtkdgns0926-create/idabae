@@ -170,3 +170,178 @@ references:
     title: Ten Years of ZMap
     venue: ACM Internet Measurement Conference (IMC '24)
     url: https://doi.org/10.1145/3646547.3689012
+  # ── 2부 ──
+  rfc826:
+    authors: David C. Plummer
+    year: 1982
+    title: "An Ethernet Address Resolution Protocol"
+    venue: IETF RFC 826 (STD 37)
+    url: https://www.rfc-editor.org/rfc/rfc826
+  bruschi2003:
+    authors: [Danilo Bruschi, Alberto Ornaghi, Emilia Rosti]
+    year: 2003
+    title: "S-ARP: a Secure Address Resolution Protocol"
+    venue: 19th Annual Computer Security Applications Conference (ACSAC), 66–75
+    url: https://acsac.org/2003/abstracts/111.html
+  rfc3971:
+    authors: [Jari Arkko (ed.), James Kempf, Brian Zill, Pekka Nikander]
+    year: 2005
+    title: SEcure Neighbor Discovery (SEND)
+    venue: IETF RFC 3971
+    url: https://www.rfc-editor.org/rfc/rfc3971
+  rfc6105:
+    authors: [Eric Levy-Abegnoli, Gunter Van de Velde, Chip Popoviciu, János Mohácsi]
+    year: 2011
+    title: IPv6 Router Advertisement Guard
+    venue: IETF RFC 6105
+    url: https://www.rfc-editor.org/rfc/rfc6105
+  rfc7113:
+    authors: Fernando Gont
+    year: 2014
+    title: Implementation Advice for IPv6 Router Advertisement Guard (RA-Guard)
+    venue: IETF RFC 7113
+    url: https://www.rfc-editor.org/rfc/rfc7113
+  ieee8021x:
+    authors: IEEE 802.1 Working Group
+    year: 2020
+    title: "IEEE Std 802.1X-2020 — Port-Based Network Access Control"
+    venue: IEEE Standard
+    url: https://1.ieee802.org/security/802-1x/
+  ieee8021ae:
+    authors: IEEE 802.1 Working Group
+    year: 2018
+    title: "IEEE Std 802.1AE-2018 — MAC Security (MACsec)"
+    venue: IEEE Standard
+    url: https://1.ieee802.org/security/
+  rfc3748:
+    authors: [Bernard Aboba, Larry Blunk, John Vollbrecht, James Carlson, Henrik Levkowetz (ed.)]
+    year: 2004
+    title: Extensible Authentication Protocol (EAP)
+    venue: IETF RFC 3748
+    url: https://www.rfc-editor.org/rfc/rfc3748
+  rfc2827:
+    authors: [Paul Ferguson, Daniel Senie]
+    year: 2000
+    title: "Network Ingress Filtering: Defeating Denial of Service Attacks which employ IP Source Address Spoofing (BCP 38)"
+    venue: IETF RFC 2827
+    url: https://www.rfc-editor.org/rfc/rfc2827
+  rfc3704:
+    authors: [Fred Baker, Pekka Savola]
+    year: 2004
+    title: "Ingress Filtering for Multihomed Networks (BCP 84)"
+    venue: IETF RFC 3704
+    url: https://www.rfc-editor.org/rfc/rfc3704
+  rfc5961:
+    authors: [Anantha Ramaiah, Randall Stewart, Mitesh Dalal]
+    year: 2010
+    title: "Improving TCP's Robustness to Blind In-Window Attacks"
+    venue: IETF RFC 5961
+    url: https://www.rfc-editor.org/rfc/rfc5961
+  rfc1858:
+    authors: [G. Ziemba, D. Reed, P. Traina]
+    year: 1995
+    title: Security Considerations for IP Fragment Filtering
+    venue: IETF RFC 1858
+    url: https://www.rfc-editor.org/rfc/rfc1858
+  morris1985:
+    authors: Robert T. Morris
+    year: 1985
+    title: A Weakness in the 4.2BSD Unix TCP/IP Software
+    venue: AT&T Bell Laboratories, Computing Science Technical Report 117
+    url: https://pdos.csail.mit.edu/archive/rtm/papers/117-abstract.html
+  cao2016:
+    authors: [Yue Cao, Zhiyun Qian, Zhongjie Wang, Tuan Dao, Srikanth V. Krishnamurthy, Lisa M. Marvel]
+    year: 2016
+    title: "Off-Path TCP Exploits: Global Rate Limit Considered Dangerous"
+    venue: 25th USENIX Security Symposium, 209–225
+    url: https://www.usenix.org/conference/usenixsecurity16/technical-sessions/presentation/cao
+  luckie2019:
+    authors: [Matthew Luckie, Robert Beverly, Ryan Koga, Ken Keys, Joshua A. Kroll, k claffy]
+    year: 2019
+    title: "Network Hygiene, Incentives, and Regulation: Deployment of Source Address Validation in the Internet"
+    venue: ACM CCS 2019, 465–480
+    url: https://doi.org/10.1145/3319535.3354232
+  rfc4987:
+    authors: Wesley M. Eddy
+    year: 2007
+    title: TCP SYN Flooding Attacks and Common Mitigations
+    venue: IETF RFC 4987
+    url: https://www.rfc-editor.org/rfc/rfc4987
+  rfc5635:
+    authors: [Warren Kumari, Danny McPherson]
+    year: 2009
+    title: Remote Triggered Black Hole Filtering with Unicast Reverse Path Forwarding (uRPF)
+    venue: IETF RFC 5635
+    url: https://www.rfc-editor.org/rfc/rfc5635
+  moore2006:
+    authors: [David Moore, Colleen Shannon, Douglas J. Brown, Geoffrey M. Voelker, Stefan Savage]
+    year: 2006
+    title: Inferring Internet Denial-of-Service Activity
+    venue: ACM Transactions on Computer Systems 24(2), 115–139
+    url: https://doi.org/10.1145/1132026.1132027
+  rossow2014:
+    authors: Christian Rossow
+    year: 2014
+    title: "Amplification Hell: Revisiting Network Protocols for DDoS Abuse"
+    venue: Network and Distributed System Security Symposium (NDSS)
+    url: https://www.ndss-symposium.org/wp-content/uploads/2017/09/01_5.pdf
+  cisa2014amp:
+    authors: CISA (US-CERT)
+    year: 2014
+    title: "Alert TA14-017A: UDP-Based Amplification Attacks"
+    venue: Cybersecurity and Infrastructure Security Agency
+    url: https://www.cisa.gov/ncas/alerts/TA14-017A
+  antonakakis2017:
+    authors: [Manos Antonakakis, Tim April, Michael Bailey, Matt Bernhard, Elie Bursztein, Jaime Cochran, Zakir Durumeric, J. Alex Halderman, Luca Invernizzi, Michalis Kallitsis, Deepak Kumar, Chaz Lever, Zane Ma, Joshua Mason, Damian Menscher, Chad Seaman, Nick Sullivan, Kurt Thomas, Yi Zhou]
+    year: 2017
+    title: Understanding the Mirai Botnet
+    venue: 26th USENIX Security Symposium, 1093–1110
+    url: https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/antonakakis
+  kisa_shelter:
+    authors: 한국인터넷진흥원(KISA)
+    year: 2023
+    title: DDoS 사이버대피소 — 중소기업 무료 DDoS 방어 지원 서비스
+    venue: KISA DDoS 공격 대응 안내
+    url: https://www.kisa.or.kr/1020202
+  rfc5452:
+    authors: [Bert Hubert, Remco van Mook]
+    year: 2009
+    title: Measures for Making DNS More Resilient against Forged Answers
+    venue: IETF RFC 5452
+    url: https://www.rfc-editor.org/rfc/rfc5452
+  rfc4033:
+    authors: [Roy Arends, Rob Austein, Matt Larson, Dan Massey, Scott Rose]
+    year: 2005
+    title: DNS Security Introduction and Requirements
+    venue: IETF RFC 4033
+    url: https://www.rfc-editor.org/rfc/rfc4033
+  man2020:
+    authors: [Keyu Man, Zhiyun Qian, Zhongjie Wang, Xiaofeng Zheng, Youjun Huang, Haixin Duan]
+    year: 2020
+    title: "DNS Cache Poisoning Attack Reloaded: Revolutions with Side Channels"
+    venue: ACM CCS 2020, 1337–1350
+    url: https://doi.org/10.1145/3372297.3417280
+  rfc7208:
+    authors: Scott Kitterman
+    year: 2014
+    title: Sender Policy Framework (SPF) for Authorizing Use of Domains in Email, Version 1
+    venue: IETF RFC 7208
+    url: https://www.rfc-editor.org/rfc/rfc7208
+  rfc6376:
+    authors: [Dave Crocker (ed.), Tony Hansen (ed.), Murray Kucherawy (ed.)]
+    year: 2011
+    title: DomainKeys Identified Mail (DKIM) Signatures
+    venue: IETF RFC 6376 (STD 76)
+    url: https://www.rfc-editor.org/rfc/rfc6376
+  rfc9989:
+    authors: [Todd M. Herr (ed.), John Levine (ed.)]
+    year: 2026
+    title: Domain-Based Message Authentication, Reporting, and Conformance (DMARC)
+    venue: IETF RFC 9989 (RFC 7489 · 9091 대체)
+    url: https://www.rfc-editor.org/rfc/rfc9989
+  durumeric2015:
+    authors: [Zakir Durumeric, David Adrian, Ariana Mirian, James Kasten, Elie Bursztein, Nicolas Lidzborski, Kurt Thomas, Vijay Eranti, Michael Bailey, J. Alex Halderman]
+    year: 2015
+    title: "Neither Snow Nor Rain Nor MITM... An Empirical Analysis of Email Delivery Security"
+    venue: ACM Internet Measurement Conference (IMC '15)
+    url: https://doi.org/10.1145/2815675.2815695
