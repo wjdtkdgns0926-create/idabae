@@ -503,3 +503,105 @@ references:
     title: "Snarky Signatures: Minimal Signatures of Knowledge from Simulation-Extractable SNARKs"
     venue: CRYPTO 2017
     url: https://eprint.iacr.org/2017/540
+  # ── U11 ──
+  rfc5869:
+    authors: [H. Krawczyk, P. Eronen]
+    year: 2010
+    title: HMAC-based Extract-and-Expand Key Derivation Function (HKDF)
+    venue: RFC 5869 (2010. 5.)
+    url: https://www.rfc-editor.org/rfc/rfc5869
+  krawczyk2010:
+    authors: Hugo Krawczyk
+    year: 2010
+    title: "Cryptographic Extraction and Key Derivation: The HKDF Scheme"
+    venue: CRYPTO 2010, LNCS 6223, 631–648
+    url: https://eprint.iacr.org/2010/264
+  rfc8446:
+    authors: E. Rescorla
+    year: 2018
+    title: The Transport Layer Security (TLS) Protocol Version 1.3
+    venue: RFC 8446 (2018. 8.)
+    url: https://www.rfc-editor.org/rfc/rfc8446
+  x3dh2016:
+    authors: [Moxie Marlinspike, Trevor Perrin]
+    year: 2016
+    title: The X3DH Key Agreement Protocol
+    venue: Signal 공개 명세 (Revision 1, 2016. 11.)
+    url: https://signal.org/docs/specifications/x3dh/
+  doubleratchet2016:
+    authors: [Trevor Perrin, Moxie Marlinspike]
+    year: 2016
+    title: The Double Ratchet Algorithm
+    venue: Signal 공개 명세 (Revision 1, 2016. 11.)
+    url: https://signal.org/docs/specifications/doubleratchet/
+  cohngordon2017:
+    authors: [Katriel Cohn-Gordon, Cas Cremers, Benjamin Dowling, Luke Garratt, Douglas Stebila]
+    year: 2017
+    title: A Formal Security Analysis of the Signal Messaging Protocol
+    venue: IEEE EuroS&P 2017, 451–466 / Journal of Cryptology 33, 1914–1983 (2020)
+    url: https://eprint.iacr.org/2016/1013
+  rfc9420:
+    authors: [R. Barnes, B. Beurdouche, R. Robert, J. Millican, E. Omara, K. Cohn-Gordon]
+    year: 2023
+    title: The Messaging Layer Security (MLS) Protocol
+    venue: RFC 9420 (2023. 7.)
+    url: https://www.rfc-editor.org/rfc/rfc9420
+  # ── U12 ──
+  kocher1996:
+    authors: Paul C. Kocher
+    year: 1996
+    title: Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems
+    venue: CRYPTO '96, LNCS 1109, 104–113
+    url: https://doi.org/10.1007/3-540-68697-5_9
+  kjj1999:
+    authors: [Paul Kocher, Joshua Jaffe, Benjamin Jun]
+    year: 1999
+    title: Differential Power Analysis
+    venue: CRYPTO '99, LNCS 1666, 388–397
+    url: https://doi.org/10.1007/3-540-48405-1_25
+  brumley2003:
+    authors: [David Brumley, Dan Boneh]
+    year: 2003
+    title: Remote Timing Attacks are Practical
+    venue: 12th USENIX Security Symposium
+  bernstein2005:
+    authors: Daniel J. Bernstein
+    year: 2005
+    title: Cache-timing attacks on AES
+    venue: 기술 보고서 (2005. 4.)
+    url: https://cr.yp.to/antiforgery/cachetiming-20050414.pdf
+  ost2006:
+    authors: [Dag Arne Osvik, Adi Shamir, Eran Tromer]
+    year: 2006
+    title: "Cache Attacks and Countermeasures: the Case of AES"
+    venue: CT-RSA 2006, LNCS 3860
+  # ── U13 ──
+  egele2013:
+    authors: [Manuel Egele, David Brumley, Yanick Fratantonio, Christopher Kruegel]
+    year: 2013
+    title: An Empirical Study of Cryptographic Misuse in Android Applications
+    venue: ACM CCS 2013
+    url: https://doi.org/10.1145/2508859.2516693
+  acar2017:
+    authors: [Yasemin Acar, Michael Backes, Sascha Fahl, Simson Garfinkel, Doowon Kim, Michelle L. Mazurek, Christian Stransky]
+    year: 2017
+    title: Comparing the Usability of Cryptographic APIs
+    venue: IEEE Symposium on Security and Privacy 2017
+  georgiev2012:
+    authors: [Martin Georgiev, Subodh Iyengar, Suman Jana, Rishita Anubhai, Dan Boneh, Vitaly Shmatikov]
+    year: 2012
+    title: "The Most Dangerous Code in the World: Validating SSL Certificates in Non-Browser Software"
+    venue: ACM CCS 2012, 38–49
+    url: https://doi.org/10.1145/2382196.2382204
+  fips1403:
+    authors: NIST
+    year: 2019
+    title: Security Requirements for Cryptographic Modules
+    venue: FIPS 140-3 (2019. 3. 승인, 2019. 9. 시행) — ISO/IEC 19790:2012 · 24759:2017 참조
+    url: https://doi.org/10.6028/NIST.FIPS.140-3
+  kcmvp:
+    authors: 국가정보원 · 한국인터넷진흥원
+    year: 2005
+    title: 암호모듈 검증제도(KCMVP)
+    venue: 「사이버안보 업무규정」 제9조 · 「전자정부법 시행령」 제69조 근거, 2005년 시행
+    url: https://www.kisa.or.kr/1040209
