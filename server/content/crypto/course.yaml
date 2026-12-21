@@ -605,3 +605,143 @@ references:
     title: 암호모듈 검증제도(KCMVP)
     venue: 「사이버안보 업무규정」 제9조 · 「전자정부법 시행령」 제69조 근거, 2005년 시행
     url: https://www.kisa.or.kr/1040209
+  # ── U14 ──
+  shor1994:
+    authors: Peter W. Shor
+    year: 1994
+    title: Algorithms for Quantum Computation — Discrete Logarithms and Factoring
+    venue: FOCS 1994, 124–134
+  grover1996:
+    authors: Lov K. Grover
+    year: 1996
+    title: A Fast Quantum Mechanical Algorithm for Database Search
+    venue: STOC 1996, 212–219
+  regev2005:
+    authors: Oded Regev
+    year: 2005
+    title: On Lattices, Learning with Errors, Random Linear Codes, and Cryptography
+    venue: STOC 2005 (J. ACM 56(6), 2009)
+  fips203:
+    authors: NIST
+    year: 2024
+    title: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)
+    venue: FIPS 203 (2024. 8. 13.)
+    url: https://doi.org/10.6028/NIST.FIPS.203
+  fips204:
+    authors: NIST
+    year: 2024
+    title: Module-Lattice-Based Digital Signature Standard (ML-DSA)
+    venue: FIPS 204 (2024. 8. 13.)
+    url: https://doi.org/10.6028/NIST.FIPS.204
+  fips205:
+    authors: NIST
+    year: 2024
+    title: Stateless Hash-Based Digital Signature Standard (SLH-DSA)
+    venue: FIPS 205 (2024. 8. 13.)
+    url: https://doi.org/10.6028/NIST.FIPS.205
+  sp800208:
+    authors: [David A. Cooper, Daniel C. Apon, Quynh H. Dang, Michael S. Davidson, Morris J. Dworkin, Carl A. Miller]
+    year: 2020
+    title: Recommendation for Stateful Hash-Based Signature Schemes
+    venue: NIST SP 800-208 (2020. 10.)
+    url: https://doi.org/10.6028/NIST.SP.800-208
+  nistir8547:
+    authors: [Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper]
+    year: 2026
+    title: Transition to Post-Quantum Cryptography Standards
+    venue: NIST IR 8547 최종본 (2026. 10. 27.)
+    url: https://doi.org/10.6028/NIST.IR.8547
+  nist2026stmt:
+    authors: NIST
+    year: 2026
+    title: NIST Statement on Implications of Recent Research on Cryptographic Security
+    venue: NIST 성명 (2026. 12. 3.)
+    url: https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
+  kpqc2025:
+    authors: 양자내성암호연구단(국가정보원 · 국가보안기술연구소 주관)
+    year: 2025
+    title: 양자내성암호 국가공모전(KpqC) 최종 결과
+    venue: 2025. 1. 16. 발표 — NTRU+ · SMAUG-T(키 캡슐화), HAETAE · AIMer(전자서명)
+  fo1999:
+    authors: [Eiichiro Fujisaki, Tatsuaki Okamoto]
+    year: 1999
+    title: Secure Integration of Asymmetric and Symmetric Encryption Schemes
+    venue: CRYPTO '99, LNCS 1666, 537–554 / Journal of Cryptology 26(1), 80–101 (2013)
+    url: https://doi.org/10.1007/3-540-48405-1_34
+  hhk2017:
+    authors: [Dennis Hofheinz, Kathrin Hövelmanns, Eike Kiltz]
+    year: 2017
+    title: A Modular Analysis of the Fujisaki-Okamoto Transformation
+    venue: TCC 2017
+    url: https://eprint.iacr.org/2017/604
+  lamport1979:
+    authors: Leslie Lamport
+    year: 1979
+    title: Constructing Digital Signatures from a One Way Function
+    venue: SRI International 기술 보고서 CSL-98 (1979. 10.)
+  merkle1989sig:
+    authors: Ralph C. Merkle
+    year: 1989
+    title: A Certified Digital Signature
+    venue: CRYPTO '89, LNCS 435, 218–238
+  # ── U15 ──
+  shamir1979:
+    authors: Adi Shamir
+    year: 1979
+    title: How to Share a Secret
+    venue: Communications of the ACM 22(11), 612–613
+    url: https://doi.org/10.1145/359168.359176
+  paillier1999:
+    authors: Pascal Paillier
+    year: 1999
+    title: Public-Key Cryptosystems Based on Composite Degree Residuosity Classes
+    venue: EUROCRYPT '99, LNCS 1592, 223–238
+  gentry2009:
+    authors: Craig Gentry
+    year: 2009
+    title: Fully Homomorphic Encryption Using Ideal Lattices
+    venue: STOC 2009, 169–178
+  bgv2012:
+    authors: [Zvika Brakerski, Craig Gentry, Vinod Vaikuntanathan]
+    year: 2012
+    title: (Leveled) Fully Homomorphic Encryption without Bootstrapping
+    venue: ITCS 2012, 309–325
+  ckks2017:
+    authors: [Jung Hee Cheon, Andrey Kim, Miran Kim, Yongsoo Song]
+    year: 2017
+    title: Homomorphic Encryption for Arithmetic of Approximate Numbers
+    venue: ASIACRYPT 2017, LNCS 10624, 409–437
+    url: https://doi.org/10.1007/978-3-319-70694-8_15
+  limicciancio2021:
+    authors: [Baiyu Li, Daniele Micciancio]
+    year: 2021
+    title: On the Security of Homomorphic Encryption on Approximate Numbers
+    venue: EUROCRYPT 2021
+    url: https://eprint.iacr.org/2020/1533
+  yao1982:
+    authors: Andrew C. Yao
+    year: 1982
+    title: Protocols for Secure Computations
+    venue: FOCS 1982, 160–164
+  yao1986:
+    authors: Andrew Chi-Chih Yao
+    year: 1986
+    title: How to Generate and Exchange Secrets
+    venue: FOCS 1986, 162–167
+  lindellpinkas2009:
+    authors: [Yehuda Lindell, Benny Pinkas]
+    year: 2009
+    title: A Proof of Security of Yao's Protocol for Two-Party Computation
+    venue: Journal of Cryptology 22(2)
+    url: https://eccc.weizmann.ac.il/report/2004/063/
+  gmw1987:
+    authors: [Oded Goldreich, Silvio Micali, Avi Wigderson]
+    year: 1987
+    title: How to Play Any Mental Game
+    venue: STOC 1987, 218–229
+  zre2015:
+    authors: [Samee Zahur, Mike Rosulek, David Evans]
+    year: 2015
+    title: "Two Halves Make a Whole: Reducing Data Transfer in Garbled Circuits Using Half Gates"
+    venue: EUROCRYPT 2015
+    url: https://eprint.iacr.org/2014/756
