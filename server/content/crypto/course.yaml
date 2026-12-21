@@ -359,3 +359,147 @@ references:
     title: "SHA-1 is a Shambles: First Chosen-Prefix Collision on SHA-1 and Application to the PGP Web of Trust"
     venue: 29th USENIX Security Symposium, 1839–1856
     url: https://eprint.iacr.org/2020/014
+  # ── U08 ──
+  rabin1980:
+    authors: Michael O. Rabin
+    year: 1980
+    title: Probabilistic Algorithm for Testing Primality
+    venue: Journal of Number Theory 12(1), 128–138
+    url: https://doi.org/10.1016/0022-314X(80)90084-0
+  miller1976:
+    authors: Gary L. Miller
+    year: 1976
+    title: Riemann's Hypothesis and Tests for Primality
+    venue: Journal of Computer and System Sciences 13(3), 300–317
+    url: https://doi.org/10.1016/S0022-0000(76)80043-8
+  fips1865:
+    authors: NIST
+    year: 2023
+    title: Digital Signature Standard (DSS)
+    venue: FIPS 186-5 (2023. 2.) — 결정적 ECDSA · EdDSA 포함
+    url: https://doi.org/10.6028/NIST.FIPS.186-5
+  rfc8017:
+    authors: [K. Moriarty, B. Kaliski, J. Jonsson, A. Rusch]
+    year: 2016
+    title: "PKCS #1: RSA Cryptography Specifications Version 2.2"
+    venue: RFC 8017
+    url: https://www.rfc-editor.org/rfc/rfc8017
+  bleichenbacher1998:
+    authors: Daniel Bleichenbacher
+    year: 1998
+    title: "Chosen Ciphertext Attacks Against Protocols Based on the RSA Encryption Standard PKCS #1"
+    venue: CRYPTO '98, LNCS 1462, 1–12
+    url: https://doi.org/10.1007/BFb0055716
+  bock2018:
+    authors: [Hanno Böck, Juraj Somorovsky, Craig Young]
+    year: 2018
+    title: Return Of Bleichenbacher's Oracle Threat (ROBOT)
+    venue: 27th USENIX Security Symposium, 817–849
+    url: https://www.usenix.org/conference/usenixsecurity18/presentation/bock
+  sp80057:
+    authors: Elaine Barker
+    year: 2020
+    title: "Recommendation for Key Management: Part 1 – General"
+    venue: NIST SP 800-57 Part 1 Rev. 5
+    url: https://doi.org/10.6028/NIST.SP.800-57pt1r5
+  boudot2020:
+    authors: [Fabrice Boudot, Pierrick Gaudry, Aurore Guillevic, Nadia Heninger, Emmanuel Thomé, Paul Zimmermann]
+    year: 2020
+    title: "Comparing the Difficulty of Factorization and Discrete Logarithm: a 240-digit Experiment"
+    venue: CRYPTO 2020 (RSA-250 인수분해 보고 포함, 2020. 2. 28.)
+    url: https://eprint.iacr.org/2020/697
+  boneh1999:
+    authors: Dan Boneh
+    year: 1999
+    title: Twenty Years of Attacks on the RSA Cryptosystem
+    venue: Notices of the American Mathematical Society 46(2), 203–213
+    url: https://www.ams.org/notices/199902/boneh.pdf
+  wiener1990:
+    authors: Michael J. Wiener
+    year: 1990
+    title: Cryptanalysis of Short RSA Secret Exponents
+    venue: IEEE Transactions on Information Theory 36(3), 553–558
+    url: https://doi.org/10.1109/18.54902
+  nemec2017:
+    authors: [Matúš Nemec, Marek Sýs, Petr Švenda, Dušan Klinec, Vashek Matyáš]
+    year: 2017
+    title: "The Return of Coppersmith's Attack: Practical Factorization of Widely Used RSA Moduli"
+    venue: ACM CCS 2017, 1631–1648 (CVE-2017-15361)
+    url: https://doi.org/10.1145/3133956.3133969
+  # ── U09 ──
+  sp800186:
+    authors: [Lily Chen, Dustin Moody, Karen Randall, Andrew Regenscheid, Angela Robinson]
+    year: 2023
+    title: "Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters"
+    venue: NIST SP 800-186 (2023. 2.)
+    url: https://doi.org/10.6028/NIST.SP.800-186
+  rfc7748:
+    authors: [A. Langley, M. Hamburg, S. Turner]
+    year: 2016
+    title: Elliptic Curves for Security
+    venue: RFC 7748 (X25519 · X448)
+    url: https://www.rfc-editor.org/rfc/rfc7748
+  rfc8032:
+    authors: [S. Josefsson, I. Liusvaara]
+    year: 2017
+    title: Edwards-Curve Digital Signature Algorithm (EdDSA)
+    venue: RFC 8032
+    url: https://www.rfc-editor.org/rfc/rfc8032
+  bernstein2006:
+    authors: Daniel J. Bernstein
+    year: 2006
+    title: "Curve25519: New Diffie-Hellman Speed Records"
+    venue: PKC 2006, LNCS 3958, 207–228
+    url: https://doi.org/10.1007/11745853_14
+  rfc6979:
+    authors: T. Pornin
+    year: 2013
+    title: Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA)
+    venue: RFC 6979 (2013. 8.)
+    url: https://www.rfc-editor.org/rfc/rfc6979
+  jager2015:
+    authors: [Tibor Jager, Jörg Schwenk, Juraj Somorovsky]
+    year: 2015
+    title: Practical Invalid Curve Attacks on TLS-ECDH
+    venue: ESORICS 2015, LNCS 9326, 407–425
+    url: https://doi.org/10.1007/978-3-319-24174-6_21
+  # ── U10 ──
+  gmr1989:
+    authors: [Shafi Goldwasser, Silvio Micali, Charles Rackoff]
+    year: 1989
+    title: The Knowledge Complexity of Interactive Proof Systems
+    venue: SIAM Journal on Computing 18(1), 186–208 (초판 STOC 1985, 291–304)
+    url: https://doi.org/10.1137/0218012
+  quisquater1989:
+    authors: [Jean-Jacques Quisquater, Louis C. Guillou, Thomas A. Berson 외]
+    year: 1989
+    title: How to Explain Zero-Knowledge Protocols to Your Children
+    venue: CRYPTO '89, LNCS 435, 628–631
+  schnorr1991:
+    authors: Claus-Peter Schnorr
+    year: 1991
+    title: Efficient Signature Generation by Smart Cards
+    venue: Journal of Cryptology 4(3), 161–174
+  fiatshamir1986:
+    authors: [Amos Fiat, Adi Shamir]
+    year: 1986
+    title: "How to Prove Yourself: Practical Solutions to Identification and Signature Problems"
+    venue: CRYPTO '86, LNCS 263, 186–194
+  pedersen1991:
+    authors: Torben Pryds Pedersen
+    year: 1991
+    title: Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing
+    venue: CRYPTO '91, LNCS 576, 129–140
+    url: https://doi.org/10.1007/3-540-46766-1_9
+  groth2016:
+    authors: Jens Groth
+    year: 2016
+    title: On the Size of Pairing-based Non-interactive Arguments
+    venue: EUROCRYPT 2016, LNCS 9666, 305–326
+    url: https://eprint.iacr.org/2016/260
+  grothmaller2017:
+    authors: [Jens Groth, Mary Maller]
+    year: 2017
+    title: "Snarky Signatures: Minimal Signatures of Knowledge from Simulation-Extractable SNARKs"
+    venue: CRYPTO 2017
+    url: https://eprint.iacr.org/2017/540
