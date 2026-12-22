@@ -1,0 +1,161 @@
+# 시스템 보안 — 정식 과정 원고 (과목 정보)
+# 이 파일과 units/*.yaml 을 고친 뒤  DB_만들기.bat  (또는 python tools/build_db.py) 를 실행하면 앱에 반영돼요.
+# 원칙: 공격은 '원리 → 어디가 약한가 → 어떻게 막나 → 로그 · 설정에서 어떻게 알아채나'까지만.
+#       익스플로잇 코드 · 페이로드, 권한 상승 · 자격 증명 추출 절차, 공격 도구 사용법은 넣지 않아요.
+
+id: sys-sec
+title: 시스템 보안
+icon: "🖧"
+category: security
+level: 중급
+level_range: 중급 → 대학원 심화
+color: "#D97706"
+prerequisites: [os-basics, sec-intro]
+description: >-
+  운영체제가 스스로를 지키는 구조에서 시작해 윈도우 · 리눅스의 계정 · 권한 · 로그, 버퍼 오버플로우 · 악성코드 · APT의 원리와 방어,
+  보안 설정 · 패치 · 접근통제 · EDR, 그리고 클라우드 · 컨테이너 서버까지 다뤄요. 정보보안기사 1과목 「시스템 보안」 전체를 담고,
+  각 유닛 끝의 '심화' 레슨에서는 원 논문 · 표준 · 평가 보고서까지 읽어요.
+
+# 아직 제작 중인 유닛 (과목 경로에 회색으로 보여요)
+planned:
+  - number: 3
+    part: "2부 윈도우와 리눅스"
+    title: "계정과 인증"
+    goal: "리눅스 · 윈도우의 계정 저장 구조와 인증 흐름을 설명하고, 계정 정책과 자격 증명 보호를 점검한다"
+  - number: 4
+    part: "2부 윈도우와 리눅스"
+    title: "리눅스 권한과 특수 권한"
+    goal: "rwx · umask · SUID · SGID · 스티키 비트 · sudo · ACL을 읽고 위험한 권한 설정을 찾아낸다"
+  - number: 5
+    part: "2부 윈도우와 리눅스"
+    title: "윈도우 보안 구조"
+    goal: "SID · 액세스 토큰 · 보안 서술자 · UAC · 무결성 수준으로 윈도우의 접근 결정을 설명한다"
+  - number: 6
+    part: "2부 윈도우와 리눅스"
+    title: "로그와 감사"
+    goal: "윈도우 이벤트 로그와 리눅스 로그를 읽어 침해 흔적을 찾고, 로그를 안전하게 남기는 방법을 판단한다"
+  - number: 7
+    part: "3부 공격 기법의 원리와 대응"
+    title: "메모리 오류와 버퍼 오버플로우"
+    goal: "경계 검사 실패가 제어 흐름을 바꾸는 원리와 카나리 · NX · ASLR · CFI 같은 방어를 설명한다"
+  - number: 8
+    part: "3부 공격 기법의 원리와 대응"
+    title: "악성코드와 무결성"
+    goal: "악성코드의 종류와 지속 방법을 이해하고, 무결성 검사와 EPP의 원리를 설명한다"
+  - number: 9
+    part: "3부 공격 기법의 원리와 대응"
+    title: "APT · 사회공학 · 내부자 위협"
+    goal: "APT의 단계와 사회공학 · 내부자 위협의 유형을 설명하고 단계별 방어를 고른다"
+  - number: 10
+    part: "3부 공격 기법의 원리와 대응"
+    title: "서버 서비스와 SQL 인젝션"
+    goal: "주요 서버 서비스의 운영체제 관점 보안과 SQL 인젝션의 원리 · 방어를 설명한다"
+  - number: 11
+    part: "4부 예방과 대응"
+    title: "보안 설정 · 인증 강화 · 패치"
+    goal: "취약점 분석 · 평가 기준과 벤치마크로 서버 설정을 점검하고 패치 우선순위를 정한다"
+  - number: 12
+    part: "4부 예방과 대응"
+    title: "접근통제와 위변조 방지"
+    goal: "SELinux · AppArmor · 허용 목록 · 무결성 감시 · 측정 부팅을 설명하고 적용 범위를 판단한다"
+  - number: 13
+    part: "4부 예방과 대응"
+    title: "분석 도구와 보안 솔루션"
+    goal: "Nmap · Trivy · ScoutSuite가 확인하는 것과 EPP · EDR · HIDS의 차이를 설명한다"
+  - number: 14
+    part: "5부 클라우드와 컨테이너"
+    title: "가상화와 클라우드 서버"
+    goal: "하이퍼바이저 · 책임 공유 · 인스턴스 메타데이터 · 클라우드 감사 로그 · IAM 권한을 점검한다"
+  - number: 15
+    part: "5부 클라우드와 컨테이너"
+    title: "컨테이너 보안"
+    goal: "네임스페이스 · cgroups · capabilities · seccomp와 이미지 · 오케스트레이션 보안을 설명한다"
+  - number: 16
+    part: "마무리"
+    title: "종합 평가"
+    goal: "모의 평가와 (심화) 종합 평가로 과정 전체를 확인한다"
+
+references:
+  # ── 공통 ──
+  exam2027:
+    authors: 한국방송통신전파진흥원
+    year: 2026
+    title: 정보보안기사 출제기준 (적용기간 2027.1.1~2029.12.31) — 시스템 보안
+    venue: 자격검정 출제기준 (2026. 7. 23. 공개)
+  exam2027p:
+    authors: 한국방송통신전파진흥원
+    year: 2026
+    title: 정보보안기사 실기 출제기준 (적용기간 2027.1.1~2029.12.31) — 정보보안 실무 › 시스템 및 네트워크 보안 특성 파악 · 취약점 점검 및 보완 · 보안 로그 수집 · 분석
+    venue: 자격검정 출제기준
+  lawnet48:
+    authors: 대한민국 국회
+    year: 2024
+    title: 정보통신망 이용촉진 및 정보보호 등에 관한 법률 제48조(정보통신망 침해행위 등의 금지) · 제71조(벌칙) — 2024. 1. 23. 개정
+    venue: 법률
+  mell2011:
+    authors: [Peter Mell, Timothy Grance]
+    year: 2011
+    title: "The NIST Definition of Cloud Computing (SP 800-145)"
+    venue: NIST Special Publication 800-145
+    url: https://doi.org/10.6028/NIST.SP.800-145
+  # ── U01 ──
+  ware1970:
+    authors: Willis H. Ware (편)
+    year: 1970
+    title: "Security Controls for Computer Systems: Report of Defense Science Board Task Force on Computer Security"
+    venue: RAND R-609 (1970. 2. 11. 기밀 보고, 1979. 10. R-609-1로 공개 재발행)
+    url: https://www.rand.org/pubs/reports/R609-1.html
+  murdoch2012:
+    authors: [Steven J. Murdoch, Mike Bond, Ross Anderson]
+    year: 2012
+    title: "How Certification Systems Fail: Lessons from the Ware Report"
+    venue: IEEE Security & Privacy 10(6), 40–44
+    url: https://doi.org/10.1109/MSP.2012.89
+  tcsec1985:
+    authors: 미국 국방부(DoD Computer Security Center)
+    year: 1985
+    title: Department of Defense Trusted Computer System Evaluation Criteria (Orange Book)
+    venue: DoD 5200.28-STD (1985. 12. 26., CSC-STD-001-83 대체)
+    url: https://csrc.nist.gov/pubs/other/1985/12/26/dod-rainbow-series/final
+  iso15408:
+    authors: ISO/IEC
+    year: 2022
+    title: "Information security, cybersecurity and privacy protection — Evaluation criteria for IT security (Common Criteria)"
+    venue: ISO/IEC 15408 (CC:2022)
+    url: https://www.commoncriteriaportal.org/
+  nsacisa2023:
+    authors: [NSA, CISA]
+    year: 2023
+    title: NSA and CISA Red and Blue Teams Share Top Ten Cybersecurity Misconfigurations
+    venue: Joint Cybersecurity Advisory AA23-278A (2023. 10. 5.)
+    url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-278a
+  # ── U02 ──
+  karger1974:
+    authors: [Paul A. Karger, Roger R. Schell]
+    year: 1974
+    title: "Multics Security Evaluation: Vulnerability Analysis"
+    venue: ESD-TR-74-193 Vol. II, 미 공군 전자시스템사단 (1974. 6.)
+    url: https://apps.dtic.mil/sti/pdfs/ADA001120.pdf
+  karger2002:
+    authors: [Paul A. Karger, Roger R. Schell]
+    year: 2002
+    title: "Thirty Years Later: Lessons from the Multics Security Evaluation"
+    venue: ACSAC 2002, 119–126
+  thompson1984:
+    authors: Ken Thompson
+    year: 1984
+    title: Reflections on Trusting Trust
+    venue: Communications of the ACM 27(8), 761–763 (튜링상 수상 강연)
+    url: https://doi.org/10.1145/358198.358210
+  wheeler2005:
+    authors: David A. Wheeler
+    year: 2005
+    title: Countering Trusting Trust through Diverse Double-Compiling
+    venue: ACSAC 2005
+    url: https://arxiv.org/abs/1004.5548
+  klein2009:
+    authors: [Gerwin Klein, Kevin Elphinstone, Gernot Heiser, June Andronick, David Cock, Philip Derrin, Dhammika Elkaduwe, Kai Engelhardt, Rafal Kolanski, Michael Norrish, Thomas Sewell, Harvey Tuch, Simon Winwood]
+    year: 2009
+    title: "seL4: Formal Verification of an OS Kernel"
+    venue: SOSP 2009, 207–220
+    url: https://doi.org/10.1145/1629575.1629596
