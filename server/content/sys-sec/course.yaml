@@ -18,22 +18,6 @@ description: >-
 
 # 아직 제작 중인 유닛 (과목 경로에 회색으로 보여요)
 planned:
-  - number: 7
-    part: "3부 공격 기법의 원리와 대응"
-    title: "메모리 오류와 버퍼 오버플로우"
-    goal: "경계 검사 실패가 제어 흐름을 바꾸는 원리와 카나리 · NX · ASLR · CFI 같은 방어를 설명한다"
-  - number: 8
-    part: "3부 공격 기법의 원리와 대응"
-    title: "악성코드와 무결성"
-    goal: "악성코드의 종류와 지속 방법을 이해하고, 무결성 검사와 EPP의 원리를 설명한다"
-  - number: 9
-    part: "3부 공격 기법의 원리와 대응"
-    title: "APT · 사회공학 · 내부자 위협"
-    goal: "APT의 단계와 사회공학 · 내부자 위협의 유형을 설명하고 단계별 방어를 고른다"
-  - number: 10
-    part: "3부 공격 기법의 원리와 대응"
-    title: "서버 서비스와 SQL 인젝션"
-    goal: "주요 서버 서비스의 운영체제 관점 보안과 SQL 인젝션의 원리 · 방어를 설명한다"
   - number: 11
     part: "4부 예방과 대응"
     title: "보안 설정 · 인증 강화 · 패치"
@@ -236,3 +220,89 @@ references:
     title: 개인정보의 안전성 확보조치 기준 제8조(접속기록의 보관 및 점검) — 2025. 10. 31. 개정
     venue: 개인정보보호위원회 고시
     url: https://www.law.go.kr/
+  # ── U07 ──
+  cowan1998:
+    authors: [Crispin Cowan, Calton Pu, Dave Maier, Jonathan Walpole, Peat Bakke, Steve Beattie, Aaron Grier, Perry Wagle, Qian Zhang, Heather Hinton]
+    year: 1998
+    title: "StackGuard: Automatic Adaptive Detection and Prevention of Buffer-Overflow Attacks"
+    venue: 7th USENIX Security Symposium, 63–78
+    url: https://www.usenix.org/conference/7th-usenix-security-symposium/stackguard-automatic-adaptive-detection-and-prevention
+  shacham2004:
+    authors: [Hovav Shacham, Matthew Page, Ben Pfaff, Eu-Jin Goh, Nagendra Modadugu, Dan Boneh]
+    year: 2004
+    title: "On the Effectiveness of Address-Space Randomization"
+    venue: ACM CCS 2004, 298–307
+    url: https://doi.org/10.1145/1030083.1030124
+  szekeres2013:
+    authors: [László Szekeres, Mathias Payer, Tao Wei, Dawn Song]
+    year: 2013
+    title: "SoK: Eternal War in Memory"
+    venue: IEEE Symposium on Security and Privacy 2013, 48–62
+    url: https://www.ieee-security.org/TC/SP2013/papers/4977a048.pdf
+  memsafe:
+    authors: [Microsoft Security Response Center, Chromium 프로젝트, CISA 외]
+    year: 2023
+    title: 메모리 안전성 통계(MSRC 2019 · Chromium 2020)와 「The Case for Memory Safe Roadmaps」(2023. 12.)
+    venue: 각 기관 발표
+    url: https://www.cisa.gov/resources-tools/resources/case-memory-safe-roadmaps
+  # ── U08 ──
+  cohen1987:
+    authors: Fred Cohen
+    year: 1987
+    title: "Computer Viruses: Theory and Experiments"
+    venue: Computers & Security 6(1), 22–35 (원고 1984)
+    url: https://doi.org/10.1016/0167-4048(87)90122-2
+  kim1993:
+    authors: [Gene H. Kim, Eugene H. Spafford]
+    year: 1993
+    title: "The Design and Implementation of Tripwire: A File System Integrity Checker"
+    venue: Purdue CSD-TR-93-071 (1993. 11.)
+    url: https://docs.lib.purdue.edu/cstech/1084
+  kharraz2015:
+    authors: [Amin Kharraz, William Robertson, Davide Balzarotti, Leyla Bilge, Engin Kirda]
+    year: 2015
+    title: "Cutting the Gordian Knot: A Look Under the Hood of Ransomware Attacks"
+    venue: DIMVA 2015 (LNCS 9148), 3–24
+    url: https://doi.org/10.1007/978-3-319-20550-2_1
+  # ── U09 ──
+  hutchins2011:
+    authors: [Eric M. Hutchins, Michael J. Cloppert, Rohan M. Amin]
+    year: 2011
+    title: "Intelligence-Driven Computer Network Defense Informed by Analysis of Adversary Campaigns and Intrusion Kill Chains"
+    venue: Lockheed Martin · ICIW 2011
+  mandiant2013:
+    authors: Mandiant
+    year: 2013
+    title: "APT1: Exposing One of China's Cyber Espionage Units"
+    venue: Mandiant 보고서 (2013. 2. 19.)
+    url: https://cloud.google.com/blog/topics/threat-intelligence/mandiant-exposes-apt1-chinas-cyber-espionage-units/
+  falliere2011:
+    authors: [Nicolas Falliere, Liam O Murchu, Eric Chien]
+    year: 2011
+    title: "W32.Stuxnet Dossier, Version 1.4"
+    venue: Symantec Security Response (2011. 2.)
+  cert2022:
+    authors: CERT National Insider Threat Center (SEI)
+    year: 2022
+    title: "Common Sense Guide to Mitigating Insider Threats, Seventh Edition"
+    venue: Carnegie Mellon University SEI (2022. 9.)
+    url: https://www.sei.cmu.edu/library/common-sense-guide-to-mitigating-insider-threats-seventh-edition/
+  # ── U10 ──
+  provos2003:
+    authors: [Niels Provos, Markus Friedl, Peter Honeyman]
+    year: 2003
+    title: "Preventing Privilege Escalation"
+    venue: 12th USENIX Security Symposium, 231–242
+    url: https://www.usenix.org/conference/12th-usenix-security-symposium/preventing-privilege-escalation
+  halfond2006:
+    authors: [William G. J. Halfond, Jeremy Viegas, Alessandro Orso]
+    year: 2006
+    title: "A Classification of SQL-Injection Attacks and Countermeasures"
+    venue: IEEE ISSSE 2006
+    url: https://sites.cc.gatech.edu/home/orso/papers/halfond.viegas.orso.ISSSE06.pdf
+  su2006:
+    authors: [Zhendong Su, Gary Wassermann]
+    year: 2006
+    title: "The Essence of Command Injection Attacks in Web Applications"
+    venue: ACM POPL 2006, 372–382
+    url: https://doi.org/10.1145/1111037.1111070
