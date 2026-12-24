@@ -1,0 +1,108 @@
+# 운영체제 기초 — 정식 과정 원고 (과목 정보)
+# 이 파일과 units/*.yaml 을 고친 뒤  DB_만들기.bat  (또는 python tools/build_db.py) 를 실행하면 앱에 반영돼요.
+# 원칙: 계산 문제는 모두 코드로 정답 확인. 리눅스 명령은 관리 · 학습용 기본 명령까지만.
+
+id: os-basics
+title: 운영체제 기초
+icon: "🐧"
+category: security
+level: 기초
+level_range: 기초 → 대학원 심화
+color: "#FF9600"
+prerequisites: [comp-arch]
+description: >-
+  운영체제가 하는 일과 그 구조에서 시작해 프로세스 · 스케줄링 · 동기화 · 교착 상태, 메모리와 가상 메모리, 저장장치와 파일 시스템,
+  그리고 리눅스의 명령 · 권한 · 셸 · 프로세스 · 패키지 · 네트워크까지 다뤄요. 정보처리기사 「운영체제 기초 활용」과 리눅스마스터 2급 범위를 담고,
+  각 유닛 끝의 '심화' 레슨에서는 운영체제를 만든 사람들의 원 논문까지 읽어요.
+
+# 아직 제작 중인 유닛 (과목 경로에 회색으로 보여요)
+planned:
+  - number: 3
+    part: "2부 프로세스와 동시성"
+    title: "프로세스와 스레드"
+  - number: 4
+    part: "2부 프로세스와 동시성"
+    title: "CPU 스케줄링"
+  - number: 5
+    part: "2부 프로세스와 동시성"
+    title: "동기화"
+  - number: 6
+    part: "2부 프로세스와 동시성"
+    title: "교착 상태"
+  - number: 7
+    part: "3부 메모리"
+    title: "메모리 관리"
+  - number: 8
+    part: "3부 메모리"
+    title: "가상 메모리와 페이지 교체"
+  - number: 9
+    part: "4부 저장장치와 파일 시스템"
+    title: "저장장치와 입출력"
+  - number: 10
+    part: "4부 저장장치와 파일 시스템"
+    title: "파일 시스템"
+  - number: 11
+    part: "5부 리눅스 실무"
+    title: "리눅스 시작하기"
+  - number: 12
+    part: "5부 리눅스 실무"
+    title: "사용자 · 권한 · 파일 시스템 관리"
+  - number: 13
+    part: "5부 리눅스 실무"
+    title: "셸과 스크립트"
+  - number: 14
+    part: "5부 리눅스 실무"
+    title: "프로세스 · 서비스 · 패키지 관리"
+  - number: 15
+    part: "5부 리눅스 실무"
+    title: "네트워크 · X 윈도 · 가상화와 동향"
+  - number: 16
+    part: "마무리"
+    title: "종합 평가"
+
+references:
+  # ── 공통 ──
+  ipe2027:
+    authors: 한국산업인력공단
+    year: 2026
+    title: 정보처리기사 필기 출제기준 (적용기간 2027.1.1~2029.12.31) — 프로그래밍 언어 활용 › 응용 SW 기초 기술 활용 › 운영체제 기초 활용
+    venue: 국가기술자격 출제기준
+  lm2:
+    authors: 한국정보통신진흥협회(KAIT)
+    year: 2026
+    title: 리눅스마스터 2급 검정항목 — 리눅스 일반 · 리눅스 운영 및 관리 · 리눅스 활용
+    venue: 국가공인 자격 검정 안내 (ihd.or.kr)
+  # ── U01 ──
+  dijkstra1968:
+    authors: [Edsger W. Dijkstra]
+    year: 1968
+    title: "The Structure of the \"THE\"-Multiprogramming System"
+    venue: Communications of the ACM 11(5), 341–346 (1967 SOSP 발표)
+    url: https://doi.org/10.1145/363095.363143
+  ritchie1974:
+    authors: [Dennis M. Ritchie, Ken Thompson]
+    year: 1974
+    title: The UNIX Time-Sharing System
+    venue: Communications of the ACM 17(7), 365–375
+    url: https://doi.org/10.1145/361011.361061
+  lampson1983:
+    authors: [Butler W. Lampson]
+    year: 1983
+    title: Hints for Computer System Design
+    venue: 9th ACM SOSP · Operating Systems Review 17(5), 33–48
+  # ── U02 ──
+  corbato1962:
+    authors: [Fernando J. Corbató, Marjorie Merwin-Daggett, Robert C. Daley]
+    year: 1962
+    title: An Experimental Time-Sharing System
+    venue: AFIPS Spring Joint Computer Conference (1962. 5. 3.)
+  liedtke1995:
+    authors: [Jochen Liedtke]
+    year: 1995
+    title: On µ-Kernel Construction
+    venue: 15th ACM SOSP (Copper Mountain), 237–250
+  engler1995:
+    authors: [Dawson R. Engler, M. Frans Kaashoek, James O'Toole Jr.]
+    year: 1995
+    title: "Exokernel: An Operating System Architecture for Application-Level Resource Management"
+    venue: 15th ACM SOSP (Copper Mountain)
