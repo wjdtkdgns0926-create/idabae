@@ -17,19 +17,7 @@ description: >-
   각 유닛 끝의 '심화' 레슨에서는 원 논문 · 표준 · 평가 보고서까지 읽어요.
 
 # 아직 제작 중인 유닛 (과목 경로에 회색으로 보여요)
-planned:
-  - number: 14
-    part: "5부 클라우드와 컨테이너"
-    title: "가상화와 클라우드 서버"
-    goal: "하이퍼바이저 · 책임 공유 · 인스턴스 메타데이터 · 클라우드 감사 로그 · IAM 권한을 점검한다"
-  - number: 15
-    part: "5부 클라우드와 컨테이너"
-    title: "컨테이너 보안"
-    goal: "네임스페이스 · cgroups · capabilities · seccomp와 이미지 · 오케스트레이션 보안을 설명한다"
-  - number: 16
-    part: "마무리"
-    title: "종합 평가"
-    goal: "모의 평가와 (심화) 종합 평가로 과정 전체를 확인한다"
+planned: []
 
 references:
   # ── 공통 ──
@@ -381,3 +369,41 @@ references:
     title: "An Empirical Assessment of Endpoint Detection and Response Systems against Advanced Persistent Threats Attack Vectors"
     venue: Journal of Cybersecurity and Privacy 1(3), 387–421 (개정판 arXiv:2108.10422, 2022)
     url: https://www.mdpi.com/2624-800X/1/3/21
+  # ── U14 ──
+  ristenpart2009:
+    authors: [Thomas Ristenpart, Eran Tromer, Hovav Shacham, Stefan Savage]
+    year: 2009
+    title: "Hey, You, Get Off of My Cloud: Exploring Information Leakage in Third-Party Compute Clouds"
+    venue: ACM CCS 2009 (시카고)
+    url: https://doi.org/10.1145/1653662.1653687
+  continella2018:
+    authors: [Andrea Continella, Mario Polino, Marcello Pogliani, Stefano Zanero]
+    year: 2018
+    title: "There's a Hole in That Bucket! A Large-scale Analysis of Misconfigured S3 Buckets"
+    venue: ACSAC 2018, 702–711
+    url: https://doi.org/10.1145/3274694.3274736
+  capone2019:
+    authors: [Capital One, 미국 통화감독청(OCC), AWS]
+    year: 2020
+    title: 2019년 Capital One 클라우드 침해 공개 자료 · OCC 제재(2020. 8., 8,000만 달러) · AWS IMDSv2 도입(2019. 11.)
+    venue: 각 기관 발표
+    url: https://aws.amazon.com/blogs/security/defense-in-depth-open-firewalls-reverse-proxies-ssrf-vulnerabilities-ec2-instance-metadata-service/
+  # ── U15 ──
+  sp800190:
+    authors: [Murugiah Souppaya, John Morello, Karen Scarfone]
+    year: 2017
+    title: "Application Container Security Guide (NIST SP 800-190)"
+    venue: NIST Special Publication 800-190 (2017. 9.)
+    url: https://doi.org/10.6028/NIST.SP.800-190
+  shu2017:
+    authors: [Rui Shu, Xiaohui Gu, William Enck]
+    year: 2017
+    title: "A Study of Security Vulnerabilities on Docker Hub"
+    venue: ACM CODASPY 2017 (스코츠데일)
+    url: https://doi.org/10.1145/3029806.3029832
+  lin2018:
+    authors: [Xin Lin, Lingguang Lei, Yuewu Wang, Jiwu Jing, Kun Sun, Quan Zhou]
+    year: 2018
+    title: "A Measurement Study on Linux Container Security: Attacks and Countermeasures"
+    venue: ACSAC 2018 (산후안)
+    url: https://doi.org/10.1145/3274694.3274720
