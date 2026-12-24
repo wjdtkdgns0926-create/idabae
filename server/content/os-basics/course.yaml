@@ -17,18 +17,6 @@ description: >-
 
 # 아직 제작 중인 유닛 (과목 경로에 회색으로 보여요)
 planned:
-  - number: 3
-    part: "2부 프로세스와 동시성"
-    title: "프로세스와 스레드"
-  - number: 4
-    part: "2부 프로세스와 동시성"
-    title: "CPU 스케줄링"
-  - number: 5
-    part: "2부 프로세스와 동시성"
-    title: "동기화"
-  - number: 6
-    part: "2부 프로세스와 동시성"
-    title: "교착 상태"
   - number: 7
     part: "3부 메모리"
     title: "메모리 관리"
@@ -106,3 +94,70 @@ references:
     year: 1995
     title: "Exokernel: An Operating System Architecture for Application-Level Resource Management"
     venue: 15th ACM SOSP (Copper Mountain)
+  # ── U03 ──
+  lauer1979:
+    authors: [Hugh C. Lauer, Roger M. Needham]
+    year: 1979
+    title: On the Duality of Operating System Structures
+    venue: 2nd International Symposium on Operating Systems (IRIA, 1978. 10.) · Operating Systems Review 13(2), 3–19 (1979)
+  anderson1992:
+    authors: [Thomas E. Anderson, Brian N. Bershad, Edward D. Lazowska, Henry M. Levy]
+    year: 1992
+    title: "Scheduler Activations: Effective Kernel Support for the User-Level Management of Parallelism"
+    venue: ACM Transactions on Computer Systems 10(1), 53–79 (1991 SOSP 발표)
+  baumann2019:
+    authors: [Andrew Baumann, Jonathan Appavoo, Orran Krieger, Timothy Roscoe]
+    year: 2019
+    title: A fork() in the road
+    venue: 17th Workshop on Hot Topics in Operating Systems (HotOS '19, 베르티노로)
+    url: https://doi.org/10.1145/3317550.3321435
+  # ── U04 ──
+  liu1973:
+    authors: [C. L. Liu, James W. Layland]
+    year: 1973
+    title: Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment
+    venue: Journal of the ACM 20(1), 46–61
+  waldspurger1994:
+    authors: [Carl A. Waldspurger, William E. Weihl]
+    year: 1994
+    title: "Lottery Scheduling: Flexible Proportional-Share Resource Management"
+    venue: 1st USENIX OSDI (몬터레이, 1994. 11.)
+  eevdf:
+    authors: [Ion Stoica, Hussein Abdel-Wahab, The Linux Kernel documentation]
+    year: 2024
+    title: "Earliest Eligible Virtual Deadline First (1995) · Linux 커널 문서 「EEVDF Scheduler」"
+    venue: 기술 보고서(1995) · docs.kernel.org/scheduler/sched-eevdf.html
+    url: https://docs.kernel.org/scheduler/sched-eevdf.html
+  # ── U05 ──
+  dijkstra1965:
+    authors: [Edsger W. Dijkstra]
+    year: 1965
+    title: "Solution of a Problem in Concurrent Programming Control · Cooperating Sequential Processes (EWD123)"
+    venue: Communications of the ACM 8(9), 569 · 에인트호번 공대 강의 노트(1965. 9.)
+  hoare1974:
+    authors: [C. A. R. Hoare]
+    year: 1974
+    title: "Monitors: An Operating System Structuring Concept"
+    venue: Communications of the ACM 17(10), 549–557
+    url: https://doi.org/10.1145/355620.361161
+  peterson1981:
+    authors: [Gary L. Peterson]
+    year: 1981
+    title: Myths About the Mutual Exclusion Problem
+    venue: Information Processing Letters 12(3), 115–116
+  # ── U06 ──
+  coffman1971:
+    authors: [E. G. Coffman Jr., M. J. Elphick, A. Shoshani]
+    year: 1971
+    title: System Deadlocks
+    venue: ACM Computing Surveys 3(2), 67–78
+  ewd123:
+    authors: [Edsger W. Dijkstra]
+    year: 1965
+    title: "Cooperating Sequential Processes (EWD123) — 6. The Problem of the Deadly Embrace · 6.1 The Banker's Algorithm"
+    venue: 에인트호번 공대 강의 노트 (1968 NATO 고등연구소 『Programming Languages』 수록)
+  lu2008:
+    authors: [Shan Lu, Soyeon Park, Eunsoo Seo, Yuanyuan Zhou]
+    year: 2008
+    title: "Learning from Mistakes — A Comprehensive Study on Real World Concurrency Bug Characteristics"
+    venue: ACM ASPLOS 2008 (시애틀), 329–339
