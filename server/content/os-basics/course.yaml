@@ -17,18 +17,6 @@ description: >-
 
 # 아직 제작 중인 유닛 (과목 경로에 회색으로 보여요)
 planned:
-  - number: 7
-    part: "3부 메모리"
-    title: "메모리 관리"
-  - number: 8
-    part: "3부 메모리"
-    title: "가상 메모리와 페이지 교체"
-  - number: 9
-    part: "4부 저장장치와 파일 시스템"
-    title: "저장장치와 입출력"
-  - number: 10
-    part: "4부 저장장치와 파일 시스템"
-    title: "파일 시스템"
   - number: 11
     part: "5부 리눅스 실무"
     title: "리눅스 시작하기"
@@ -161,3 +149,68 @@ references:
     year: 2008
     title: "Learning from Mistakes — A Comprehensive Study on Real World Concurrency Bug Characteristics"
     venue: ACM ASPLOS 2008 (시애틀), 329–339
+  # ── U07 ──
+  kilburn1962:
+    authors: [T. Kilburn, D. B. G. Edwards, M. J. Lanigan, F. H. Sumner]
+    year: 1962
+    title: One-Level Storage System
+    venue: IRE Transactions on Electronic Computers EC-11(2), 223–235 (1962. 4.)
+  denning1970:
+    authors: [Peter J. Denning]
+    year: 1970
+    title: Virtual Memory
+    venue: ACM Computing Surveys 2(3), 153–189
+    url: https://doi.org/10.1145/356571.356573
+  bonwick1994:
+    authors: [Jeff Bonwick]
+    year: 1994
+    title: "The Slab Allocator: An Object-Caching Kernel Memory Allocator"
+    venue: USENIX Summer 1994 Technical Conference (보스턴)
+  # ── U08 ──
+  belady1966:
+    authors: [L. A. Belady]
+    year: 1966
+    title: A Study of Replacement Algorithms for a Virtual-Storage Computer
+    venue: IBM Systems Journal 5(2), 78–101
+  belady1969:
+    authors: [L. A. Belady, R. A. Nelson, G. S. Shedler]
+    year: 1969
+    title: An Anomaly in Space-Time Characteristics of Certain Programs Running in a Paging Machine
+    venue: Communications of the ACM 12(6), 349–353
+  denning1968:
+    authors: [Peter J. Denning]
+    year: 1968
+    title: The Working Set Model for Program Behavior
+    venue: Communications of the ACM 11(5), 323–333 (1967 SOSP 발표)
+  # ── U09 ──
+  patterson1988:
+    authors: [David A. Patterson, Garth Gibson, Randy H. Katz]
+    year: 1988
+    title: A Case for Redundant Arrays of Inexpensive Disks (RAID)
+    venue: ACM SIGMOD 1988, 109–116
+  mckusick1984:
+    authors: [Marshall K. McKusick, William N. Joy, Samuel J. Leffler, Robert S. Fabry]
+    year: 1984
+    title: A Fast File System for UNIX
+    venue: ACM Transactions on Computer Systems 2(3), 181–197
+  agrawal2008:
+    authors: [Nitin Agrawal, Vijayan Prabhakaran, Ted Wobber, John D. Davis, Mark Manasse, Rina Panigrahy]
+    year: 2008
+    title: Design Tradeoffs for SSD Performance
+    venue: USENIX Annual Technical Conference 2008
+  # ── U10 ──
+  rosenblum1992:
+    authors: [Mendel Rosenblum, John K. Ousterhout]
+    year: 1992
+    title: The Design and Implementation of a Log-Structured File System
+    venue: ACM Transactions on Computer Systems 10(1), 26–52 (1991 SOSP 발표)
+  prabhakaran2005:
+    authors: [Vijayan Prabhakaran, Andrea C. Arpaci-Dusseau, Remzi H. Arpaci-Dusseau]
+    year: 2005
+    title: Analysis and Evolution of Journaling File Systems
+    venue: USENIX Annual Technical Conference 2005, 105–120
+  agrawal2007:
+    authors: [Nitin Agrawal, William J. Bolosky, John R. Douceur, Jacob R. Lorch]
+    year: 2007
+    title: A Five-Year Study of File-System Metadata
+    venue: 5th USENIX FAST, 31–45
