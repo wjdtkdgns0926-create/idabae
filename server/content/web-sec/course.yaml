@@ -1,0 +1,130 @@
+# 웹 보안 — 정식 과정 원고 (과목 정보)
+# 이 파일과 units/*.yaml 을 고친 뒤  DB_만들기.bat  (또는 python tools/build_db.py) 를 실행하면 앱에 반영돼요.
+# 원칙: 취약점은 '원리 → 어떤 코드 · 설정이 약한가 → 어떻게 고치나 → 로그 · 점검에서 어떻게 알아채나'까지만.
+#       공격 문자열 · 페이로드, 우회 요령, 공격 · 점검 도구의 사용법과 옵션은 넣지 않아요.
+
+id: web-sec
+title: 웹 보안
+icon: "🕸️"
+category: security
+level: 중급
+level_range: 중급 → 대학원 심화
+color: "#A570FF"
+prerequisites: [net-basics, sys-sec]
+description: >-
+  웹 서비스의 구조와 HTTP · 브라우저 보안 모델에서 시작해 인증 · 세션 · 접근 통제, 인젝션 · XSS · CSRF의 원리와 안전한 코드,
+  웹 서버 · WAS 설정과 WAF, FTP · 메일 · DNS · DB 보안, 전자상거래와 REST API, 시큐어 코딩과 보안 개발 생명주기까지 다뤄요.
+  정보보안기사 3과목 「어플리케이션 보안」 전체와 OWASP Top 10:2025를 담고, 각 유닛 끝의 '심화' 레슨에서는 원 논문 · RFC · 사고 보고서까지 읽어요.
+
+# 아직 제작 중인 유닛 (과목 경로에 회색으로 보여요)
+planned:
+  - number: 3
+    part: "2부 인증 · 세션 · 접근 통제"
+    title: "인증과 세션 관리"
+  - number: 4
+    part: "2부 인증 · 세션 · 접근 통제"
+    title: "접근 통제 실패 · 파일 처리 · SSRF"
+  - number: 5
+    part: "3부 인젝션과 클라이언트 측 공격"
+    title: "SQL 인젝션과 DB 보안"
+  - number: 6
+    part: "3부 인젝션과 클라이언트 측 공격"
+    title: "그 밖의 인젝션과 역직렬화"
+  - number: 7
+    part: "3부 인젝션과 클라이언트 측 공격"
+    title: "크로스 사이트 스크립팅(XSS)"
+  - number: 8
+    part: "3부 인젝션과 클라이언트 측 공격"
+    title: "CSRF · 클릭재킹 · 클라이언트 측 보안"
+  - number: 9
+    part: "4부 서버와 인터넷 응용 서비스"
+    title: "웹 서버 · WAS 보안 설정과 WAF"
+  - number: 10
+    part: "4부 서버와 인터넷 응용 서비스"
+    title: "FTP · 메일 보안"
+  - number: 11
+    part: "4부 서버와 인터넷 응용 서비스"
+    title: "DNS 보안"
+  - number: 12
+    part: "5부 전자상거래 · API · 개발 보안"
+    title: "전자상거래 보안"
+  - number: 13
+    part: "5부 전자상거래 · API · 개발 보안"
+    title: "REST API · 모바일 앱 보안"
+  - number: 14
+    part: "5부 전자상거래 · API · 개발 보안"
+    title: "시큐어 코딩과 보안 약점"
+  - number: 15
+    part: "5부 전자상거래 · API · 개발 보안"
+    title: "보안 개발 생명주기 · 보안 테스트 · 공급망"
+  - number: 16
+    part: "마무리"
+    title: "종합 평가"
+
+references:
+  # ── 공통 ──
+  exam2027:
+    authors: 한국방송통신전파진흥원
+    year: 2026
+    title: 정보보안기사 출제기준 (적용기간 2027.1.1~2029.12.31) — 어플리케이션 보안
+    venue: 자격검정 출제기준 (2026. 7. 23. 공개)
+  exam2027p:
+    authors: 한국방송통신전파진흥원
+    year: 2026
+    title: 정보보안기사 실기 출제기준 (적용기간 2027.1.1~2029.12.31) — 정보보안 실무 › 서비스 보안 설정 점검 · 프로토콜 · 서비스별 보안 특성(웹 · REST API) · WAF
+    venue: 자격검정 출제기준
+  owasp2025:
+    authors: OWASP Top 10 Team
+    year: 2025
+    title: "OWASP Top 10:2025 — The Ten Most Critical Web Application Security Risks (8th installment)"
+    venue: OWASP Foundation
+    url: https://owasp.org/Top10/2025/
+  lawnet48:
+    authors: 대한민국 국회
+    year: 2024
+    title: 정보통신망 이용촉진 및 정보보호 등에 관한 법률 제48조(정보통신망 침해행위 등의 금지) · 제71조(벌칙) — 2024. 1. 23. 개정
+    venue: 법률
+  rfc9110:
+    authors: [Roy T. Fielding (ed.), Mark Nottingham (ed.), Julian Reschke (ed.)]
+    year: 2022
+    title: HTTP Semantics (RFC 9110)
+    venue: IETF RFC 9110
+    url: https://www.rfc-editor.org/rfc/rfc9110
+  rfc6265:
+    authors: Adam Barth
+    year: 2011
+    title: HTTP State Management Mechanism (RFC 6265)
+    venue: IETF RFC 6265
+    url: https://www.rfc-editor.org/rfc/rfc6265
+  # ── U01 ──
+  bernerslee1989:
+    authors: Tim Berners-Lee
+    year: 1989
+    title: "Information Management: A Proposal"
+    venue: CERN (1989년 3월 작성, 1990년 5월 재배포)
+    url: https://www.w3.org/History/1989/proposal.html
+  gao2018:
+    authors: U.S. Government Accountability Office
+    year: 2018
+    title: "Data Protection: Actions Taken by Equifax and Federal Agencies in Response to the 2017 Breach (GAO-18-559)"
+    venue: GAO 보고서 (2018. 8. 30. 발간, 9. 7. 공개)
+    url: https://www.gao.gov/products/gao-18-559
+  # ── U02 ──
+  rfc6454:
+    authors: Adam Barth
+    year: 2011
+    title: The Web Origin Concept (RFC 6454)
+    venue: IETF RFC 6454 (Proposed Standard)
+    url: https://www.rfc-editor.org/rfc/rfc6454
+  zheng2015:
+    authors: [Xiaofeng Zheng, Jian Jiang, Jinjin Liang, Haixin Duan, Shuo Chen, Tao Wan, Nicholas Weaver]
+    year: 2015
+    title: "Cookies Lack Integrity: Real-World Implications"
+    venue: 24th USENIX Security Symposium, pp. 707–721
+    url: https://www.usenix.org/conference/usenixsecurity15/technical-sessions/presentation/zheng
+  chen2018:
+    authors: [Jianjun Chen, Jian Jiang, Haixin Duan, Tao Wan, Shuo Chen, Vern Paxson, Min Yang]
+    year: 2018
+    title: "We Still Don't Have Secure Cross-Domain Requests: an Empirical Study of CORS"
+    venue: 27th USENIX Security Symposium, pp. 1079–1093
+    url: https://www.usenix.org/conference/usenixsecurity18/presentation/chen-jianjun
