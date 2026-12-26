@@ -16,25 +16,7 @@ description: >-
   각 유닛 끝의 '심화' 레슨에서는 운영체제를 만든 사람들의 원 논문까지 읽어요.
 
 # 아직 제작 중인 유닛 (과목 경로에 회색으로 보여요)
-planned:
-  - number: 11
-    part: "5부 리눅스 실무"
-    title: "리눅스 시작하기"
-  - number: 12
-    part: "5부 리눅스 실무"
-    title: "사용자 · 권한 · 파일 시스템 관리"
-  - number: 13
-    part: "5부 리눅스 실무"
-    title: "셸과 스크립트"
-  - number: 14
-    part: "5부 리눅스 실무"
-    title: "프로세스 · 서비스 · 패키지 관리"
-  - number: 15
-    part: "5부 리눅스 실무"
-    title: "네트워크 · X 윈도 · 가상화와 동향"
-  - number: 16
-    part: "마무리"
-    title: "종합 평가"
+planned: []
 
 references:
   # ── 공통 ──
@@ -214,3 +196,87 @@ references:
     year: 2007
     title: A Five-Year Study of File-System Metadata
     venue: 5th USENIX FAST, 31–45
+  # ── U11 ──
+  godfrey2000:
+    authors: [Michael W. Godfrey, Qiang Tu]
+    year: 2000
+    title: "Evolution in Open Source Software: A Case Study"
+    venue: International Conference on Software Maintenance (ICSM 2000, 새너제이), 131–142
+    url: https://doi.org/10.1109/ICSM.2000.883030
+  israeli2010:
+    authors: [Ayelet Israeli, Dror G. Feitelson]
+    year: 2010
+    title: The Linux Kernel as a Case Study in Software Evolution
+    venue: Journal of Systems and Software 83(3), 485–501
+  fhs30:
+    authors: LSB Workgroup, The Linux Foundation
+    year: 2015
+    title: Filesystem Hierarchy Standard, Version 3.0
+    venue: The Linux Foundation (2015. 6. 3. 최종판)
+    url: https://refspecs.linuxfoundation.org/fhs
+  # ── U12 ──
+  ritchie1979:
+    authors: [Dennis M. Ritchie]
+    year: 1979
+    title: On the Security of UNIX
+    venue: UNIX Programmer's Manual, 7th Edition, Vol. 2 (원고 1977. 6.)
+  morris1979:
+    authors: [Robert Morris, Ken Thompson]
+    year: 1979
+    title: "Password Security: A Case History"
+    venue: Communications of the ACM 22(11), 594–597
+  gruenbacher2003:
+    authors: [Andreas Grünbacher]
+    year: 2003
+    title: POSIX Access Control Lists on Linux
+    venue: USENIX Annual Technical Conference 2003, FREENIX Track (샌안토니오), 259–272
+  # ── U13 ──
+  bourne1978:
+    authors: [S. R. Bourne]
+    year: 1978
+    title: "UNIX Time-Sharing System: The UNIX Shell"
+    venue: Bell System Technical Journal 57(6), 1971–1990
+  mcilroy1978:
+    authors: [M. D. McIlroy, E. N. Pinson, B. A. Tague]
+    year: 1978
+    title: "UNIX Time-Sharing System: Foreword"
+    venue: Bell System Technical Journal 57(6), 1899–1904
+  thompson1968:
+    authors: [Ken Thompson]
+    year: 1968
+    title: "Programming Techniques: Regular Expression Search Algorithm"
+    venue: Communications of the ACM 11(6), 419–422
+    url: https://doi.org/10.1145/363347.363387
+  # ── U14 ──
+  mancinelli2006:
+    authors: [Fabio Mancinelli, Jaap Boender, Roberto Di Cosmo, Jérôme Vouillon, Berke Durak, Xavier Leroy, Ralf Treinen]
+    year: 2006
+    title: Managing the Complexity of Large Free and Open Source Package-Based Software Distributions
+    venue: 21st IEEE/ACM ASE 2006 (도쿄), 199–208
+  poettering2010:
+    authors: [Lennart Poettering]
+    year: 2010
+    title: Rethinking PID 1
+    venue: 개발자 블로그 0pointer.de (2010. 4. 30.) — systemd 발표 글
+  lamb2022:
+    authors: [Chris Lamb, Stefano Zacchiroli]
+    year: 2022
+    title: "Reproducible Builds: Increasing the Integrity of Software Supply Chains"
+    venue: IEEE Software 39(2), 62–70
+    url: https://doi.org/10.1109/MS.2021.3073045
+  # ── U15 ──
+  scheifler1986:
+    authors: [Robert W. Scheifler, Jim Gettys]
+    year: 1986
+    title: The X Window System
+    venue: ACM Transactions on Graphics 5(2), 79–109
+  popek1974:
+    authors: [Gerald J. Popek, Robert P. Goldberg]
+    year: 1974
+    title: Formal Requirements for Virtualizable Third Generation Architectures
+    venue: Communications of the ACM 17(7), 412–421
+  barham2003:
+    authors: [Paul Barham, Boris Dragovic, Keir Fraser, Steven Hand, Tim Harris, Alex Ho, Rolf Neugebauer, Ian Pratt, Andrew Warfield]
+    year: 2003
+    title: Xen and the Art of Virtualization
+    venue: 19th ACM SOSP (볼턴 랜딩)
