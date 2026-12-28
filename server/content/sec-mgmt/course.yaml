@@ -1,0 +1,222 @@
+# 정보보안 관리·법규 — 정식 과정 원고 (과목 정보)
+# 이 파일과 units/*.yaml 을 고친 뒤  DB_만들기.bat  (또는 python tools/build_db.py) 를 실행하면 앱에 반영돼요.
+# 원칙: 법령 · 고시 · 인증 기준은 2026년 12월 기준 현행으로 확인한 것만 넣고, 시행일 · 개정 연도를 함께 적어요.
+#       조문을 그대로 옮기지 않고 뜻을 풀어 써요. 법률 상담이 아니라 학습용 설명이에요.
+
+id: sec-mgmt
+title: 정보보안 관리·법규
+icon: "📋"
+category: security
+level: 중급
+level_range: 중급 → 대학원 심화
+color: "#FF86D0"
+prerequisites: [sec-intro]
+description: >-
+  정보보호 관리체계와 거버넌스, 위험 분석 · 평가와 대책 선정, 인력 · 물리 · 기술 · 운영 대책, 침해사고 대응과 디지털 포렌식, 업무 연속성,
+  ISMS-P · 제품 · 클라우드 인증과 주요정보통신기반시설, 정보보호 윤리, 정보통신망법 · 정보보호산업법 · 개인정보 보호법까지 다뤄요.
+  정보보안기사 5과목 「정보보안 관리 및 법규」 전체와 2026년에 바뀐 법령을 담고, 각 유닛 끝의 '심화' 레슨에서는 보안 경제학 · 위험 분석 · 프라이버시의 원 논문과 표준까지 읽어요.
+
+# 아직 제작 중인 유닛 (과목 경로에 회색으로 보여요)
+planned:
+  - number: 9
+    part: "4부 인증 제도"
+    title: "ISMS-P 인증"
+  - number: 10
+    part: "4부 인증 제도"
+    title: "제품 · 클라우드 인증과 주요정보통신기반시설"
+  - number: 11
+    part: "5부 윤리와 법"
+    title: "정보보호 윤리"
+  - number: 12
+    part: "5부 윤리와 법"
+    title: "정보통신망법"
+  - number: 13
+    part: "5부 윤리와 법"
+    title: "사이버보안 관련 법령"
+  - number: 14
+    part: "5부 윤리와 법"
+    title: "개인정보 보호법 ① 원칙과 처리"
+  - number: 15
+    part: "5부 윤리와 법"
+    title: "개인정보 보호법 ② 안전성 · 유출 대응 · 가명정보"
+  - number: 16
+    part: "마무리"
+    title: "종합 평가"
+
+references:
+  # ── 공통 ──
+  exam2027:
+    authors: 한국방송통신전파진흥원
+    year: 2026
+    title: 정보보안기사 출제기준 (적용기간 2027.1.1~2029.12.31) — 정보보안 관리 및 법규
+    venue: 자격검정 출제기준 (2026. 7. 23. 공개)
+  exam2027p:
+    authors: 한국방송통신전파진흥원
+    year: 2026
+    title: 정보보안기사 실기 출제기준 (적용기간 2027.1.1~2029.12.31) — 정보보안 실무 › 위험분석 및 정보보호 대책 수립
+    venue: 자격검정 출제기준
+  pipa:
+    authors: 대한민국 국회 · 개인정보보호위원회
+    year: 2026
+    title: 개인정보 보호법 (법률 제21445호, 2026. 3. 10. 일부개정, 2026. 9. 11. 시행)
+    venue: 국가법령정보센터
+    url: https://www.law.go.kr/법령/개인정보보호법
+  ictnet:
+    authors: 대한민국 국회 · 과학기술정보통신부
+    year: 2026
+    title: 정보통신망 이용촉진 및 정보보호 등에 관한 법률 (2026. 3. 31. 공포, 2026. 10. 1. 시행 개정 반영)
+    venue: 국가법령정보센터
+    url: https://www.law.go.kr/법령/정보통신망이용촉진및정보보호등에관한법률
+  # ── U01 ──
+  anderson2001:
+    authors: [Ross Anderson]
+    year: 2001
+    title: "Why Information Security is Hard — An Economic Perspective"
+    venue: 17th Annual Computer Security Applications Conference (ACSAC 2001), pp. 358–365
+    url: https://www.cl.cam.ac.uk/~rja14/Papers/econ.pdf
+  andersonmoore2006:
+    authors: [Ross Anderson, Tyler Moore]
+    year: 2006
+    title: The Economics of Information Security
+    venue: Science 314(5799)
+    url: https://www.cl.cam.ac.uk/~rja14/Papers/econ_science.pdf
+  herley2009:
+    authors: [Cormac Herley]
+    year: 2009
+    title: "So Long, and No Thanks for the Externalities: The Rational Rejection of Security Advice by Users"
+    venue: New Security Paradigms Workshop (NSPW 2009, Oxford)
+    url: https://www.microsoft.com/en-us/research/publication/so-long-and-no-thanks-for-the-externalities-the-rational-rejection-of-security-advice-by-users/
+  # ── U02 ──
+  iso27001:
+    authors: ISO/IEC JTC 1/SC 27
+    year: 2022
+    title: "ISO/IEC 27001:2022 Information security, cybersecurity and privacy protection — Information security management systems — Requirements"
+    venue: ISO/IEC (2022년 10월)
+    url: https://www.iso.org/standard/27001
+  nistcsf2:
+    authors: NIST
+    year: 2024
+    title: The NIST Cybersecurity Framework (CSF) 2.0
+    venue: NIST CSWP 29 (2024. 2. 26.)
+    url: https://www.nist.gov/news-events/news/2024/02/nist-releases-version-20-landmark-cybersecurity-framework
+  siponen2006:
+    authors: [Mikko T. Siponen]
+    year: 2006
+    title: "Information Security Standards Focus on the Existence of Process, Not Its Content"
+    venue: Communications of the ACM 49(8)
+    url: https://cacm.acm.org/opinion/information-security-standards-focus-on-the-existence-of-process-not-its-content
+  # ── U03 ──
+  fips65:
+    authors: National Bureau of Standards
+    year: 1979
+    title: Guideline for Automatic Data Processing Risk Analysis (FIPS PUB 65)
+    venue: Federal Information Processing Standards Publication 65 (1979. 8. 1.)
+    url: https://csrc.nist.gov/pubs/fips/65/final
+  sp80030:
+    authors: Joint Task Force Transformation Initiative (NIST)
+    year: 2012
+    title: Guide for Conducting Risk Assessments (NIST SP 800-30 Revision 1)
+    venue: NIST Special Publication (2012년 9월)
+    url: https://doi.org/10.6028/NIST.SP.800-30r1
+  cox2008:
+    authors: [Louis Anthony (Tony) Cox Jr.]
+    year: 2008
+    title: "What's Wrong with Risk Matrices?"
+    venue: Risk Analysis 28(2), pp. 497–512
+    url: https://doi.org/10.1111/j.1539-6924.2008.01030.x
+  # ── U04 ──
+  soohoo2000:
+    authors: [Kevin J. Soo Hoo]
+    year: 2000
+    title: "How Much Is Enough? A Risk-Management Approach to Computer Security"
+    venue: Stanford University CISAC Working Paper (2000년 6월)
+    url: https://cisac.fsi.stanford.edu/node/23422
+  gordonloeb2002:
+    authors: [Lawrence A. Gordon, Martin P. Loeb]
+    year: 2002
+    title: The Economics of Information Security Investment
+    venue: ACM Transactions on Information and System Security 5(4)
+    url: https://doi.org/10.1145/581271.581274
+  romanosky2016:
+    authors: [Sasha Romanosky]
+    year: 2016
+    title: Examining the Costs and Causes of Cyber Incidents
+    venue: Journal of Cybersecurity 2(2), pp. 121–135
+    url: https://doi.org/10.1093/cybsec/tyw001
+  # ── U05 ──
+  adams1999:
+    authors: [Anne Adams, Martina Angela Sasse]
+    year: 1999
+    title: Users Are Not the Enemy
+    venue: Communications of the ACM 42(12), pp. 40–46
+    url: https://doi.org/10.1145/322796.322806
+  beautement2008:
+    authors: [Adam Beautement, M. Angela Sasse, Mike Wonham]
+    year: 2008
+    title: "The Compliance Budget: Managing Security Behaviour in Organisations"
+    venue: New Security Paradigms Workshop (NSPW 2008), pp. 47–55
+    url: https://doi.org/10.1145/1595676.1595684
+    url: https://www.microsoft.com/en-us/research/publication/so-long-and-no-thanks-for-the-externalities-the-rational-rejection-of-security-advice-by-users/
+  lain2022:
+    authors: [Daniele Lain, Kari Kostiainen, Srdjan Čapkun]
+    year: 2022
+    title: "Phishing in Organizations: Findings from a Large-Scale and Long-Term Study"
+    venue: IEEE Symposium on Security and Privacy 2022
+    url: https://arxiv.org/abs/2112.07498
+  # ── U06 ──
+  sp80061r3:
+    authors: [Alex Nelson, Sanjay Rekhi, Murugiah Souppaya, Karen Scarfone]
+    year: 2025
+    title: "Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile (NIST SP 800-61r3)"
+    venue: NIST Special Publication (2025년 4월)
+    url: https://doi.org/10.6028/NIST.SP.800-61r3
+  carrier2003:
+    authors: [Brian Carrier, Eugene H. Spafford]
+    year: 2003
+    title: Getting Physical with the Digital Investigation Process
+    venue: International Journal of Digital Evidence 2(2)
+    url: https://www.cerias.purdue.edu/apps/reports_and_papers/view/2666
+  garfinkel2010:
+    authors: [Simson L. Garfinkel]
+    year: 2010
+    title: "Digital forensics research: The next 10 years"
+    venue: Digital Investigation 7 (DFRWS 2010), pp. S64–S73
+    url: https://doi.org/10.1016/j.diin.2010.05.009
+  # ── U07 ──
+  sp80034:
+    authors: [Marianne Swanson, Pauline Bowen, Amy Wohl Phillips, Dean Gallup, David Lynes]
+    year: 2010
+    title: Contingency Planning Guide for Federal Information Systems (NIST SP 800-34 Rev. 1)
+    venue: NIST Special Publication (2010년 5월)
+    url: https://doi.org/10.6028/NIST.SP.800-34r1
+  iso22301:
+    authors: ISO/TC 292
+    year: 2019
+    title: "ISO 22301:2019 Security and resilience — Business continuity management systems — Requirements"
+    venue: ISO (2019년 10월)
+    url: https://www.iso.org/standard/75106.html
+  huang2018:
+    authors: [Danny Yuxing Huang, Maxwell Matthaios Aliapoulios, Vector Guo Li, Luca Invernizzi, Kylie McRoberts, Elie Bursztein, Jonathan Levin, Kirill Levchenko, Alex C. Snoeren, Damon McCoy]
+    year: 2018
+    title: Tracking Ransomware End-to-end
+    venue: IEEE Symposium on Security and Privacy 2018
+    url: https://research.google/pubs/pub46785/
+  # ── U08 ──
+  bilge2012:
+    authors: [Leyla Bilge, Tudor Dumitraș]
+    year: 2012
+    title: "Before We Knew It: An Empirical Study of Zero-Day Attacks in the Real World"
+    venue: 19th ACM CCS (Raleigh)
+    url: https://doi.org/10.1145/2382196.2382284
+  li2017:
+    authors: [Frank Li, Vern Paxson]
+    year: 2017
+    title: A Large-Scale Empirical Study of Security Patches
+    venue: 24th ACM CCS (Dallas), pp. 2201–2215
+    url: https://doi.org/10.1145/3133956.3134072
+  durumeric2014:
+    authors: [Zakir Durumeric, Frank Li, James Kasten, Johanna Amann, Jethro Beekman, Mathias Payer, Nicolas Weaver, David Adrian, Vern Paxson, Michael Bailey, J. Alex Halderman]
+    year: 2014
+    title: The Matter of Heartbleed
+    venue: ACM Internet Measurement Conference (IMC 2014)
+    url: https://doi.org/10.1145/2663716.2663755
