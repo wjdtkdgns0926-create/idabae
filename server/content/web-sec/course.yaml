@@ -16,20 +16,7 @@ description: >-
   웹 서버 · WAS 설정과 WAF, FTP · 메일 · DNS · DB 보안, 전자상거래와 REST API, 시큐어 코딩과 보안 개발 생명주기까지 다뤄요.
   정보보안기사 3과목 「어플리케이션 보안」 전체와 OWASP Top 10:2025를 담고, 각 유닛 끝의 '심화' 레슨에서는 원 논문 · RFC · 사고 보고서까지 읽어요.
 
-# 아직 제작 중인 유닛 (과목 경로에 회색으로 보여요)
-planned:
-  - number: 13
-    part: "5부 전자상거래 · API · 개발 보안"
-    title: "REST API · 모바일 앱 보안"
-  - number: 14
-    part: "5부 전자상거래 · API · 개발 보안"
-    title: "시큐어 코딩과 보안 약점"
-  - number: 15
-    part: "5부 전자상거래 · API · 개발 보안"
-    title: "보안 개발 생명주기 · 보안 테스트 · 공급망"
-  - number: 16
-    part: "마무리"
-    title: "종합 평가"
+planned: []
 
 references:
   # ── 공통 ──
@@ -288,3 +275,78 @@ references:
     title: "Payment Card Industry Data Security Standard: Requirements and Testing Procedures, v4.0.1"
     venue: PCI SSC (2024년 6월)
     url: https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1
+  # ── U13 ──
+  owaspapi2023:
+    authors: OWASP API Security Project
+    year: 2023
+    title: OWASP API Security Top 10 2023
+    venue: OWASP Foundation (2023년 6월 정식판)
+    url: https://owasp.org/www-project-api-security/
+  masvs21:
+    authors: OWASP Mobile Application Security Project
+    year: 2024
+    title: OWASP Mobile Application Security Verification Standard (MASVS) v2.1.0
+    venue: OWASP Foundation (2024년 1월)
+    url: https://github.com/OWASP/owasp-masvs/releases
+  fielding2000:
+    authors: [Roy Thomas Fielding]
+    year: 2000
+    title: Architectural Styles and the Design of Network-based Software Architectures
+    venue: 박사 학위 논문, University of California, Irvine
+    url: https://ics.uci.edu/~fielding/pubs/dissertation/top.htm
+  sun2012:
+    authors: [San-Tsai Sun, Konstantin Beznosov]
+    year: 2012
+    title: "The Devil is in the (Implementation) Details: An Empirical Analysis of OAuth SSO Systems"
+    venue: 19th ACM CCS (Raleigh), pp. 378–390
+    url: https://doi.org/10.1145/2382196.2382238
+  fahl2012:
+    authors: [Sascha Fahl, Marian Harbach, Thomas Muders, Lars Baumgärtner, Bernd Freisleben, Matthew Smith]
+    year: 2012
+    title: "Why Eve and Mallory Love Android: An Analysis of Android SSL (In)Security"
+    venue: 19th ACM CCS (Raleigh), pp. 50–61
+    url: https://doi.org/10.1145/2382196.2382205
+  # ── U14 ──
+  mois2021:
+    authors: 행정안전부 · 한국인터넷진흥원
+    year: 2021
+    title: 소프트웨어 개발보안 가이드
+    venue: 행정안전부 (공공데이터포털 공개 자료)
+    url: https://www.data.go.kr/data/15049187/fileData.do
+  cwe2025:
+    authors: MITRE · CISA
+    year: 2025
+    title: 2025 CWE Top 25 Most Dangerous Software Weaknesses
+    venue: MITRE CWE (2025년 12월 발표)
+    url: https://cwe.mitre.org/top25/archive/2025/2025_cwe_top25.html
+  acar2016:
+    authors: [Yasemin Acar, Michael Backes, Sascha Fahl, Doowon Kim, Michelle L. Mazurek, Christian Stransky]
+    year: 2016
+    title: "You Get Where You're Looking for: The Impact of Information Sources on Code Security"
+    venue: IEEE Symposium on Security and Privacy 2016, pp. 289–305
+    url: https://doi.org/10.1109/SP.2016.25
+  fischer2017:
+    authors: [Felix Fischer, Konstantin Böttinger, Huang Xiao, Christian Stransky, Yasemin Acar, Michael Backes, Sascha Fahl]
+    year: 2017
+    title: "Stack Overflow Considered Harmful? The Impact of Copy&Paste on Android Application Security"
+    venue: IEEE Symposium on Security and Privacy 2017 (San Jose)
+    url: https://arxiv.org/abs/1710.03135
+  # ── U15 ──
+  lipner2004:
+    authors: [Steve Lipner]
+    year: 2004
+    title: The Trustworthy Computing Security Development Lifecycle
+    venue: 20th Annual Computer Security Applications Conference (ACSAC 2004, Tucson)
+    url: https://www.acsac.org/2004/papers/Lipner.pdf
+  doupe2010:
+    authors: [Adam Doupé, Marco Cova, Giovanni Vigna]
+    year: 2010
+    title: "Why Johnny Can't Pentest: An Analysis of Black-box Web Vulnerability Scanners"
+    venue: 7th Conference on Detection of Intrusions and Malware & Vulnerability Assessment (DIMVA 2010)
+    url: https://doi.org/10.1007/978-3-642-14215-4_7
+  csrb2022:
+    authors: Cyber Safety Review Board (미국 국토안보부)
+    year: 2022
+    title: Review of the December 2021 Log4j Event
+    venue: CSRB 보고서 (2022년 7월 11일)
+    url: https://www.cisa.gov/sites/default/files/publications/CSRB-Report-on-Log4-July-11-2022_508.pdf
