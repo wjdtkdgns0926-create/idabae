@@ -18,18 +18,6 @@ description: >-
 
 # 아직 제작 중인 유닛 (과목 경로에 회색으로 보여요)
 planned:
-  - number: 5
-    part: "3부 인젝션과 클라이언트 측 공격"
-    title: "SQL 인젝션과 DB 보안"
-  - number: 6
-    part: "3부 인젝션과 클라이언트 측 공격"
-    title: "그 밖의 인젝션과 역직렬화"
-  - number: 7
-    part: "3부 인젝션과 클라이언트 측 공격"
-    title: "크로스 사이트 스크립팅(XSS)"
-  - number: 8
-    part: "3부 인젝션과 클라이언트 측 공격"
-    title: "CSRF · 클릭재킹 · 클라이언트 측 보안"
   - number: 9
     part: "4부 서버와 인터넷 응용 서비스"
     title: "웹 서버 · WAS 보안 설정과 WAF"
@@ -160,3 +148,79 @@ references:
     title: "SSRF vs. Developers: A Study of SSRF-Defenses in PHP Applications"
     venue: 33rd USENIX Security Symposium, pp. 6777–6794
     url: https://www.usenix.org/conference/usenixsecurity24/presentation/wessels
+  # ── U05 ──
+  boyd2004:
+    authors: [Stephen W. Boyd, Angelos D. Keromytis]
+    year: 2004
+    title: "SQLrand: Preventing SQL Injection Attacks"
+    venue: ACNS 2004, LNCS 3089, pp. 292–302
+    url: https://doi.org/10.1007/978-3-540-24852-1_21
+  bertino2005:
+    authors: [Elisa Bertino, Ravi Sandhu]
+    year: 2005
+    title: Database Security—Concepts, Approaches, and Challenges
+    venue: IEEE Transactions on Dependable and Secure Computing 2(1), pp. 2–19
+    url: https://doi.org/10.1109/TDSC.2005.9
+  denning1983:
+    authors: [Dorothy E. Denning, Jan Schlörer]
+    year: 1983
+    title: Inference Controls for Statistical Databases
+    venue: IEEE Computer 16(7), pp. 69–82
+    url: https://doi.org/10.1109/MC.1983.1654444
+  # ── U06 ──
+  ray2012:
+    authors: [Donald Ray, Jay Ligatti]
+    year: 2012
+    title: Defining Code-injection Attacks
+    venue: 39th ACM SIGPLAN-SIGACT POPL, pp. 179–190
+    url: https://doi.org/10.1145/2103656.2103678
+  spaeth2016:
+    authors: [Christopher Späth, Christian Mainka, Vladislav Mladenov, Jörg Schwenk]
+    year: 2016
+    title: "SoK: XML Parser Vulnerabilities"
+    venue: 10th USENIX Workshop on Offensive Technologies (WOOT '16)
+    url: https://www.usenix.org/conference/woot16/workshop-program/presentation/spath
+  shcherbakov2021:
+    authors: [Mikhail Shcherbakov, Musard Balliu]
+    year: 2021
+    title: "SerialDetector: Principled and Practical Exploration of Object Injection Vulnerabilities for the Web"
+    venue: Network and Distributed System Security Symposium (NDSS 2021)
+    url: https://dx.doi.org/10.14722/ndss.2021.24550
+  # ── U07 ──
+  stamm2010:
+    authors: [Sid Stamm, Brandon Sterne, Gervase Markham]
+    year: 2010
+    title: Reining in the Web with Content Security Policy
+    venue: 19th International World Wide Web Conference (WWW 2010), pp. 921–930
+    url: https://doi.org/10.1145/1772690.1772784
+  lekies2013:
+    authors: [Sebastian Lekies, Ben Stock, Martin Johns]
+    year: 2013
+    title: "25 Million Flows Later: Large-scale Detection of DOM-based XSS"
+    venue: ACM CCS 2013 (Berlin), pp. 1193–1204
+    url: https://doi.org/10.1145/2508859.2516703
+  weichselbaum2016:
+    authors: [Lukas Weichselbaum, Michele Spagnuolo, Sebastian Lekies, Artur Janc]
+    year: 2016
+    title: "CSP Is Dead, Long Live CSP! On the Insecurity of Whitelists and the Future of Content Security Policy"
+    venue: ACM CCS 2016 (Vienna)
+    url: https://doi.org/10.1145/2976749.2978363
+  # ── U08 ──
+  barth2008:
+    authors: [Adam Barth, Collin Jackson, John C. Mitchell]
+    year: 2008
+    title: Robust Defenses for Cross-Site Request Forgery
+    venue: 15th ACM CCS (Alexandria, Virginia)
+    url: https://doi.org/10.1145/1455770.1455782
+  rydstedt2010:
+    authors: [Gustav Rydstedt, Elie Bursztein, Dan Boneh, Collin Jackson]
+    year: 2010
+    title: "Busting Frame Busting: a Study of Clickjacking Vulnerabilities on Popular Sites"
+    venue: IEEE Web 2.0 Security and Privacy Workshop (W2SP 2010)
+    url: https://www.ieee-security.org/TC/W2SP/2010/papers/p27.pdf
+  huang2012:
+    authors: [Lin-Shung Huang, Alex Moshchuk, Helen J. Wang, Stuart Schechter, Collin Jackson]
+    year: 2012
+    title: "Clickjacking: Attacks and Defenses"
+    venue: 21st USENIX Security Symposium (Bellevue), pp. 413–428
+    url: https://www.usenix.org/conference/usenixsecurity12/technical-sessions/presentation/huang
