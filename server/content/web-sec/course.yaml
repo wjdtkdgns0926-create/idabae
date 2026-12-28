@@ -18,18 +18,6 @@ description: >-
 
 # 아직 제작 중인 유닛 (과목 경로에 회색으로 보여요)
 planned:
-  - number: 9
-    part: "4부 서버와 인터넷 응용 서비스"
-    title: "웹 서버 · WAS 보안 설정과 WAF"
-  - number: 10
-    part: "4부 서버와 인터넷 응용 서비스"
-    title: "FTP · 메일 보안"
-  - number: 11
-    part: "4부 서버와 인터넷 응용 서비스"
-    title: "DNS 보안"
-  - number: 12
-    part: "5부 전자상거래 · API · 개발 보안"
-    title: "전자상거래 보안"
   - number: 13
     part: "5부 전자상거래 · API · 개발 보안"
     title: "REST API · 모바일 앱 보안"
@@ -224,3 +212,79 @@ references:
     title: "Clickjacking: Attacks and Defenses"
     venue: 21st USENIX Security Symposium (Bellevue), pp. 413–428
     url: https://www.usenix.org/conference/usenixsecurity12/technical-sessions/presentation/huang
+  # ── U09 ──
+  scott2002:
+    authors: [David Scott, Richard Sharp]
+    year: 2002
+    title: Abstracting Application-Level Web Security
+    venue: 11th International World Wide Web Conference (WWW2002, Honolulu), pp. 396–407
+    url: https://doi.org/10.1145/511446.511498
+  kruegel2003:
+    authors: [Christopher Kruegel, Giovanni Vigna]
+    year: 2003
+    title: Anomaly Detection of Web-based Attacks
+    venue: 10th ACM CCS (Washington, DC), pp. 251–261
+    url: https://doi.org/10.1145/948109.948144
+  sommer2010:
+    authors: [Robin Sommer, Vern Paxson]
+    year: 2010
+    title: "Outside the Closed World: On Using Machine Learning for Network Intrusion Detection"
+    venue: IEEE Symposium on Security and Privacy 2010
+    url: https://doi.org/10.1109/SP.2010.25
+  # ── U10 ──
+  rfc2577:
+    authors: [Mark Allman, Shawn Ostermann]
+    year: 1999
+    title: FTP Security Considerations (RFC 2577)
+    venue: IETF RFC 2577 (Informational)
+    url: https://www.rfc-editor.org/rfc/rfc2577
+  whitten1999:
+    authors: [Alma Whitten, J. D. Tygar]
+    year: 1999
+    title: "Why Johnny Can't Encrypt: A Usability Evaluation of PGP 5.0"
+    venue: 8th USENIX Security Symposium, pp. 169–184
+    url: https://www.usenix.org/conference/8th-usenix-security-symposium/why-johnny-cant-encrypt-usability-evaluation-pgp-50
+  foster2015:
+    authors: [Ian D. Foster, Jon Larson, Max Masich, Alex C. Snoeren, Stefan Savage, Kirill Levchenko]
+    year: 2015
+    title: "Security by Any Other Name: On the Effectiveness of Provider Based Email Security"
+    venue: 22nd ACM CCS (Denver), pp. 450–464
+    url: https://doi.org/10.1145/2810103.2813607
+  # ── U11 ──
+  dagon2008:
+    authors: [David Dagon, Manos Antonakakis, Paul Vixie, Tatuya Jinmei, Wenke Lee]
+    year: 2008
+    title: "Increased DNS Forgery Resistance Through 0x20-Bit Encoding: Security via Leet Queries"
+    venue: 15th ACM CCS, pp. 211–222
+    url: https://doi.org/10.1145/1455770.1455798
+  liu2016:
+    authors: [Daiping Liu, Shuai Hao, Haining Wang]
+    year: 2016
+    title: "All Your DNS Records Point to Us: Understanding the Security Threats of Dangling DNS Records"
+    venue: 23rd ACM CCS (Vienna), pp. 1414–1425
+    url: https://doi.org/10.1145/2976749.2978387
+  chung2017:
+    authors: [Taejoong Chung, Roland van Rijswijk-Deij, Balakrishnan Chandrasekaran, David Choffnes, Dave Levin, Bruce M. Maggs, Alan Mislove, Christo Wilson]
+    year: 2017
+    title: "A Longitudinal, End-to-End View of the DNSSEC Ecosystem"
+    venue: 26th USENIX Security Symposium (Vancouver), pp. 1307–1322
+    url: https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/chung
+  # ── U12 ──
+  anderson1993:
+    authors: [Ross Anderson]
+    year: 1993
+    title: Why Cryptosystems Fail
+    venue: 1st ACM Conference on Computer and Communications Security (CCS '93)
+    url: https://www.cl.cam.ac.uk/~rja14/wcf.html
+  murdoch2010:
+    authors: [Steven J. Murdoch, Saar Drimer, Ross Anderson, Mike Bond]
+    year: 2010
+    title: Chip and PIN is Broken
+    venue: IEEE Symposium on Security and Privacy 2010
+    url: https://doi.org/10.1109/SP.2010.33
+  pcidss401:
+    authors: PCI Security Standards Council
+    year: 2024
+    title: "Payment Card Industry Data Security Standard: Requirements and Testing Procedures, v4.0.1"
+    venue: PCI SSC (2024년 6월)
+    url: https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1
