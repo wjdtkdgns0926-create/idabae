@@ -15,32 +15,7 @@ description: >-
   실기 단답 · 서술 · 실무형 답안 쓰기, 최신 보안 동향, 그리고 새로 쓴 필기 · 실기 모의고사까지 담았어요.
   각 유닛 끝의 '심화' 레슨에서는 학습과학 · 교육 측정의 원 논문과 2027 출제기준 신규 항목의 표준 · 보고서를 읽어요.
 
-planned:
-  - number: 9
-    part: "3부 실기 대비"
-    title: "서술형"
-  - number: 10
-    part: "3부 실기 대비"
-    title: "실무형 ① 로그와 설정 읽기"
-  - number: 11
-    part: "3부 실기 대비"
-    title: "실무형 ② 취약점 점검과 보완"
-  - number: 12
-    part: "3부 실기 대비"
-    title: "실무형 ③ 침해 대응"
-  - number: 13
-    part: "3부 실기 대비"
-    title: "실무형 ④ 위험분석과 유출 대응"
-  - number: 14
-    part: "3부 실기 대비"
-    title: "최신 보안 동향"
-  - number: 15
-    part: "4부 모의고사"
-    title: "필기 모의고사"
-  - number: 16
-    part: "4부 모의고사"
-    title: "실기 모의고사와 마무리"
-
+planned: []
 references:
   # ── 공통 ──
   exam2027:
@@ -235,3 +210,120 @@ references:
     title: "Guide to Computer Security Log Management (NIST SP 800-92)"
     venue: NIST Special Publication 800-92
     url: https://doi.org/10.6028/NIST.SP.800-92
+  jonsson2007:
+    authors: [Anders Jonsson, Gunilla Svingby]
+    year: 2007
+    title: "The use of scoring rubrics: Reliability, validity and educational consequences"
+    venue: Educational Research Review 2(2), pp. 130–144
+    url: https://doi.org/10.1016/j.edurev.2007.05.002
+  chi1989:
+    authors: [Michelene T. H. Chi, Miriam Bassok, Matthew W. Lewis, Peter Reimann, Robert Glaser]
+    year: 1989
+    title: "Self-explanations: How students study and use examples in learning to solve problems"
+    venue: Cognitive Science 13(2), pp. 145–182
+    url: https://doi.org/10.1207/s15516709cog1302_1
+  sweller1985:
+    authors: [John Sweller, Graham A. Cooper]
+    year: 1985
+    title: The use of worked examples as a substitute for problem solving in learning algebra
+    venue: Cognition and Instruction 2(1), pp. 59–89
+    url: https://doi.org/10.1207/s1532690xci0201_3
+  axelsson2000:
+    authors: Stefan Axelsson
+    year: 2000
+    title: The Base-Rate Fallacy and the Difficulty of Intrusion Detection
+    venue: ACM Transactions on Information and System Security 3(3), 186–205
+    url: https://doi.org/10.1145/357830.357849
+  sommer2010:
+    authors: [Robin Sommer, Vern Paxson]
+    year: 2010
+    title: "Outside the Closed World: On Using Machine Learning for Network Intrusion Detection"
+    venue: IEEE Symposium on Security and Privacy 2010, 305–316
+    url: https://doi.org/10.1109/SP.2010.25
+  cvss4:
+    authors: FIRST (Forum of Incident Response and Security Teams)
+    year: 2023
+    title: "Common Vulnerability Scoring System Version 4.0: Specification Document"
+    venue: FIRST (2023. 11. 1. 공개)
+    url: https://www.first.org/cvss/v4.0/specification-document
+  kev2021:
+    authors: CISA (Cybersecurity and Infrastructure Security Agency)
+    year: 2021
+    title: "Binding Operational Directive 22-01: Reducing the Significant Risk of Known Exploited Vulnerabilities"
+    venue: CISA (2021. 11. 3.)
+    url: https://www.cisa.gov/news-events/directives/bod-22-01-reducing-significant-risk-known-exploited-vulnerabilities
+  epss2021:
+    authors: [Jay Jacobs, Sasha Romanosky, Ben Edwards, Idris Adjerid, Michael Roytman]
+    year: 2021
+    title: Exploit Prediction Scoring System (EPSS)
+    venue: "Digital Threats: Research and Practice 2(3)"
+    url: https://doi.org/10.1145/3436242
+  hutchins2011:
+    authors: [Eric M. Hutchins, Michael J. Cloppert, Rohan M. Amin]
+    year: 2011
+    title: Intelligence-Driven Computer Network Defense Informed by Analysis of Adversary Campaigns and Intrusion Kill Chains
+    venue: Lockheed Martin · ICIW 2011
+  bianco2013:
+    authors: David J. Bianco
+    year: 2013
+    title: The Pyramid of Pain
+    venue: Enterprise Detection & Response 블로그 (2013. 3.)
+    url: https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html
+  attack2018:
+    authors: [Blake E. Strom, Andy Applebaum, Doug P. Miller, Kathryn C. Nickels, Adam G. Pennington, Cody B. Thomas]
+    year: 2018
+    title: "MITRE ATT&CK: Design and Philosophy"
+    venue: MITRE Technical Report
+    url: https://attack.mitre.org/
+  dbir2025:
+    authors: Verizon
+    year: 2025
+    title: 2025 Data Breach Investigations Report
+    venue: Verizon Business
+    url: https://www.verizon.com/business/resources/reports/dbir/
+  romanosky2011:
+    authors: [Sasha Romanosky, Rahul Telang, Alessandro Acquisti]
+    year: 2011
+    title: Do Data Breach Disclosure Laws Reduce Identity Theft?
+    venue: Journal of Policy Analysis and Management 30(2), pp. 256–286
+    url: https://doi.org/10.1002/pam.20567
+  gentry2009:
+    authors: Craig Gentry
+    year: 2009
+    title: Fully Homomorphic Encryption Using Ideal Lattices
+    venue: STOC 2009, 169–178
+  sp800232:
+    authors: [Meltem Sönmez Turan, Kerry A. McKay, Donghoon Chang, Jinkeon Kang, John Kelsey]
+    year: 2025
+    title: "Ascon-Based Lightweight Cryptography Standards for Constrained Devices: Authenticated Encryption, Hash, and Extendable Output Functions"
+    venue: NIST SP 800-232 (2025. 8. 13.)
+    url: https://doi.org/10.6028/NIST.SP.800-232
+  nistir8547:
+    authors: [Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper]
+    year: 2026
+    title: Transition to Post-Quantum Cryptography Standards
+    venue: NIST IR 8547 최종본 (2026. 10. 27.)
+    url: https://doi.org/10.6028/NIST.IR.8547
+  rfc3227:
+    authors: [Dominique Brezinski, Tom Killalea]
+    year: 2002
+    title: Guidelines for Evidence Collection and Archiving (RFC 3227, BCP 55)
+    venue: IETF
+    url: https://www.rfc-editor.org/rfc/rfc3227
+  sp80061r3:
+    authors: [Alex Nelson, Sanjay Rekhi, Murugiah Souppaya, Karen Scarfone]
+    year: 2025
+    title: "Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile (NIST SP 800-61r3)"
+    venue: NIST Special Publication (2025년 4월)
+    url: https://doi.org/10.6028/NIST.SP.800-61r3
+  kpqc2025:
+    authors: 양자내성암호연구단(국가정보원 · 국가보안기술연구소 주관)
+    year: 2025
+    title: 양자내성암호 국가공모전(KpqC) 최종 결과
+    venue: 2025. 1. 16. 발표 — NTRU+ · SMAUG-T(키 캡슐화), HAETAE · AIMer(전자서명)
+  nist2026stmt:
+    authors: NIST
+    year: 2026
+    title: NIST Statement on Implications of Recent Research on Cryptographic Security
+    venue: NIST 성명 (2026. 12. 3.)
+    url: https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
