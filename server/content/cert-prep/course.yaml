@@ -1,0 +1,237 @@
+# 정보보안 자격증 대비 — 정식 과정 원고 (과목 정보)
+# 원칙: 실제 기출 문제와 교재 문장을 옮기지 않고 모든 문항(모의고사 포함)을 새로 써요.
+#       시험 형식 · 배점은 공개 안내를 따르되, 시험 당일 문제지의 안내가 우선이에요.
+
+id: cert-prep
+title: 정보보안 자격증 대비
+icon: "🎓"
+category: security
+level: 심화
+level_range: 심화 → 대학원 심화
+color: "#3FB500"
+prerequisites: [net-sec, crypto, sys-sec, web-sec, sec-mgmt]
+description: >-
+  앞 과목에서 배운 내용을 정보보안기사 시험에서 꺼내 쓰는 법을 익혀요. 시험 구조와 채점, 오래 남는 공부법, 필기 5과목 총정리,
+  실기 단답 · 서술 · 실무형 답안 쓰기, 최신 보안 동향, 그리고 새로 쓴 필기 · 실기 모의고사까지 담았어요.
+  각 유닛 끝의 '심화' 레슨에서는 학습과학 · 교육 측정의 원 논문과 2027 출제기준 신규 항목의 표준 · 보고서를 읽어요.
+
+planned:
+  - number: 9
+    part: "3부 실기 대비"
+    title: "서술형"
+  - number: 10
+    part: "3부 실기 대비"
+    title: "실무형 ① 로그와 설정 읽기"
+  - number: 11
+    part: "3부 실기 대비"
+    title: "실무형 ② 취약점 점검과 보완"
+  - number: 12
+    part: "3부 실기 대비"
+    title: "실무형 ③ 침해 대응"
+  - number: 13
+    part: "3부 실기 대비"
+    title: "실무형 ④ 위험분석과 유출 대응"
+  - number: 14
+    part: "3부 실기 대비"
+    title: "최신 보안 동향"
+  - number: 15
+    part: "4부 모의고사"
+    title: "필기 모의고사"
+  - number: 16
+    part: "4부 모의고사"
+    title: "실기 모의고사와 마무리"
+
+references:
+  # ── 공통 ──
+  exam2027:
+    authors: 한국방송통신전파진흥원
+    year: 2026
+    title: 정보보안기사 필기 출제기준 (적용기간 2027.1.1~2029.12.31) — 5과목 100문항 · 2시간 30분
+    venue: 자격검정 출제기준 (2026. 7. 23. 공개)
+    url: https://www.itwiki.kr/w/정보보안기사/2027년_출제기준
+  exam2027p:
+    authors: 한국방송통신전파진흥원
+    year: 2026
+    title: 정보보안기사 실기 출제기준 (적용기간 2027.1.1~2029.12.31) — 정보보안 실무 · 필답형 3시간
+    venue: 자격검정 출제기준
+  examinfo:
+    authors: 한국방송통신전파진흥원 (공개 수험 안내 정리)
+    year: 2026
+    title: 정보보안기사 필기 합격 기준(매 과목 40점 이상 · 평균 60점 이상)과 실기 유형별 배점(단답 12 × 3 · 서술 4 × 12 · 실무 2문항 중 1 × 16)
+    venue: 국가기술자격 시험 안내 및 공개 수험 정보
+    url: https://www.inflearn.com/pages/information-security-engineer-exam-guide
+  # ── U01 ──
+  haladyna2002:
+    authors: [Thomas M. Haladyna, Steven M. Downing, Michael C. Rodriguez]
+    year: 2002
+    title: A Review of Multiple-Choice Item-Writing Guidelines for Classroom Assessment
+    venue: Applied Measurement in Education 15(3), pp. 309–333
+    url: https://doi.org/10.1207/S15324818AME1503_5
+  rodriguez2005:
+    authors: [Michael C. Rodriguez]
+    year: 2005
+    title: "Three Options Are Optimal for Multiple-Choice Items: A Meta-Analysis of 80 Years of Research"
+    venue: "Educational Measurement: Issues and Practice 24(2), pp. 3–13"
+    url: https://doi.org/10.1111/j.1745-3992.2005.00006.x
+  kruger2005:
+    authors: [Justin Kruger, Derrick Wirtz, Dale T. Miller]
+    year: 2005
+    title: Counterfactual Thinking and the First Instinct Fallacy
+    venue: Journal of Personality and Social Psychology 88(5), pp. 725–735
+    url: https://doi.org/10.1037/0022-3514.88.5.725
+  # ── U02 ──
+  roediger2006:
+    authors: [Henry L. Roediger III, Jeffrey D. Karpicke]
+    year: 2006
+    title: "Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention"
+    venue: Psychological Science 17(3), pp. 249–255
+    url: https://doi.org/10.1111/j.1467-9280.2006.01693.x
+  cepeda2006:
+    authors: [Nicholas J. Cepeda, Harold Pashler, Edward Vul, John T. Wixted, Doug Rohrer]
+    year: 2006
+    title: "Distributed Practice in Verbal Recall Tasks: A Review and Quantitative Synthesis"
+    venue: Psychological Bulletin 132(3), pp. 354–380
+    url: https://doi.org/10.1037/0033-2909.132.3.354
+  dunlosky2013:
+    authors: [John Dunlosky, Katherine A. Rawson, Elizabeth J. Marsh, Mitchell J. Nathan, Daniel T. Willingham]
+    year: 2013
+    title: "Improving Students' Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology"
+    venue: Psychological Science in the Public Interest 14(1), pp. 4–58
+    url: https://doi.org/10.1177/1529100612453266
+  rohrer2007:
+    authors: [Doug Rohrer, Kelli Taylor]
+    year: 2007
+    title: The Shuffling of Mathematics Problems Improves Learning
+    venue: Instructional Science 35(6), pp. 481–498
+    url: https://doi.org/10.1007/s11251-007-9015-8
+  brunmair2019:
+    authors: [Matthias Brunmair, Tobias Richter]
+    year: 2019
+    title: "Similarity Matters: A Meta-Analysis of Interleaved Learning and Its Moderators"
+    venue: Psychological Bulletin 145(11), pp. 1029–1052
+    url: https://doi.org/10.1037/bul0000209
+  # ── U03 ──
+  sp800190:
+    authors: [Murugiah Souppaya, John Morello, Karen Scarfone]
+    year: 2017
+    title: Application Container Security Guide (NIST SP 800-190)
+    venue: NIST Special Publication (2017. 9. 25.)
+    url: https://doi.org/10.6028/NIST.SP.800-190
+  sp800125:
+    authors: [Karen Scarfone, Murugiah Souppaya, Paul Hoffman]
+    year: 2011
+    title: Guide to Security for Full Virtualization Technologies (NIST SP 800-125)
+    venue: NIST Special Publication (2011년 1월)
+    url: https://doi.org/10.6028/NIST.SP.800-125
+  chuvakin2013:
+    authors: [Anton Chuvakin]
+    year: 2013
+    title: "Named: Endpoint Threat Detection & Response"
+    venue: Gartner Blog Network (2013. 7. 26.)
+    url: https://chuvakin.blogspot.com/2013/07
+  # ── U04 ──
+  mckeown2008:
+    authors: [Nick McKeown, Tom Anderson, Hari Balakrishnan, Guru Parulkar, Larry Peterson, Jennifer Rexford, Scott Shenker, Jonathan Turner]
+    year: 2008
+    title: "OpenFlow: Enabling Innovation in Campus Networks"
+    venue: ACM SIGCOMM Computer Communication Review 38(2), pp. 69–74
+    url: https://doi.org/10.1145/1355734.1355746
+  sp800207:
+    authors: [Scott Rose, Oliver Borchert, Stu Mitchell, Sean Connelly]
+    year: 2020
+    title: Zero Trust Architecture (NIST SP 800-207)
+    venue: NIST Special Publication (2020년 8월)
+    url: https://doi.org/10.6028/NIST.SP.800-207
+  gartner2019:
+    authors: [Lawrence Orans, Joe Skorupa, Neil MacDonald]
+    year: 2019
+    title: The Future of Network Security Is in the Cloud
+    venue: Gartner (2019. 8. 30.) — 공개 요약 기준
+    url: https://www.netskope.com/blog/gartner-sase-the-future-of-network-security-is-now
+  # ── U05 ──
+  owasp2025:
+    authors: OWASP Foundation
+    year: 2025
+    title: OWASP Top 10:2025
+    venue: OWASP (2025년 11월 발표)
+    url: https://owasp.org/Top10/2025/
+  owaspapi2023:
+    authors: OWASP API Security Project
+    year: 2023
+    title: OWASP API Security Top 10 2023
+    venue: OWASP (2023년 6월)
+    url: https://owasp.org/API-Security/editions/2023/en/0x11-t10/
+  cwe2025:
+    authors: MITRE · CISA
+    year: 2025
+    title: 2025 CWE Top 25 Most Dangerous Software Weaknesses
+    venue: MITRE CWE (2024. 6. 1.~2025. 6. 1. 자료 39,080건)
+    url: https://cwe.mitre.org/top25/
+  # ── U06 ──
+  pqc2024:
+    authors: NIST
+    year: 2024
+    title: FIPS 203 (ML-KEM) · FIPS 204 (ML-DSA) · FIPS 205 (SLH-DSA) 발행(2024. 8. 13.)과 HQC 선정(2025. 3. 11.)
+    venue: NIST Post-Quantum Cryptography Standardization
+    url: https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization
+  nakamoto2008:
+    authors: [Satoshi Nakamoto]
+    year: 2008
+    title: "Bitcoin: A Peer-to-Peer Electronic Cash System"
+    venue: 백서
+    url: https://bitcoin.org/bitcoin.pdf
+  chesney2019:
+    authors: [Robert Chesney, Danielle Keats Citron]
+    year: 2019
+    title: "Deep Fakes: A Looming Challenge for Privacy, Democracy, and National Security"
+    venue: California Law Review 107, p. 1753
+    url: https://www.californialawreview.org/print/deep-fakes-a-looming-challenge-for-privacy-democracy-and-national-security
+  # ── U07 ──
+  pipa:
+    authors: 대한민국 국회 · 개인정보보호위원회
+    year: 2026
+    title: 개인정보 보호법 (2026. 3. 10. 공포, 2026. 9. 11. 시행)
+    venue: 국가법령정보센터
+    url: https://www.law.go.kr/법령/개인정보보호법
+  ictnet:
+    authors: 대한민국 국회 · 과학기술정보통신부
+    year: 2026
+    title: 정보통신망법 (2026. 3. 31. 공포, 2026. 10. 1. 시행 개정 반영)
+    venue: 국가법령정보센터
+    url: https://www.law.go.kr/법령/정보통신망이용촉진및정보보호등에관한법률
+  ismsp2026:
+    authors: 과학기술정보통신부 · 개인정보보호위원회
+    year: 2026
+    title: 정보보호 및 개인정보보호 관리체계 인증제 실효성 강화 방안 (2026. 4. 10.)
+    venue: 정부 발표 · 언론 보도
+    url: https://www.newsis.com/view/NISX20260409_0003584993
+  ibm2025:
+    authors: IBM · Ponemon Institute
+    year: 2025
+    title: Cost of a Data Breach Report 2025
+    venue: IBM (2025. 7. 30.)
+    url: https://newsroom.ibm.com/2025-07-30-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications,-97-of-which-reported-lacking-proper-ai-access-controls
+  # ── U08 ──
+  rfc4949:
+    authors: [Robert Shirey]
+    year: 2007
+    title: Internet Security Glossary, Version 2 (RFC 4949)
+    venue: IETF (2007년 8월)
+    url: https://www.rfc-editor.org/rfc/rfc4949
+  kang2007:
+    authors: [Sean H. K. Kang, Kathleen B. McDermott, Henry L. Roediger III]
+    year: 2007
+    title: Test format and corrective feedback modify the effect of testing on long-term retention
+    venue: European Journal of Cognitive Psychology 19(4–5), pp. 528–558
+    url: https://doi.org/10.1080/09541440601056620
+  butler2007:
+    authors: [Andrew C. Butler, Henry L. Roediger III]
+    year: 2007
+    title: Testing improves long-term retention in a simulated classroom setting
+    venue: European Journal of Cognitive Psychology 19(4–5), pp. 514–527
+  sp80092:
+    authors: [Karen Kent, Murugiah Souppaya]
+    year: 2006
+    title: "Guide to Computer Security Log Management (NIST SP 800-92)"
+    venue: NIST Special Publication 800-92
+    url: https://doi.org/10.6028/NIST.SP.800-92
