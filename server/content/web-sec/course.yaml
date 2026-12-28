@@ -18,12 +18,6 @@ description: >-
 
 # 아직 제작 중인 유닛 (과목 경로에 회색으로 보여요)
 planned:
-  - number: 3
-    part: "2부 인증 · 세션 · 접근 통제"
-    title: "인증과 세션 관리"
-  - number: 4
-    part: "2부 인증 · 세션 · 접근 통제"
-    title: "접근 통제 실패 · 파일 처리 · SSRF"
   - number: 5
     part: "3부 인젝션과 클라이언트 측 공격"
     title: "SQL 인젝션과 DB 보안"
@@ -128,3 +122,41 @@ references:
     title: "We Still Don't Have Secure Cross-Domain Requests: an Empirical Study of CORS"
     venue: 27th USENIX Security Symposium, pp. 1079–1093
     url: https://www.usenix.org/conference/usenixsecurity18/presentation/chen-jianjun
+  # ── U03 ──
+  fu2001:
+    authors: [Kevin Fu, Emil Sit, Kendra Smith, Nick Feamster]
+    year: 2001
+    title: "Dos and Don'ts of Client Authentication on the Web"
+    venue: 10th USENIX Security Symposium (Washington, D.C.)
+    url: https://www.usenix.org/conference/10th-usenix-security-symposium/dos-and-donts-client-authentication-web
+  das2014:
+    authors: [Anupam Das, Joseph Bonneau, Matthew Caesar, Nikita Borisov, XiaoFeng Wang]
+    year: 2014
+    title: The Tangled Web of Password Reuse
+    venue: Network and Distributed System Security Symposium (NDSS 2014)
+    url: https://www.ndss-symposium.org/ndss2014/tangled-web-password-reuse
+  fett2016:
+    authors: [Daniel Fett, Ralf Küsters, Guido Schmitz]
+    year: 2016
+    title: A Comprehensive Formal Security Analysis of OAuth 2.0
+    venue: ACM CCS 2016 (Vienna) · 확장판 arXiv:1601.01229
+    url: https://doi.org/10.1145/2976749.2978385
+  # ── U04 ──
+  felmetsger2010:
+    authors: [Viktoria Felmetsger, Ludovico Cavedon, Christopher Kruegel, Giovanni Vigna]
+    year: 2010
+    title: Toward Automated Detection of Logic Vulnerabilities in Web Applications
+    venue: 19th USENIX Security Symposium, pp. 143–160
+    url: https://www.usenix.org/conference/usenixsecurity10/toward-automated-detection-logic-vulnerabilities-web-applications
+  lee2020:
+    authors: [Taekjin Lee, Seongil Wi, Suyoung Lee, Sooel Son]
+    year: 2020
+    title: "FUSE: Finding File Upload Bugs via Penetration Testing"
+    venue: Network and Distributed System Security Symposium (NDSS 2020)
+    url: https://www.ndss-symposium.org/ndss-paper/fuse-finding-file-upload-bugs-via-penetration-testing
+  wessels2024:
+    authors: [Malte Wessels, Simon Koch, Giancarlo Pellegrino, Martin Johns]
+    year: 2024
+    title: "SSRF vs. Developers: A Study of SSRF-Defenses in PHP Applications"
+    venue: 33rd USENIX Security Symposium, pp. 6777–6794
+    url: https://www.usenix.org/conference/usenixsecurity24/presentation/wessels
