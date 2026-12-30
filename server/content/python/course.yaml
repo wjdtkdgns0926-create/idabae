@@ -1,0 +1,334 @@
+# 파이썬 기초 — 정식 과정 원고 (과목 정보)
+# 원칙: AI가 코드를 대부분 쓰는 시대를 전제로, 「읽기 → 맡기기 → 만들기 → 책임지기」 순서로 배워요.
+#       실행 결과 문제(output)와 빈칸 실행 결과(run)는 모두 python3로 실제 실행해 정답을 확인해요.
+#       기존 임시 샘플(게임 개발 교재 장 구성)은 쓰지 않고 모든 예제 · 문항을 새로 써요.
+#       보안 내용은 원리 → 약점 → 고치는 법 → 찾아내는 법까지만 다루고 공격 문자열은 쓰지 않아요.
+
+id: python
+title: 파이썬 기초
+icon: "🐍"
+category: programming
+level: 기초
+level_range: 기초 → 대학원 심화
+color: "#14D4F4"
+prerequisites: []
+description: >-
+  AI가 코드를 대부분 쓰는 시대의 파이썬 입문이에요. 코드를 한 줄씩 따라 읽는 법에서 시작해 값 · 조건 · 반복 · 함수를 익히고,
+  원하는 것을 명세와 테스트로 정확히 말해 AI에게 맡긴 뒤 결과를 검토하고 디버깅하는 법, 리스트 · 딕셔너리 · 파일 · 라이브러리 · 클래스로
+  작은 도구를 만드는 법, 그리고 AI가 쓴 코드의 보안 약점 · 성능 · 코드 리뷰까지 책임지는 법을 배워요.
+  정보처리기사 「프로그래밍 언어 활용」의 기본문법 · 언어특성 · 라이브러리 활용 범위를 담고, 각 유닛 끝의 '심화' 레슨에서는
+  프로그래밍 교육 연구와 소프트웨어 공학의 원 논문까지 읽어요.
+
+# 아직 제작 중인 유닛 (과목 경로에 회색으로 보여요)
+planned:
+  - {number: 9, part: 3부 · 만드는 사람, title: 리스트와 문자열}
+  - {number: 10, part: 3부 · 만드는 사람, title: 딕셔너리 · 집합과 자료 설계}
+  - {number: 11, part: 3부 · 만드는 사람, title: 파일과 데이터}
+  - {number: 12, part: 3부 · 만드는 사람, title: 모듈 · 라이브러리 · 패키지}
+  - {number: 13, part: 3부 · 만드는 사람, title: 클래스와 객체}
+  - {number: 14, part: 4부 · 책임지는 사람, title: AI가 쓴 코드의 보안 약점}
+  - {number: 15, part: 4부 · 책임지는 사람, title: 성능 · 가독성 · 코드 리뷰}
+  - {number: 16, part: 4부 · 책임지는 사람, title: 종합 평가}
+
+references:
+  # ── 공통 ──
+  eip2027:
+    authors: 한국산업인력공단
+    year: 2026
+    title: 정보처리기사 필기 출제기준 (적용기간 2027.1.1~2029.12.31) — 프로그래밍 언어 활용 › 프로그래밍 언어 활용(기본문법 · 언어특성 · 라이브러리 활용)
+    venue: 국가기술자격 출제기준
+    url: https://www.q-net.or.kr/
+  pytut:
+    authors: Python Software Foundation
+    year: 2026
+    title: The Python Tutorial
+    venue: Python 3 공식 문서
+    url: https://docs.python.org/3/tutorial/
+  pep8:
+    authors: [Guido van Rossum, Barry Warsaw, Alyssa Coghlan]
+    year: 2001
+    title: "PEP 8 – Style Guide for Python Code"
+    venue: Python Enhancement Proposals
+    url: https://peps.python.org/pep-0008/
+  # ── U01 ──
+  lister2004:
+    authors: [Raymond Lister, Elizabeth S. Adams, Sue Fitzgerald, William Fone, John Hamer, Morten Lindholm, Robert McCartney, Jan Erik Moström, Kate Sanders, Otto Seppälä, Beth Simon, Lynda Thomas]
+    year: 2004
+    title: A Multi-National Study of Reading and Tracing Skills in Novice Programmers
+    venue: ACM SIGCSE Bulletin 36(4), 119–150 (ITiCSE 2004 Working Group)
+    url: https://doi.org/10.1145/1041624.1041673
+  shen2026:
+    authors: [Judy Hanwen Shen, Alex Tamkin]
+    year: 2026
+    title: How AI Impacts Skill Formation
+    venue: arXiv:2601.20245 (2026. 1.)
+    url: https://arxiv.org/abs/2601.20245
+  wing2006:
+    authors: Jeannette M. Wing
+    year: 2006
+    title: Computational Thinking
+    venue: Communications of the ACM 49(3), 33–35
+    url: https://doi.org/10.1145/1118178.1118215
+  # ── U02 ──
+  duboulay1986:
+    authors: Benedict du Boulay
+    year: 1986
+    title: Some Difficulties of Learning to Program
+    venue: Journal of Educational Computing Research 2(1), 57–73
+  sorva2013:
+    authors: Juha Sorva
+    year: 2013
+    title: Notional Machines and Introductory Programming Education
+    venue: ACM Transactions on Computing Education 13(2), 8:1–8:31
+    url: https://doi.org/10.1145/2483710.2483713
+  goldberg1991:
+    authors: David Goldberg
+    year: 1991
+    title: What Every Computer Scientist Should Know About Floating-Point Arithmetic
+    venue: ACM Computing Surveys 23(1), 5–48
+    url: https://doi.org/10.1145/103162.103163
+  # ── U03 ──
+  bohm1966:
+    authors: [Corrado Böhm, Giuseppe Jacopini]
+    year: 1966
+    title: Flow Diagrams, Turing Machines and Languages with Only Two Formation Rules
+    venue: Communications of the ACM 9(5), 366–371
+    url: https://doi.org/10.1145/355592.365646
+  dijkstra1968:
+    authors: Edsger W. Dijkstra
+    year: 1968
+    title: Go To Statement Considered Harmful
+    venue: Communications of the ACM 11(3), 147–148
+    url: https://doi.org/10.1145/362929.362947
+  soloway1986:
+    authors: Elliot Soloway
+    year: 1986
+    title: "Learning to Program = Learning to Construct Mechanisms and Explanations"
+    venue: Communications of the ACM 29(9), 850–858
+    url: https://doi.org/10.1145/6592.6594
+  # ── U04 ──
+  parnas1972:
+    authors: David L. Parnas
+    year: 1972
+    title: On the Criteria To Be Used in Decomposing Systems into Modules
+    venue: Communications of the ACM 15(12), 1053–1058
+    url: https://doi.org/10.1145/361598.361623
+  sweller1985:
+    authors: [John Sweller, Graham A. Cooper]
+    year: 1985
+    title: The Use of Worked Examples as a Substitute for Problem Solving in Learning Algebra
+    venue: Cognition and Instruction 2(1), 59–89
+  ericson2017:
+    authors: [Barbara J. Ericson, Lauren E. Margulieux, Jochen Rick]
+    year: 2017
+    title: Solving Parsons Problems Versus Fixing and Writing Code
+    venue: Proceedings of the 17th Koli Calling International Conference on Computing Education Research
+    url: https://doi.org/10.1145/3141880.3141895
+  # ── U05 ──
+  hoare1969:
+    authors: C. A. R. Hoare
+    year: 1969
+    title: An Axiomatic Basis for Computer Programming
+    venue: Communications of the ACM 12(10), 576–580
+    url: https://doi.org/10.1145/363235.363259
+  meyer1992:
+    authors: Bertrand Meyer
+    year: 1992
+    title: Applying 「Design by Contract」
+    venue: IEEE Computer 25(10), 40–51
+  chen2021:
+    authors: [Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, 외]
+    year: 2021
+    title: Evaluating Large Language Models Trained on Code
+    venue: arXiv:2107.03374
+    url: https://arxiv.org/abs/2107.03374
+  # ── U06 ──
+  demillo1978:
+    authors: [Richard A. DeMillo, Richard J. Lipton, Frederick G. Sayward]
+    year: 1978
+    title: "Hints on Test Data Selection: Help for the Practicing Programmer"
+    venue: IEEE Computer 11(4), 34–41
+  claessen2000:
+    authors: [Koen Claessen, John Hughes]
+    year: 2000
+    title: "QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs"
+    venue: Proceedings of the 5th ACM SIGPLAN International Conference on Functional Programming (ICFP 2000)
+    url: https://doi.org/10.1145/351240.351266
+  fucci2017:
+    authors: [Davide Fucci, Hakan Erdogmus, Burak Turhan, Markku Oivo, Natalia Juristo]
+    year: 2017
+    title: "A Dissection of the Test-Driven Development Process: Does It Really Matter to Test-First or to Test-Last?"
+    venue: IEEE Transactions on Software Engineering 43(7) (arXiv:1611.05994)
+    url: https://arxiv.org/abs/1611.05994
+  # ── U07 ──
+  kazemitabaar2023:
+    authors: [Majeed Kazemitabaar, Justin Chow, Carl Ka To Ma, Barbara J. Ericson, David Weintrop, Tovi Grossman]
+    year: 2023
+    title: Studying the Effect of AI Code Generators on Supporting Novice Learners in Introductory Programming
+    venue: Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems
+    url: https://doi.org/10.1145/3544548.3580919
+  bastani2025:
+    authors: [Hamsa Bastani, Osbert Bastani, Alp Sungu, Haosen Ge, Özge Kabakcı, Rei Mariman]
+    year: 2025
+    title: "Generative AI Without Guardrails Can Harm Learning: Evidence from High School Mathematics"
+    venue: Proceedings of the National Academy of Sciences 122(26), e2422633122
+    url: https://doi.org/10.1073/pnas.2422633122
+  becker2025:
+    authors: [Joel Becker, Nate Rush, Beth Barnes, David Rein]
+    year: 2025
+    title: Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity
+    venue: METR · arXiv:2507.09089
+    url: https://arxiv.org/abs/2507.09089
+  # ── U08 ──
+  mccauley2008:
+    authors: [Renée McCauley, Sue Fitzgerald, Gary Lewandowski, Laurie Murphy, Beth Simon, Lynda Thomas, Carol Zander]
+    year: 2008
+    title: "Debugging: A Review of the Literature from an Educational Perspective"
+    venue: Computer Science Education 18(2), 67–92
+    url: https://doi.org/10.1080/08993400802114581
+  zeller2002:
+    authors: [Andreas Zeller, Ralf Hildebrandt]
+    year: 2002
+    title: Simplifying and Isolating Failure-Inducing Input
+    venue: IEEE Transactions on Software Engineering 28(2), 183–200
+  hopper1947:
+    authors: Harvard Computation Laboratory
+    year: 1947
+    title: Log Book With Computer Bug (Mark II 작업 일지, 1947. 9. 9. 기록)
+    venue: Smithsonian National Museum of American History 소장 (1994.0191.01)
+    url: https://www.si.edu/object/log-book-computer-bug:nmah_334663
+  kidwell1998:
+    authors: Peggy A. Kidwell
+    year: 1998
+    title: Stalking the Elusive Computer Bug
+    venue: IEEE Annals of the History of Computing 20(4), 5–9
+  # ── U09 ──
+  dijkstra1982:
+    authors: Edsger W. Dijkstra
+    year: 1982
+    title: Why Numbering Should Start at Zero (EWD831)
+    venue: E. W. Dijkstra Archive, University of Texas at Austin
+    url: https://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD831.html
+  hoare1962:
+    authors: C. A. R. Hoare
+    year: 1962
+    title: Quicksort
+    venue: The Computer Journal 5(1), 10–16
+    url: https://doi.org/10.1093/comjnl/5.1.10
+  auger2018:
+    authors: [Nicolas Auger, Vincent Jugé, Cyril Nicaud, Carine Pivoteau]
+    year: 2018
+    title: On the Worst-Case Complexity of TimSort
+    venue: 26th Annual European Symposium on Algorithms (ESA 2018), LIPIcs 112
+  # ── U10 ──
+  crosby2003:
+    authors: [Scott A. Crosby, Dan S. Wallach]
+    year: 2003
+    title: Denial of Service via Algorithmic Complexity Attacks
+    venue: 12th USENIX Security Symposium, 29–44
+    url: https://www.usenix.org/conference/12th-usenix-security-symposium/denial-service-algorithmic-complexity-attacks
+  pep456:
+    authors: Christian Heimes
+    year: 2013
+    title: "PEP 456 – Secure and Interchangeable Hash Algorithm"
+    venue: Python Enhancement Proposals
+    url: https://peps.python.org/pep-0456/
+  codd1970:
+    authors: E. F. Codd
+    year: 1970
+    title: A Relational Model of Data for Large Shared Data Banks
+    venue: Communications of the ACM 13(6), 377–387
+    url: https://doi.org/10.1145/362384.362685
+  # ── U11 ──
+  rfc4180:
+    authors: Yakov Shafranovich
+    year: 2005
+    title: "RFC 4180 – Common Format and MIME Type for Comma-Separated Values (CSV) Files"
+    venue: IETF
+    url: https://www.rfc-editor.org/rfc/rfc4180
+  rfc8259:
+    authors: Tim Bray
+    year: 2017
+    title: "RFC 8259 – The JavaScript Object Notation (JSON) Data Interchange Format"
+    venue: IETF
+    url: https://www.rfc-editor.org/rfc/rfc8259
+  wickham2014:
+    authors: Hadley Wickham
+    year: 2014
+    title: Tidy Data
+    venue: Journal of Statistical Software 59(10)
+    url: https://doi.org/10.18637/jss.v059.i10
+  # ── U12 ──
+  zimmermann2019:
+    authors: [Markus Zimmermann, Cristian-Alexandru Staicu, Cam Tenny, Michael Pradel]
+    year: 2019
+    title: "Small World with High Risks: A Study of Security Threats in the npm Ecosystem"
+    venue: 28th USENIX Security Symposium, 995–1010
+    url: https://www.usenix.org/conference/usenixsecurity19/presentation/zimmerman
+  spracklen2025:
+    authors: [Joseph Spracklen, Raveen Wijewickrama, A H M Nazmus Sakib, Anindya Maiti, Bimal Viswanath, Murtuza Jadliwala]
+    year: 2025
+    title: "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs"
+    venue: 34th USENIX Security Symposium (arXiv:2406.10279)
+    url: https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen
+  thompson1984:
+    authors: Ken Thompson
+    year: 1984
+    title: Reflections on Trusting Trust
+    venue: Communications of the ACM 27(8), 761–763
+    url: https://doi.org/10.1145/358198.358210
+  # ── U13 ──
+  dahl1966:
+    authors: [Ole-Johan Dahl, Kristen Nygaard]
+    year: 1966
+    title: "SIMULA: An ALGOL-Based Simulation Language"
+    venue: Communications of the ACM 9(9), 671–678
+    url: https://doi.org/10.1145/365813.365819
+  kay1993:
+    authors: Alan C. Kay
+    year: 1993
+    title: The Early History of Smalltalk
+    venue: ACM SIGPLAN Notices 28(3), 69–95 (HOPL-II)
+    url: https://doi.org/10.1145/155360.155364
+  liskov1994:
+    authors: [Barbara H. Liskov, Jeannette M. Wing]
+    year: 1994
+    title: A Behavioral Notion of Subtyping
+    venue: ACM Transactions on Programming Languages and Systems 16(6), 1811–1841
+    url: https://doi.org/10.1145/197320.197383
+  # ── U14 ──
+  pearce2022:
+    authors: [Hammond Pearce, Baleegh Ahmad, Benjamin Tan, Brendan Dolan-Gavitt, Ramesh Karri]
+    year: 2022
+    title: "Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions"
+    venue: 2022 IEEE Symposium on Security and Privacy (arXiv:2108.09293)
+    url: https://arxiv.org/abs/2108.09293
+  perry2023:
+    authors: [Neil Perry, Megha Srivastava, Deepak Kumar, Dan Boneh]
+    year: 2023
+    title: Do Users Write More Insecure Code with AI Assistants?
+    venue: Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security (CCS '23), 2785–2799
+    url: https://doi.org/10.1145/3576915.3623157
+  cwe2025:
+    authors: MITRE · CISA
+    year: 2025
+    title: 2025 CWE Top 25 Most Dangerous Software Weaknesses
+    venue: Common Weakness Enumeration (2025. 12.)
+    url: https://cwe.mitre.org/top25/archive/2025/2025_cwe_top25.html
+  # ── U15 ──
+  knuth1974:
+    authors: Donald E. Knuth
+    year: 1974
+    title: Structured Programming with go to Statements
+    venue: ACM Computing Surveys 6(4), 261–301
+    url: https://doi.org/10.1145/356635.356640
+  bacchelli2013:
+    authors: [Alberto Bacchelli, Christian Bird]
+    year: 2013
+    title: Expectations, Outcomes, and Challenges of Modern Code Review
+    venue: 35th International Conference on Software Engineering (ICSE 2013), 712–721
+  brooks1987:
+    authors: Frederick P. Brooks, Jr.
+    year: 1987
+    title: "No Silver Bullet: Essence and Accidents of Software Engineering"
+    venue: IEEE Computer 20(4), 10–19

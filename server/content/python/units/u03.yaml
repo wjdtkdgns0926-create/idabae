@@ -1,0 +1,548 @@
+unit: 3
+title: 조건과 반복
+goal: if · elif · else로 조건에 따라 다른 줄을 실행하고, and · or · not과 비교 연산을 조합하며, while과 for · range로 반복하는 코드를 추적하고, 누적 · 세기 · 찾기의 반복 패턴과 AI 코드의 경계 오류를 찾을 수 있다. (심화) 구조적 프로그램 정리(Böhm & Jacopini 1966), goto 논쟁(Dijkstra 1968), 강수량 문제(Soloway 1986)를 원문으로 읽고 계산 · 비판할 수 있다.
+summary: 프로그램이 똑똑해 보이는 순간은 「상황에 따라 다르게」 하고 「같은 일을 여러 번」 할 때예요. 순서 · 선택 · 반복, 이 세 가지로 모든 프로그램을 만들 수 있어요.
+color: "#14D4F4"
+exam: [정보처리기사 필기 · 프로그래밍 언어 활용, 프로그래밍 · 입문]
+
+lessons:
+  # ─────────────────────────── 기본 ───────────────────────────
+  - id: l1
+    title: if · elif · else
+    objectives:
+      - 조건문과 들여쓰기 블록을 읽는다
+      - elif가 위에서부터 차례로 검사된다는 것을 안다
+      - 등급 판정 코드의 결과를 예측한다
+    exam: [정보처리기사 필기 · 프로그래밍 언어 활용]
+    refs: [pytut]
+    items:
+      - concept:
+          title: 조건에 따라 갈라지기
+          body: |
+            - `if 조건:` 다음 줄부터 **들여쓴 블록**은 조건이 참일 때만 실행돼요
+            - `elif 조건:`은 「앞의 조건이 거짓이면 이것도 검사」, `else:`는 「모두 거짓이면」
+            - 위에서부터 차례로 검사하다가 **처음 참인 블록 하나만** 실행하고 나머지는 건너뛰어요
+            - 콜론(`:`)과 들여쓰기(보통 빈칸 4개)를 빠뜨리면 문법 오류예요
+          code: |
+            score = 85
+            if score >= 90:
+                grade = "A"
+            elif score >= 80:
+                grade = "B"
+            else:
+                grade = "C"
+            print(grade)     # B
+      - output:
+          q: 실행 결과는?
+          code: |
+            score = 95
+            if score >= 80:
+                print("B 이상")
+            elif score >= 90:
+                print("A")
+            else:
+                print("C")
+          choices: [B 이상, A, B 이상 / A, C]
+          answer: 0
+          explain: 첫 조건이 이미 참이라 나머지는 검사하지 않아요. 큰 기준부터 써야 해요.
+      - output:
+          q: 실행 결과는?
+          code: |
+            n = 7
+            if n % 2 == 0:
+                print("짝수")
+            else:
+                print("홀수")
+            print("끝")
+          choices: [홀수 / 끝, 짝수 / 끝, 홀수, 끝]
+          answer: 0
+          explain: 마지막 print는 들여쓰지 않았으니 조건과 관계없이 실행돼요.
+      - order:
+          q: 나이가 20 이상이면 「성인」, 아니면 「청소년」을 출력하도록 줄을 맞추세요. (age = 17)
+          mono: true
+          lines:
+            - age = 17
+            - "if age >= 20:"
+            - "    print(\"성인\")"
+            - "else:"
+            - "    print(\"청소년\")"
+          run: 청소년
+          explain: if 블록과 else 블록이 각각 들여쓰기로 묶여요.
+
+  - id: l2
+    title: 논리 연산과 범위
+    objectives:
+      - and · or · not의 결과를 예측한다
+      - 연쇄 비교로 범위를 검사한다
+      - 참 · 거짓으로 취급되는 값을 안다
+    exam: [정보처리기사 필기 · 프로그래밍 언어 활용]
+    refs: [pytut]
+    items:
+      - concept:
+          title: and · or · not
+          body: |
+            - `A and B`: 둘 다 참일 때만 참
+            - `A or B`: 하나라도 참이면 참
+            - `not A`: 참 ↔ 거짓을 뒤집어요
+            - 범위는 이어 쓸 수 있어요: `60 <= score < 70`은 `60 <= score and score < 70`과 같아요
+            - `0` · `""`(빈 문자열) · 빈 리스트 · `None`은 조건에서 **거짓**으로, 나머지는 대부분 **참**으로 취급돼요
+      - output:
+          q: 실행 결과는?
+          code: |
+            attend = 18
+            paid = False
+            print(attend >= 15 and paid, attend >= 15 or paid)
+          choices: [False True, True True, False False, True False]
+          answer: 0
+          explain: and는 둘 다 참이어야, or는 하나만 참이어도 돼요.
+      - output:
+          q: 실행 결과는?
+          code: |
+            t = 25
+            if 18 <= t <= 26:
+                print("적정")
+            else:
+                print("조절 필요")
+          choices: [적정, 조절 필요, True, 오류]
+          answer: 0
+          explain: 25는 18 이상 26 이하예요.
+      - fill:
+          q: 출석 80% 이상이고 과제를 냈으면(submitted) 「수료」가 나오도록 채우세요.
+          code: |
+            rate = 0.85
+            submitted = True
+            if rate >= 0.8 ___ submitted:
+                print("수료")
+            else:
+                print("미수료")
+          tiles: ["and", "or", "not", "=="]
+          answer: ["and"]
+          run: 수료
+          explain: 두 조건을 모두 만족해야 하니 and예요.
+      - output:
+          q: 실행 결과는?
+          code: |
+            name = ""
+            if name:
+                print("이름:", name)
+            else:
+                print("이름 없음")
+          choices: [이름 없음, "이름: ", "이름", 오류]
+          answer: 0
+          explain: 빈 문자열은 조건에서 거짓이에요.
+
+  - id: l3
+    title: while 반복
+    objectives:
+      - while이 조건이 참인 동안 반복함을 추적한다
+      - 무한 반복이 생기는 원인을 찾는다
+      - break로 반복을 빠져나온다
+    exam: [정보처리기사 필기 · 프로그래밍 언어 활용]
+    refs: [pytut]
+    items:
+      - concept:
+          title: 조건이 참인 동안
+          body: |
+            - `while 조건:`은 블록을 실행한 뒤 다시 조건을 검사해, **거짓이 될 때까지** 되풀이해요
+            - 반복 안에서 조건에 쓰인 값이 **바뀌지 않으면** 영원히 끝나지 않아요(무한 반복)
+            - `break`는 반복을 **즉시 빠져나가고**, `continue`는 이번 차례만 건너뛰고 **다음 차례로** 가요
+          code: |
+            n = 3
+            while n > 0:
+                print(n)
+                n = n - 1
+            print("발사")    # 3 / 2 / 1 / 발사
+      - output:
+          q: 실행 결과는?
+          code: |
+            money = 10000
+            months = 0
+            while money < 13000:
+                money = money + 1000
+                months = months + 1
+            print(months, money)
+          choices: [3 13000, 2 12000, 4 14000, 3 12000]
+          answer: 0
+          explain: 11000 → 12000 → 13000에서 조건이 거짓이 돼요. 세 번 돌았어요.
+      - spot:
+          q: 이 코드는 끝나지 않아요. 원인이 되는 줄을 고르세요.
+          variant: code
+          lines:
+            - i = 1
+            - "while i <= 5:"
+            - "    print(i)"
+            - "i = i + 1"
+          answer: [3]
+          explain: i를 늘리는 줄이 들여쓰기 밖에 있어 반복 안에서 i가 바뀌지 않아요. 블록 안으로 들여써야 해요.
+      - output:
+          q: 실행 결과는?
+          code: |
+            n = 0
+            while True:
+                n = n + 1
+                if n == 4:
+                    break
+            print(n)
+          choices: ["4", "3", "5", "끝나지 않는다"]
+          answer: 0
+          explain: 조건이 늘 참이지만 break로 빠져나와요.
+
+  - id: l4
+    title: for와 range · AI 코드의 경계
+    objectives:
+      - range의 시작 · 끝 · 간격을 해석한다
+      - for로 누적 · 세기 패턴을 쓴다
+      - AI 코드의 하나 차이 오류를 찾는다
+    exam: [정보처리기사 필기 · 프로그래밍 언어 활용]
+    refs: [pytut]
+    items:
+      - concept:
+          title: for와 range
+          body: |
+            - `for 이름 in 모음:`은 모음의 값을 **하나씩 차례로** 이름에 붙여 블록을 실행해요
+            - `range(5)` → 0, 1, 2, 3, 4 (**끝 값은 들어가지 않아요**)
+            - `range(1, 6)` → 1~5 · `range(0, 10, 3)` → 0, 3, 6, 9
+            - 문자열도 모음이라 `for ch in "ABC":`는 글자 하나씩이에요
+          code: |
+            total = 0
+            for d in range(1, 4):
+                total = total + d
+            print(total)     # 6
+      - output:
+          q: 실행 결과는?
+          code: |
+            for i in range(2, 10, 3):
+                print(i, end=" ")
+          choices: ["2 5 8 ", "2 5 8 11 ", "3 6 9 ", "2 3 4 "]
+          answer: 0
+          explain: 2부터 3씩, 10은 넘지 않아요. end=" "는 줄바꿈 대신 빈칸을 붙여요.
+      - output:
+          q: 실행 결과는?
+          code: |
+            count = 0
+            for ch in "banana":
+                if ch == "a":
+                    count = count + 1
+            print(count)
+          choices: ["3", "2", "6", "1"]
+          answer: 0
+          explain: 「세기」 패턴 — 조건에 맞을 때만 1씩 늘려요.
+      - spot:
+          q: "서연이 AI에게 부탁했어요: 「1일부터 30일까지 날짜를 모두 출력해 줘.」 30일이 빠지는 원인이 되는 줄을 고르세요."
+          variant: code
+          lines:
+            - "for day in range(1, 30):"
+            - "    print(day, \"일\")"
+          answer: [0]
+          explain: range의 끝은 들어가지 않아요. range(1, 31)이어야 해요. 이런 「하나 차이」 오류는 AI 코드에도 자주 나와요.
+      - mcq:
+          q: AI 코드에서 위 같은 경계 오류를 가장 빨리 잡는 방법은?
+          choices: [첫 값과 마지막 값이 무엇이 되는지 직접 따라가 보거나 확인한다, 코드 길이를 센다, 변수 이름을 바꾼다, 주석을 지운다]
+          answer: 0
+          explain: 경계(처음 · 끝)를 확인하는 습관이 테스트의 시작이에요(U06).
+
+  - id: l5
+    title: 반복의 세 가지 패턴
+    kind: lecture
+    voice: expert_f
+    teacher: 윤 교수
+    objectives: [반복 코드의 대표 패턴을 강의로 정리한다]
+    slides:
+      - icon: "➕"
+        title: 누적
+        body: |
+          윤 교수예요. 반복 코드는 몇 가지 모양으로 거의 다 설명돼요. 첫째는 누적이에요. 반복 전에 합계를 0으로 두고, 반복할 때마다 값을 더해요. 출석 일수 합계, 수강료 총액이 다 이 모양이에요. 반복 전에 시작 값을 두는 걸 잊으면 오류가 나요.
+      - icon: "🔢"
+        title: 세기
+        body: |
+          둘째는 세기예요. 개수를 0으로 두고, 조건에 맞을 때만 1씩 늘려요. 결석한 학생 수, 80점 이상인 과목 수가 그래요. 누적과 비슷하지만 더하는 것이 값이 아니라 1이라는 점이 달라요.
+      - icon: "🔍"
+        title: 찾기
+        body: |
+          셋째는 찾기예요. 최댓값을 찾을 때는 처음 값을 기준으로 두고 더 큰 값을 만나면 바꿔요. 특정 값을 찾을 때는 찾는 순간 break로 멈출 수 있어요. 기준을 0으로 두면 모든 값이 음수일 때 틀려요. 이런 함정이 AI 코드에도 나와요.
+      - icon: "🧩"
+        title: 패턴을 섞을 때
+        body: |
+          실제 문제는 이 패턴들이 섞여요. 합계와 개수를 같이 구해 평균을 내고, 끝 표시가 나오면 멈추는 식이죠. 초보자가 어려워하는 건 문법보다 이 조각들을 맞추는 일이라는 연구가 있어요. 그래서 코드를 볼 때 이건 누적, 이건 세기, 하고 이름을 붙여 보세요.
+    checks:
+      - mcq:
+          q: 윤 교수가 말한 「세기」 패턴의 특징은?
+          choices: [개수를 0으로 두고 조건에 맞을 때만 1씩 늘린다, 처음 값을 기준으로 더 큰 값으로 바꾼다, 모든 값을 곱한다, 반복하지 않는다]
+          answer: 0
+          explain: 누적은 값을, 세기는 1을 더해요.
+      - mcq:
+          q: 윤 교수가 지적한 최댓값 찾기의 함정은?
+          choices: [기준을 0으로 두면 모든 값이 음수일 때 틀린다, 처음 값을 기준으로 두면 틀린다, break를 쓰면 틀린다, 반복을 두 번 하면 틀린다]
+          answer: 0
+          explain: 처음 값을 기준으로 두는 것이 안전해요.
+
+  # ─────────────────────────── 심화 (대학원) ───────────────────────────
+  - id: l6
+    title: "심화: 구조적 프로그램 정리(Böhm & Jacopini 1966)"
+    level: grad
+    objectives:
+      - 세 가지 제어 구조로 충분하다는 정리를 설명한다
+      - 조건 분기의 경로 수를 계산한다
+      - 정리의 실무적 한계를 평가한다
+    refs: [bohm1966]
+    items:
+      - concept:
+          title: 두 가지 형성 규칙
+          body: |
+            **Corrado Böhm과 Giuseppe Jacopini**는 1966년 Communications of the ACM에 실은 논문에서, 순서도로 그린 어떤 프로그램이든 **순차 · 선택 · 반복**이라는 몇 가지 구조의 조합으로 바꿔 쓸 수 있음을 보였어요.
+            - 임의의 위치로 건너뛰는 화살표 없이도 같은 계산을 표현할 수 있다는 뜻이에요
+            - 필요하면 상태를 기억하는 변수를 덧붙여 흐름을 바꿔 씁니다
+            - 이 결과는 뒤에 「구조적 프로그래밍」 운동의 이론적 근거로 자주 인용됐어요
+      - concept:
+          title: 구조가 주는 것
+          body: |
+            - 블록마다 **들어가는 곳 하나 · 나오는 곳 하나**라서 위에서 아래로 읽기 쉬워요
+            - 파이썬의 `if` · `while` · `for`와 들여쓰기가 바로 이 구조예요
+            - 단, 정리는 「바꿀 수 있다」는 **가능성**을 보인 것이지, 바꾼 결과가 늘 읽기 쉽다는 뜻은 아니에요
+      - mcq:
+          q: Böhm과 Jacopini가 보인 것은?
+          choices: [어떤 순서도 프로그램이든 순차 · 선택 · 반복 구조의 조합으로 바꿔 쓸 수 있다, 반복은 필요 없다, 모든 프로그램은 goto가 있어야 한다, 프로그램은 한 줄로 쓸 수 있다]
+          answer: 0
+          explain: 몇 가지 구조로 충분하다는 결과예요.
+      - mcq:
+          q: "[계산] 서로 독립인 if · else 블록 세 개가 차례로 이어진 코드가 있다. 실행 경로는 모두 몇 가지인가? 하나를 더 이으면?"
+          choices: ["8가지 · 16가지", "3가지 · 4가지", "6가지 · 8가지", "9가지 · 12가지"]
+          answer: 0
+          explain: 2³ = 8, 2⁴ = 16이에요. 경로가 빠르게 늘어 테스트로 모두 덮기 어려워져요.
+      - mcq:
+          q: "[가정과 한계] 이 정리를 「구조를 지키면 어떤 프로그램이든 읽기 쉬워진다」로 해석하면 안 되는 이유는?"
+          choices:
+            - 정리는 변환이 가능하다는 것을 보였을 뿐이고 상태 변수를 덧붙인 변환 결과는 오히려 복잡해질 수 있다
+            - 정리는 틀린 것으로 밝혀졌다
+            - 파이썬에는 반복이 없다
+            - 순차 구조는 쓸 수 없다
+          answer: 0
+          explain: 가능성과 읽기 쉬움은 다른 문제예요.
+      - mcq:
+          q: "[적용] AI가 조건이 다섯 겹으로 중첩된 코드를 써 왔다. 구조적 관점의 검토 의견으로 가장 알맞은 것은?"
+          choices:
+            - 조건을 함수로 나누거나 앞에서 걸러 내는 방식으로 중첩을 줄여 블록마다 흐름이 보이게 하자
+            - 중첩을 더 늘리자
+            - 들여쓰기를 지우자
+            - 모든 조건을 한 줄에 쓰자
+          answer: 0
+          explain: 읽을 수 있어야 검토할 수 있어요.
+
+  - id: l7
+    title: "심화: goto 논쟁(Dijkstra 1968)"
+    level: grad
+    objectives:
+      - 디익스트라 편지의 주장을 설명한다
+      - break · continue와의 관계를 분석한다
+      - 논쟁의 반론을 평가한다
+    refs: [dijkstra1968]
+    items:
+      - concept:
+          title: 한 장짜리 편지
+          body: |
+            **Edsger Dijkstra**는 1968년 Communications of the ACM 편집자에게 보낸 편지에서 `go to` 문이 프로그램을 이해하기 어렵게 만든다고 주장했어요. 「Go To Statement Considered Harmful」이라는 제목은 편집자가 붙였어요.
+            - 프로그램을 이해한다는 건 **실행 중 지금 어디에 있는지**를 코드의 위치로 설명할 수 있다는 것
+            - 아무 곳으로나 건너뛰면 그 설명이 무너지고, 순차 · 선택 · 반복만 쓰면 위치와 진행이 잘 대응한다고 보았어요
+      - concept:
+          title: 그 뒤의 이야기
+          body: |
+            - 이 편지는 큰 논쟁을 불렀고, 「고려 대상으로서 해롭다」는 제목 형식은 지금도 흉내 내는 글이 많아요
+            - 파이썬에는 `goto`가 없어요. 대신 반복을 빠져나가는 `break`, 건너뛰는 `continue`, 함수를 끝내는 `return`, 오류를 처리하는 예외처럼 **제한된 건너뛰기**가 있어요
+            - Knuth(1974, U15)는 goto를 잘 쓰면 더 명확한 경우도 있다고 반론했어요
+      - mcq:
+          q: Dijkstra가 go to를 비판한 핵심 이유는?
+          choices: [아무 곳으로나 건너뛰면 실행 중 어디에 있는지를 코드 위치로 설명하기 어려워진다, go to는 느리다, go to는 철자가 길다, go to는 메모리를 많이 쓴다]
+          answer: 0
+          explain: 이해 가능성의 문제였어요.
+      - output:
+          q: "[계산] 제한된 건너뛰기를 추적하세요. 실행 결과는?"
+          code: |
+            total = 0
+            for n in range(1, 8):
+                if n % 3 == 0:
+                    continue
+                if n > 5:
+                    break
+                total = total + n
+            print(total)
+          choices: ["12", "15", "21", "6"]
+          answer: 0
+          explain: 1 + 2 + 4 + 5 = 12 — 3은 continue로 건너뛰고, 6은 continue, 7에서 break예요.
+      - mcq:
+          q: "[가정과 한계] 「break · continue도 건너뛰기니 모두 금지해야 한다」는 주장의 문제는?"
+          choices:
+            - break · continue는 반복의 끝이나 다음 차례로만 가는 제한된 건너뛰기라 잘 쓰면 오히려 중첩을 줄이고 읽기 쉬워질 수 있다
+            - break는 파이썬에 없다
+            - continue는 반복을 끝없이 만든다
+            - 금지하면 프로그램이 빨라진다
+          answer: 0
+          explain: 원칙의 목적(이해 가능성)으로 판단해요.
+      - mcq:
+          q: "[적용] AI 코드에 break가 여러 곳에 흩어져 반복이 언제 끝나는지 알기 어렵다. 알맞은 개선은?"
+          choices:
+            - 끝나는 조건을 while 조건이나 함수의 return 하나로 모아 「언제 멈추는지」가 한눈에 보이게 한다
+            - break를 더 넣는다
+            - 반복 전체를 지운다
+            - 주석으로 「알아서 멈춤」이라고 쓴다
+          answer: 0
+          explain: 멈추는 조건이 보여야 검토할 수 있어요.
+
+  - id: l8
+    title: "심화: 강수량 문제(Soloway 1986)"
+    level: grad
+    objectives:
+      - 계획 조합의 어려움을 설명한다
+      - 강수량 문제를 코드로 추적해 계산한다
+      - 계획 이름 붙이기를 수업에 적용한다
+    refs: [soloway1986]
+    items:
+      - concept:
+          title: 조각을 합치는 게 어렵다
+          body: |
+            **Elliot Soloway**는 1986년 Communications of the ACM의 글 「Learning to Program = Learning to Construct Mechanisms and Explanations」에서, 초보자에게 어려운 것은 개별 문법보다 **여러 계획(plan)을 하나로 엮는 일**이라고 주장했어요.
+            - 「합계 구하기」 「개수 세기」 「끝 표시에서 멈추기」 같은 **계획**을 하나씩은 알아도 함께 짜 맞추면 틀려요
+            - 대표 예가 **강수량 문제**예요: 날마다 강수량을 읽다가 끝 표시(예: 99999)가 나오면 멈추고, 그때까지의 **음수가 아닌 값**의 평균을 낸다
+            - 그는 프로그램이 **왜 · 어떻게** 동작하는지 계획과 그 조합을 명시적으로 가르쳐야 한다고 했어요
+      - concept:
+          title: 강수량 문제에 숨은 계획들
+          body: |
+            - 끝 표시를 만나면 **멈추기**(끝 표시는 평균에 넣지 않기)
+            - 음수는 잘못 잰 값이니 **걸러 내기**
+            - **합계 누적**과 **개수 세기**를 함께
+            - 값이 하나도 없으면 0으로 나누지 않도록 **예외 상황** 처리
+            - 이 다섯 조각 가운데 하나만 빠져도 틀린 답이 나와요 — AI 코드를 검토할 때도 같은 체크리스트를 써요
+      - mcq:
+          q: Soloway가 말한 초보자의 진짜 어려움은?
+          choices: [여러 계획을 하나의 프로그램으로 엮는 일, 키보드 위치 외우기, 세미콜론 위치, 화면 색 정하기]
+          answer: 0
+          explain: 조각을 합치는 일이 어려워요.
+      - output:
+          q: "[계산] 강수량 문제 풀이를 추적하세요. 실행 결과는?"
+          code: |
+            data = [12, -3, 0, 8, 99999, 40]
+            total = 0
+            count = 0
+            for x in data:
+                if x == 99999:
+                    break
+                if x < 0:
+                    continue
+                total = total + x
+                count = count + 1
+            if count > 0:
+                print(total / count)
+            else:
+                print("자료 없음")
+          choices: ["6.666666666666667", "5.0", "11.4", "자료 없음"]
+          answer: 0
+          explain: 12 · 0 · 8만 넣어 20 ÷ 3이에요. −3은 걸러지고 99999에서 멈춰 40은 읽지 않아요. 리스트는 U09에서 배워요.
+      - mcq:
+          q: "[가정과 한계] 「강수량 문제를 못 풀면 프로그래밍에 소질이 없다」는 결론이 지나친 이유는?"
+          choices:
+            - 문제의 서술 방식 · 언어 · 가르친 방법에 따라 성적이 크게 달라진다는 후속 연구가 많고 계획 조합은 배울 수 있는 기술이기 때문
+            - 강수량 문제는 너무 쉬워서 아무 의미가 없다
+            - 강수량 문제는 수학 문제다
+            - 99999는 특별한 수가 아니다
+          answer: 0
+          explain: 어려움의 원인을 찾는 연구였지 소질 판정이 아니었어요.
+      - mcq:
+          q: "[적용] AI가 쓴 강수량 풀이에서 가장 먼저 확인할 것으로 알맞은 묶음은?"
+          choices:
+            - 끝 표시를 평균에 넣지 않는지 · 음수를 거르는지 · 값이 없을 때 0으로 나누지 않는지
+            - 변수 이름이 영어인지
+            - 코드가 열 줄 이하인지
+            - 주석이 있는지
+          answer: 0
+          explain: 계획마다 체크리스트를 만들어 확인해요.
+
+  - id: l9
+    title: 단원 평가
+    kind: quiz
+    mix: 4
+    items:
+      - output:
+          q: 실행 결과는?
+          code: |
+            x = 15
+            if x > 20:
+                print("크다")
+            elif x > 10:
+                print("중간")
+            else:
+                print("작다")
+          choices: [중간, 크다, 작다, 중간 / 작다]
+          answer: 0
+          explain: 처음 참인 elif 블록만 실행돼요.
+      - output:
+          q: 실행 결과는?
+          code: |
+            print(not (3 > 2 and 2 > 5))
+          choices: ["True", "False", "None", "오류"]
+          answer: 0
+          explain: 괄호 안은 False, not으로 True예요.
+      - output:
+          q: 실행 결과는?
+          code: |
+            print(list(range(3, 8)))
+          choices: ["[3, 4, 5, 6, 7]", "[3, 4, 5, 6, 7, 8]", "[4, 5, 6, 7, 8]", "[0, 1, 2, 3, 4]"]
+          answer: 0
+          explain: 끝 값 8은 들어가지 않아요.
+      - output:
+          q: 실행 결과는?
+          code: |
+            s = 0
+            for i in range(1, 5):
+                s = s + i * i
+            print(s)
+          choices: ["30", "10", "16", "55"]
+          answer: 0
+          explain: 1 + 4 + 9 + 16 = 30이에요.
+      - output:
+          q: 실행 결과는?
+          code: |
+            n = 1
+            while n < 50:
+                n = n * 3
+            print(n)
+          choices: ["81", "27", "50", "243"]
+          answer: 0
+          explain: 1 → 3 → 9 → 27 → 81에서 멈춰요.
+      - mcq:
+          q: while 반복이 끝나지 않는 가장 흔한 원인은?
+          choices: [조건에 쓰인 값이 반복 안에서 바뀌지 않는다, print를 썼다, 변수 이름이 길다, 주석이 있다]
+          answer: 0
+          explain: 들여쓰기 실수로 값을 바꾸는 줄이 밖에 나가는 경우가 많아요.
+      - mcq:
+          q: continue의 동작은?
+          choices: [이번 차례의 남은 줄을 건너뛰고 다음 차례로 간다, 반복을 완전히 끝낸다, 프로그램을 끝낸다, 반복을 처음부터 다시 시작해 값을 지운다]
+          answer: 0
+          explain: break는 반복 전체를 끝내요.
+      - mcq:
+          q: 「60점 이상 70점 미만」을 가장 바르게 쓴 조건은?
+          choices: ["60 <= score < 70", "60 < score <= 70", "score >= 60 or score < 70", "score == 60 and score == 70"]
+          answer: 0
+          explain: or로 쓰면 거의 모든 점수가 참이 돼요.
+      - ox:
+          q: elif는 앞의 if 조건이 참이어도 항상 검사된다.
+          answer: false
+          explain: 앞에서 참인 블록이 나오면 나머지는 건너뛰어요.
+      - mcq:
+          q: 1부터 100까지의 합을 구할 때 알맞은 range는?
+          choices: ["range(1, 101)", "range(1, 100)", "range(100)", "range(0, 100, 2)"]
+          answer: 0
+          explain: 끝 값은 포함되지 않으니 101까지 적어요.
+      - mcq:
+          q: "[심화] Böhm & Jacopini(1966)가 보인 충분한 제어 구조는?"
+          choices: [순차 · 선택 · 반복, goto · 레이블 · 점프, 입력 · 출력 · 저장, 클래스 · 객체 · 상속]
+          answer: 0
+          explain: 몇 가지 구조의 조합으로 충분해요.
+      - mcq:
+          q: "[심화] Dijkstra(1968)의 편지가 강조한 가치는?"
+          choices: [실행 중의 진행 상황을 코드 위치로 설명할 수 있는 이해 가능성, 실행 속도, 메모리 절약, 짧은 이름]
+          answer: 0
+          explain: 사람이 이해할 수 있어야 해요.
+      - mcq:
+          q: "[심화] 강수량 문제(Soloway 1986)에 숨은 계획이 아닌 것은?"
+          choices: [모든 값을 거꾸로 정렬하기, 끝 표시에서 멈추기, 음수 걸러 내기, 합계와 개수를 함께 구하기]
+          answer: 0
+          explain: 정렬은 필요 없어요.

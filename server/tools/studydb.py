@@ -17,6 +17,7 @@
   lesson.refs       [{key, text, url}, ...] 근거 문헌
   lesson.exam       [출제기준 항목, ...]
   mcq.whyWrong      {"보기 번호": "그 보기를 골랐을 때 설명"}
+  output            실행 결과 맞히기 (mcq와 같은 필드 + code 필수)
   course.planned    [{number, title, goal}]  아직 제작 중인 유닛 (경로에 회색으로 표시)
 """
 import hashlib, json, os, re, sqlite3
@@ -127,9 +128,11 @@ def convert_item(raw, where, ck):
         if f.get("code"):
             d["code"] = _code(f["code"])
         return d
-    if kind == "mcq":
+    if kind in ("mcq", "output"):      # output = 실행 결과 맞히기 (코드 필수)
         ch = f.get("choices") or []
         ck.need(q, where, "객관식에 질문(q)이 없어요")
+        if kind == "output":
+            ck.need(f.get("code"), where, "실행 결과 맞히기에는 code가 필요해요")
         ck.need(len(ch) >= 2, where, "보기가 2개 이상이어야 해요")
         ck.need(all(not isinstance(x, (dict, list)) for x in ch), where,
                 "보기 중에 ': '가 들어 있어 표로 읽힌 것이 있어요. 그 보기를 따옴표로 감싸 주세요")
@@ -140,7 +143,7 @@ def convert_item(raw, where, ck):
         a = f.get("answer")
         ck.need(isinstance(a, int) and 0 <= a < len(ch), where, f"answer({a})가 보기 범위를 벗어나요")
         ck.need(explain, where, "객관식에 해설(explain)이 없어요")
-        d = {"type": "mcq", "prompt": q, "choices": [str(c) for c in ch], "answer": a, "explain": explain}
+        d = {"type": kind, "prompt": q, "choices": [str(c) for c in ch], "answer": a, "explain": explain}
         ww = f.get("why_wrong") or {}
         if ww:
             fixed = {}
@@ -187,6 +190,8 @@ def _item_id(lesson_id, d, given=None):
     if given:
         return f"{lesson_id}-{given}"
     key = {k: d.get(k) for k in ("type", "title", "prompt", "body") if d.get(k)}
+    if d.get("type") == "output":          # 「실행 결과는?」처럼 질문이 같아도 코드가 다르면 다른 문제
+        key["code"] = d.get("code")
     return f"{lesson_id}-{short_hash(key, 8)}"
 
 
