@@ -20,15 +20,7 @@ description: >-
   프로그래밍 교육 연구와 소프트웨어 공학의 원 논문까지 읽어요.
 
 # 아직 제작 중인 유닛 (과목 경로에 회색으로 보여요)
-planned:
-  - {number: 9, part: 3부 · 만드는 사람, title: 리스트와 문자열}
-  - {number: 10, part: 3부 · 만드는 사람, title: 딕셔너리 · 집합과 자료 설계}
-  - {number: 11, part: 3부 · 만드는 사람, title: 파일과 데이터}
-  - {number: 12, part: 3부 · 만드는 사람, title: 모듈 · 라이브러리 · 패키지}
-  - {number: 13, part: 3부 · 만드는 사람, title: 클래스와 객체}
-  - {number: 14, part: 4부 · 책임지는 사람, title: AI가 쓴 코드의 보안 약점}
-  - {number: 15, part: 4부 · 책임지는 사람, title: 성능 · 가독성 · 코드 리뷰}
-  - {number: 16, part: 4부 · 책임지는 사람, title: 종합 평가}
+planned: []
 
 references:
   # ── 공통 ──
