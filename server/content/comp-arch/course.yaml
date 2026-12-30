@@ -1,0 +1,386 @@
+# 컴퓨터 구조 — 정식 과정 원고 (과목 정보)
+# 원칙: 계산 문제는 모두 코드로 정답 확인. 하드웨어 공격은 원리와 방어까지만.
+#       실제 기출 문제와 교재 문장을 옮기지 않고 모든 문항을 새로 써요.
+
+id: comp-arch
+title: 컴퓨터 구조
+icon: "🖥️"
+category: security
+level: 기초
+level_range: 기초 → 대학원 심화
+color: "#CE82FF"
+prerequisites: []
+description: >-
+  0과 1로 수와 글자를 나타내는 법에서 시작해 논리 게이트 · 조합 회로 · 순서 회로, 명령어 집합과 CPU의 데이터 경로 · 제어 · 파이프라인,
+  캐시 · 주기억 · 가상 기억 · 보조기억과 입출력, 병렬 처리와 하드웨어 보안까지 다뤄요. 전자계산기조직응용기사 「전자계산기구조」 ·
+  「마이크로전자계산기」 범위를 담고, 각 유닛 끝의 '심화' 레슨에서는 컴퓨터를 설계한 사람들의 원 논문까지 읽어요.
+
+planned:
+  - number: 9
+    part: 2부 프로세서
+    title: 파이프라인
+  - number: 10
+    part: 2부 프로세서
+    title: 고성능 프로세서
+  - number: 11
+    part: 3부 기억장치와 입출력
+    title: 기억장치 계층과 캐시
+  - number: 12
+    part: 3부 기억장치와 입출력
+    title: 주기억장치와 가상 기억
+  - number: 13
+    part: 3부 기억장치와 입출력
+    title: 보조기억과 입출력
+  - number: 14
+    part: 4부 병렬 · 보안 · 미래
+    title: 성능과 병렬 처리
+  - number: 15
+    part: 4부 병렬 · 보안 · 미래
+    title: 하드웨어 보안과 새 아키텍처
+  - number: 16
+    part: 5부 마무리
+    title: 종합 평가
+
+references:
+  # ── 공통 ──
+  cbexam:
+    authors: 한국산업인력공단
+    year: 2026
+    title: 전자계산기조직응용기사 — 필기 5과목(전자계산기프로그래밍 · 자료구조 및 데이터통신 · 전자계산기구조 · 운영체제 · 마이크로전자계산기), 과목당 20문항
+    venue: 국가기술자격 시험 안내 (Q-Net)
+    url: https://www.q-net.or.kr/
+  hp2017:
+    authors: [John L. Hennessy, David A. Patterson]
+    year: 2017
+    title: "Computer Architecture: A Quantitative Approach, 6th ed."
+    venue: Morgan Kaufmann
+  ph2020:
+    authors: [David A. Patterson, John L. Hennessy]
+    year: 2020
+    title: "Computer Organization and Design RISC-V Edition: The Hardware/Software Interface, 2nd ed."
+    venue: Morgan Kaufmann
+  # ── U01 ──
+  vonneumann1945:
+    authors: John von Neumann
+    year: 1945
+    title: First Draft of a Report on the EDVAC
+    venue: Moore School of Electrical Engineering, University of Pennsylvania (1945. 6. 30.)
+  moore1965:
+    authors: Gordon E. Moore
+    year: 1965
+    title: Cramming More Components onto Integrated Circuits
+    venue: Electronics 38(8), 1965. 4. 19.
+  moore1975:
+    authors: Gordon E. Moore
+    year: 1975
+    title: Progress in Digital Integrated Electronics
+    venue: IEEE International Electron Devices Meeting (IEDM) 1975
+  backus1978:
+    authors: John Backus
+    year: 1978
+    title: "Can Programming Be Liberated from the von Neumann Style? A Functional Style and Its Algebra of Programs"
+    venue: Communications of the ACM 21(8), 613–641
+    url: https://doi.org/10.1145/359576.359579
+  # ── U02 ──
+  cohen1981:
+    authors: Danny Cohen
+    year: 1981
+    title: On Holy Wars and a Plea for Peace
+    venue: IEEE Computer 14(10), 48–54
+    url: https://doi.org/10.1109/C-M.1981.220208
+  lions1996:
+    authors: J. L. Lions (Inquiry Board)
+    year: 1996
+    title: "ARIANE 5 Flight 501 Failure: Report by the Inquiry Board"
+    venue: ESA · CNES (1996. 7. 19.)
+  dietz2012:
+    authors: [Will Dietz, Peng Li, John Regehr, Vikram Adve]
+    year: 2012
+    title: Understanding Integer Overflow in C/C++
+    venue: ICSE 2012, 760–770
+    url: https://doi.org/10.1109/ICSE.2012.6227142
+  # ── U03 ──
+  hamming1950:
+    authors: Richard W. Hamming
+    year: 1950
+    title: Error Detecting and Error Correcting Codes
+    venue: Bell System Technical Journal 29(2), 147–160
+    url: https://doi.org/10.1002/j.1538-7305.1950.tb00463.x
+  goldberg1991:
+    authors: David Goldberg
+    year: 1991
+    title: What Every Computer Scientist Should Know About Floating-Point Arithmetic
+    venue: ACM Computing Surveys 23(1), 5–48
+    url: https://doi.org/10.1145/103162.103163
+  ieee754:
+    authors: IEEE
+    year: 2019
+    title: IEEE Standard for Floating-Point Arithmetic (IEEE Std 754-2019)
+    venue: IEEE (1985년 첫 판, 2008 · 2019 개정)
+    url: https://doi.org/10.1109/IEEESTD.2019.8766229
+  gao1992:
+    authors: U.S. General Accounting Office
+    year: 1992
+    title: "Patriot Missile Defense: Software Problem Led to System Failure at Dhahran, Saudi Arabia (GAO/IMTEC-92-26)"
+    venue: GAO 보고서 (1992. 2.)
+    url: https://www.gao.gov/products/imtec-92-26
+  # ── U04 ──
+  shannon1938:
+    authors: Claude E. Shannon
+    year: 1938
+    title: A Symbolic Analysis of Relay and Switching Circuits
+    venue: Transactions of the AIEE 57(12), 713–723
+    url: https://doi.org/10.1109/T-AIEE.1938.5057767
+  karnaugh1953:
+    authors: Maurice Karnaugh
+    year: 1953
+    title: The Map Method for Synthesis of Combinational Logic Circuits
+    venue: "Transactions of the AIEE, Part I: Communication and Electronics 72(5), 593–599"
+    url: https://doi.org/10.1109/TCE.1953.6371932
+  quine1952:
+    authors: W. V. Quine
+    year: 1952
+    title: The Problem of Simplifying Truth Functions
+    venue: American Mathematical Monthly 59(8), 521–531
+    url: https://doi.org/10.1080/00029890.1952.11988183
+  mccluskey1956:
+    authors: Edward J. McCluskey
+    year: 1956
+    title: Minimization of Boolean Functions
+    venue: Bell System Technical Journal 35(6), 1417–1444
+    url: https://doi.org/10.1002/j.1538-7305.1956.tb03835.x
+  # ── U05 ──
+  booth1951:
+    authors: Andrew D. Booth
+    year: 1951
+    title: A Signed Binary Multiplication Technique
+    venue: Quarterly Journal of Mechanics and Applied Mathematics 4(2), 236–240
+    url: https://doi.org/10.1093/qjmam/4.2.236
+  wallace1964:
+    authors: Christopher S. Wallace
+    year: 1964
+    title: A Suggestion for a Fast Multiplier
+    venue: IEEE Transactions on Electronic Computers EC-13(1), 14–17
+    url: https://doi.org/10.1109/PGEC.1964.263830
+  kogge1973:
+    authors: [Peter M. Kogge, Harold S. Stone]
+    year: 1973
+    title: A Parallel Algorithm for the Efficient Solution of a General Class of Recurrence Equations
+    venue: IEEE Transactions on Computers C-22(8), 786–793
+    url: https://doi.org/10.1109/TC.1973.5009159
+  # ── U06 ──
+  mealy1955:
+    authors: George H. Mealy
+    year: 1955
+    title: A Method for Synthesizing Sequential Circuits
+    venue: Bell System Technical Journal 34(5), 1045–1079
+    url: https://doi.org/10.1002/j.1538-7305.1955.tb03788.x
+  moore1956:
+    authors: Edward F. Moore
+    year: 1956
+    title: Gedanken-Experiments on Sequential Machines
+    venue: Automata Studies (Annals of Mathematics Studies 34), Princeton University Press, 129–153
+  chaney1973:
+    authors: [Thomas J. Chaney, Charles E. Molnar]
+    year: 1973
+    title: Anomalous Behavior of Synchronizer and Arbiter Circuits
+    venue: IEEE Transactions on Computers C-22(4), 421–422
+    url: https://doi.org/10.1109/T-C.1973.223730
+  sutherland1989:
+    authors: Ivan E. Sutherland
+    year: 1989
+    title: Micropipelines (Turing Award Lecture)
+    venue: Communications of the ACM 32(6), 720–738
+    url: https://doi.org/10.1145/63526.63532
+  # ── U07 ──
+  amdahl1964:
+    authors: [Gene M. Amdahl, Gerrit A. Blaauw, Frederick P. Brooks Jr.]
+    year: 1964
+    title: Architecture of the IBM System/360
+    venue: IBM Journal of Research and Development 8(2), 87–101
+    url: https://doi.org/10.1147/rd.82.0087
+  patterson1980:
+    authors: [David A. Patterson, David R. Ditzel]
+    year: 1980
+    title: The Case for the Reduced Instruction Set Computer
+    venue: ACM SIGARCH Computer Architecture News 8(6), 25–33
+    url: https://doi.org/10.1145/641914.641917
+  waterman2011:
+    authors: [Andrew Waterman, Yunsup Lee, David A. Patterson, Krste Asanović]
+    year: 2011
+    title: "The RISC-V Instruction Set Manual, Volume I: Base User-Level ISA"
+    venue: UC Berkeley Technical Report UCB/EECS-2011-62
+  asanovic2014:
+    authors: [Krste Asanović, David A. Patterson]
+    year: 2014
+    title: "Instruction Sets Should Be Free: The Case For RISC-V"
+    venue: UC Berkeley Technical Report UCB/EECS-2014-146
+  # ── U08 ──
+  wilkes1951:
+    authors: Maurice V. Wilkes
+    year: 1951
+    title: The Best Way to Design an Automatic Calculating Machine
+    venue: Manchester University Computer Inaugural Conference (1951. 7.)
+  smith1988:
+    authors: [James E. Smith, Andrew R. Pleszkun]
+    year: 1988
+    title: Implementing Precise Interrupts in Pipelined Processors
+    venue: IEEE Transactions on Computers 37(5), 562–573
+    url: https://doi.org/10.1109/12.4607
+  # ── U09 ──
+  smith1981:
+    authors: James E. Smith
+    year: 1981
+    title: A Study of Branch Prediction Strategies
+    venue: ISCA 1981, 135–148
+  yeh1991:
+    authors: [Tse-Yu Yeh, Yale N. Patt]
+    year: 1991
+    title: Two-Level Adaptive Training Branch Prediction
+    venue: MICRO-24 (1991)
+  mcfarling1993:
+    authors: Scott McFarling
+    year: 1993
+    title: Combining Branch Predictors
+    venue: DEC Western Research Laboratory Technical Note TN-36
+  # ── U10 ──
+  thornton1964:
+    authors: James E. Thornton
+    year: 1964
+    title: Parallel Operation in the Control Data 6600
+    venue: AFIPS Fall Joint Computer Conference 26, Part II, 33–40
+  tomasulo1967:
+    authors: Robert M. Tomasulo
+    year: 1967
+    title: An Efficient Algorithm for Exploiting Multiple Arithmetic Units
+    venue: IBM Journal of Research and Development 11(1), 25–33
+    url: https://doi.org/10.1147/rd.111.0025
+  wall1991:
+    authors: David W. Wall
+    year: 1991
+    title: Limits of Instruction-Level Parallelism
+    venue: ASPLOS-IV (1991), 176–188
+    url: https://doi.org/10.1145/106972.106991
+  # ── U11 ──
+  smith1982:
+    authors: Alan Jay Smith
+    year: 1982
+    title: Cache Memories
+    venue: ACM Computing Surveys 14(3), 473–530
+    url: https://doi.org/10.1145/356887.356892
+  hill1989:
+    authors: [Mark D. Hill, Alan Jay Smith]
+    year: 1989
+    title: Evaluating Associativity in CPU Caches
+    venue: IEEE Transactions on Computers 38(12), 1612–1630
+    url: https://doi.org/10.1109/12.40842
+  wulf1995:
+    authors: [Wm. A. Wulf, Sally A. McKee]
+    year: 1995
+    title: "Hitting the Memory Wall: Implications of the Obvious"
+    venue: ACM SIGARCH Computer Architecture News 23(1), 20–24
+    url: https://doi.org/10.1145/216585.216588
+  # ── U12 ──
+  kilburn1962:
+    authors: [T. Kilburn, D. B. G. Edwards, M. J. Lanigan, F. H. Sumner]
+    year: 1962
+    title: One-Level Storage System
+    venue: IRE Transactions on Electronic Computers EC-11(2), 223–235
+    url: https://doi.org/10.1109/TEC.1962.5219356
+  denning1968:
+    authors: Peter J. Denning
+    year: 1968
+    title: The Working Set Model for Program Behavior
+    venue: Communications of the ACM 11(5), 323–333
+    url: https://doi.org/10.1145/363095.363141
+  kim2014:
+    authors: [Yoongu Kim, Ross Daly, Jeremie Kim, Chris Fallin, Ji Hye Lee, Donghyuk Lee, Chris Wilkerson, Konrad Lai, Onur Mutlu]
+    year: 2014
+    title: "Flipping Bits in Memory Without Accessing Them: An Experimental Study of DRAM Disturbance Errors"
+    venue: ISCA 2014
+    url: https://doi.org/10.1109/ISCA.2014.6853210
+  # ── U13 ──
+  patterson1988:
+    authors: [David A. Patterson, Garth Gibson, Randy H. Katz]
+    year: 1988
+    title: A Case for Redundant Arrays of Inexpensive Disks (RAID)
+    venue: ACM SIGMOD 1988, 109–116
+    url: https://doi.org/10.1145/50202.50214
+  schroeder2007:
+    authors: [Bianca Schroeder, Garth A. Gibson]
+    year: 2007
+    title: "Disk Failures in the Real World: What Does an MTTF of 1,000,000 Hours Mean to You?"
+    venue: USENIX FAST 2007, 1–16
+    url: https://www.usenix.org/conference/fast-07/disk-failures-real-world-what-does-mttf-1000000-hours-mean-you
+  agrawal2008:
+    authors: [Nitin Agrawal, Vijayan Prabhakaran, Ted Wobber, John D. Davis, Mark Manasse, Rina Panigrahy]
+    year: 2008
+    title: Design Tradeoffs for SSD Performance
+    venue: USENIX Annual Technical Conference 2008, 57–70
+  # ── U14 ──
+  amdahl1967:
+    authors: Gene M. Amdahl
+    year: 1967
+    title: Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities
+    venue: AFIPS Spring Joint Computer Conference 30, 483–485
+    url: https://doi.org/10.1145/1465482.1465560
+  gustafson1988:
+    authors: John L. Gustafson
+    year: 1988
+    title: Reevaluating Amdahl's Law
+    venue: Communications of the ACM 31(5), 532–533
+    url: https://doi.org/10.1145/42411.42415
+  hill2008:
+    authors: [Mark D. Hill, Michael R. Marty]
+    year: 2008
+    title: Amdahl's Law in the Multicore Era
+    venue: IEEE Computer 41(7), 33–38
+    url: https://doi.org/10.1109/MC.2008.209
+  dennard1974:
+    authors: [Robert H. Dennard, Fritz H. Gaensslen, Hwa-Nien Yu, V. Leo Rideout, Ernest Bassous, Andre R. LeBlanc]
+    year: 1974
+    title: Design of Ion-Implanted MOSFET's with Very Small Physical Dimensions
+    venue: IEEE Journal of Solid-State Circuits SC-9(5), 256–268
+    url: https://doi.org/10.1109/JSSC.1974.1050511
+  esmaeilzadeh2011:
+    authors: [Hadi Esmaeilzadeh, Emily Blem, Renée St. Amant, Karthikeyan Sankaralingam, Doug Burger]
+    year: 2011
+    title: Dark Silicon and the End of Multicore Scaling
+    venue: ISCA 2011, 365–376
+    url: https://doi.org/10.1145/2000064.2000108
+  flynn1966:
+    authors: Michael J. Flynn
+    year: 1966
+    title: Very High-Speed Computing Systems
+    venue: Proceedings of the IEEE 54(12), 1901–1909
+    url: https://doi.org/10.1109/PROC.1966.5273
+  # ── U15 ──
+  kocher2019:
+    authors: [Paul Kocher, Jann Horn, Anders Fogh, Daniel Genkin, Daniel Gruss, Werner Haas, Mike Hamburg, Moritz Lipp, Stefan Mangard, Thomas Prescher, Michael Schwarz, Yuval Yarom]
+    year: 2019
+    title: "Spectre Attacks: Exploiting Speculative Execution"
+    venue: IEEE Symposium on Security and Privacy 2019, 1–19
+    url: https://doi.org/10.1109/SP.2019.00002
+  lipp2018:
+    authors: [Moritz Lipp, Michael Schwarz, Daniel Gruss, Thomas Prescher, Werner Haas, Anders Fogh, Jann Horn, Stefan Mangard, Paul Kocher, Daniel Genkin, Yuval Yarom, Mike Hamburg]
+    year: 2018
+    title: "Meltdown: Reading Kernel Memory from User Space"
+    venue: USENIX Security 2018, 973–990
+  gruss2017:
+    authors: [Daniel Gruss, Moritz Lipp, Michael Schwarz, Richard Fellner, Clémentine Maurice, Stefan Mangard]
+    year: 2017
+    title: "KASLR is Dead: Long Live KASLR"
+    venue: ESSoS 2017 (LNCS 10379), 161–176
+    url: https://doi.org/10.1007/978-3-319-62105-0_11
+  jouppi2017:
+    authors: Norman P. Jouppi 외
+    year: 2017
+    title: In-Datacenter Performance Analysis of a Tensor Processing Unit
+    venue: ISCA 2017
+    url: https://doi.org/10.1145/3079856.3080246
+  hp2019:
+    authors: [John L. Hennessy, David A. Patterson]
+    year: 2019
+    title: A New Golden Age for Computer Architecture
+    venue: Communications of the ACM 62(2), 48–60
+    url: https://doi.org/10.1145/3282307
