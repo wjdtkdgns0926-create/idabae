@@ -16,31 +16,7 @@ description: >-
   스턱스넷과 국가 배후 공격, 한국의 대형 유출 사고, 랜섬웨어, 공급망 공격까지 — 유명한 사건이 어떤 원리였고
   그 뒤 보안 기술 · 조직 · 법이 어떻게 바뀌었는지 이야기로 배워요. 각 유닛 끝의 '심화' 레슨에서는 사건을 분석한 원 보고서와 논문을 읽어요.
 
-planned:
-  - number: 9
-    part: 3부 대규모 공격의 시대
-    title: 봇넷과 DDoS의 진화
-  - number: 10
-    part: 3부 대규모 공격의 시대
-    title: 계정과 디스크 보호의 역사
-  - number: 11
-    part: 3부 대규모 공격의 시대
-    title: 국가가 움직이다
-  - number: 12
-    part: 3부 대규모 공격의 시대
-    title: 한국의 대형 사고와 제도
-  - number: 13
-    part: 3부 대규모 공격의 시대
-    title: 랜섬웨어의 역사
-  - number: 14
-    part: 4부 신뢰 · 대응 · 내일
-    title: 신뢰의 사슬이 끊길 때
-  - number: 15
-    part: 4부 신뢰 · 대응 · 내일
-    title: 대응 체계와 공개 문화
-  - number: 16
-    part: 5부 마무리
-    title: 종합 평가
+planned: []
 
 references:
   # ── 공통 ──
