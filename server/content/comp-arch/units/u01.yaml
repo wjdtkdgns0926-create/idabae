@@ -14,7 +14,7 @@ lessons:
       - CPU의 세 구성 요소를 구별한다
       - 하드웨어 부품을 기능 장치에 짝짓는다
     exam: [전자계산기조직응용기사 필기 · 전자계산기구조]
-    refs: [ph2020]
+    refs: [cbexam, ph2020]
     items:
       - concept:
           title: 다섯 장치

@@ -15,31 +15,7 @@ description: >-
   캐시 · 주기억 · 가상 기억 · 보조기억과 입출력, 병렬 처리와 하드웨어 보안까지 다뤄요. 전자계산기조직응용기사 「전자계산기구조」 ·
   「마이크로전자계산기」 범위를 담고, 각 유닛 끝의 '심화' 레슨에서는 컴퓨터를 설계한 사람들의 원 논문까지 읽어요.
 
-planned:
-  - number: 9
-    part: 2부 프로세서
-    title: 파이프라인
-  - number: 10
-    part: 2부 프로세서
-    title: 고성능 프로세서
-  - number: 11
-    part: 3부 기억장치와 입출력
-    title: 기억장치 계층과 캐시
-  - number: 12
-    part: 3부 기억장치와 입출력
-    title: 주기억장치와 가상 기억
-  - number: 13
-    part: 3부 기억장치와 입출력
-    title: 보조기억과 입출력
-  - number: 14
-    part: 4부 병렬 · 보안 · 미래
-    title: 성능과 병렬 처리
-  - number: 15
-    part: 4부 병렬 · 보안 · 미래
-    title: 하드웨어 보안과 새 아키텍처
-  - number: 16
-    part: 5부 마무리
-    title: 종합 평가
+planned: []
 
 references:
   # ── 공통 ──
