@@ -1,0 +1,369 @@
+# 해킹과 보안의 역사 — 정식 과정 원고 (과목 정보)
+# 원칙: 공격은 원리 → 약점 → 고친 것 → 탐지만. 공격 코드 · 도구 사용법 · 명령 · 단계별 절차는 넣지 않아요.
+#       수치는 원 보고서 · 논문 · 공식 발표로 확인한 것만 쓰고, 추정치가 다르면 그 차이를 가르쳐요.
+#       실제 기출 문제와 교재 문장을 옮기지 않고 모든 문항을 새로 써요.
+
+id: sec-history
+title: 해킹과 보안의 역사
+icon: "📜"
+category: security
+level: 기초
+level_range: 기초 → 대학원 심화
+color: "#B7791F"
+prerequisites: [sec-intro]
+description: >-
+  시분할 컴퓨터의 첫 비밀번호에서 시작해 전화망 해킹, 바이러스와 모리스 웜, 메일 웜과 1.25 인터넷 대란, 봇넷과 DDoS,
+  스턱스넷과 국가 배후 공격, 한국의 대형 유출 사고, 랜섬웨어, 공급망 공격까지 — 유명한 사건이 어떤 원리였고
+  그 뒤 보안 기술 · 조직 · 법이 어떻게 바뀌었는지 이야기로 배워요. 각 유닛 끝의 '심화' 레슨에서는 사건을 분석한 원 보고서와 논문을 읽어요.
+
+planned:
+  - number: 9
+    part: 3부 대규모 공격의 시대
+    title: 봇넷과 DDoS의 진화
+  - number: 10
+    part: 3부 대규모 공격의 시대
+    title: 계정과 디스크 보호의 역사
+  - number: 11
+    part: 3부 대규모 공격의 시대
+    title: 국가가 움직이다
+  - number: 12
+    part: 3부 대규모 공격의 시대
+    title: 한국의 대형 사고와 제도
+  - number: 13
+    part: 3부 대규모 공격의 시대
+    title: 랜섬웨어의 역사
+  - number: 14
+    part: 4부 신뢰 · 대응 · 내일
+    title: 신뢰의 사슬이 끊길 때
+  - number: 15
+    part: 4부 신뢰 · 대응 · 내일
+    title: 대응 체계와 공개 문화
+  - number: 16
+    part: 5부 마무리
+    title: 종합 평가
+
+references:
+  # ── 공통 ──
+  exam2027:
+    authors: 한국방송통신전파진흥원
+    year: 2026
+    title: 정보보안기사 필기 출제기준 (적용기간 2027.1.1~2029.12.31) — 5과목 100문항
+    venue: 자격검정 출제기준
+    url: https://www.itwiki.kr/w/정보보안기사/2027년_출제기준
+  # ── U01 ──
+  vanvleck:
+    authors: Tom Van Vleck
+    year: 1995
+    title: How the Air Force cracked Multics Security (CTSS 비밀번호 파일 사고 회고 포함)
+    venue: multicians.org
+    url: https://www.multicians.org/security.html
+  ware1970:
+    authors: Willis H. Ware (ed.)
+    year: 1970
+    title: "Security Controls for Computer Systems: Report of Defense Science Board Task Force on Computer Security"
+    venue: RAND Corporation, R-609
+  anderson1972:
+    authors: James P. Anderson
+    year: 1972
+    title: Computer Security Technology Planning Study
+    venue: U.S. Air Force Electronic Systems Division, ESD-TR-73-51
+  karger1974:
+    authors: [Paul A. Karger, Roger R. Schell]
+    year: 1974
+    title: "Multics Security Evaluation: Vulnerability Analysis"
+    venue: U.S. Air Force Electronic Systems Division, ESD-TR-74-193
+  saltzer1975:
+    authors: [Jerome H. Saltzer, Michael D. Schroeder]
+    year: 1975
+    title: The Protection of Information in Computer Systems
+    venue: Proceedings of the IEEE 63(9)
+  tcsec1985:
+    authors: U.S. Department of Defense
+    year: 1985
+    title: Trusted Computer System Evaluation Criteria (DoD 5200.28-STD, 「오렌지북」)
+    venue: National Computer Security Center
+  # ── U02 ──
+  weaver1954:
+    authors: [A. Weaver, N. A. Newell]
+    year: 1954
+    title: In-Band Single-Frequency Signaling
+    venue: Bell System Technical Journal 33(6)
+  breen1960:
+    authors: [C. Breen, C. A. Dahlbom]
+    year: 1960
+    title: Signaling Systems for Control of Telephone Switching
+    venue: Bell System Technical Journal 39(6)
+  levy1984:
+    authors: Steven Levy
+    year: 1984
+    title: "Hackers: Heroes of the Computer Revolution"
+    venue: Doubleday
+  cfaa1986:
+    authors: U.S. Congress
+    year: 1986
+    title: Computer Fraud and Abuse Act (18 U.S.C. § 1030)
+    venue: Public Law 99-474
+  farmer1993:
+    authors: [Dan Farmer, Wietse Venema]
+    year: 1993
+    title: Improving the Security of Your Site by Breaking Into It
+    venue: USENET 공개 문서
+  # ── U03 ──
+  cohen1987:
+    authors: Fred Cohen
+    year: 1987
+    title: "Computer Viruses: Theory and Experiments"
+    venue: Computers & Security 6(1)
+  thompson1984:
+    authors: Ken Thompson
+    year: 1984
+    title: Reflections on Trusting Trust
+    venue: Communications of the ACM 27(8)
+  kephart1991:
+    authors: [Jeffrey O. Kephart, Steve R. White]
+    year: 1991
+    title: Directed-Graph Epidemiological Models of Computer Viruses
+    venue: IEEE Symposium on Security and Privacy
+  ahnlab2025:
+    authors: 안랩
+    year: 2025
+    title: 안랩 역사 — 1988년 브레인 바이러스 치료 프로그램 「백신」과 1995년 창립
+    venue: 안랩 공식 블로그
+    url: https://blog.ahnlab.com/m/2837
+  # ── U04 ──
+  spafford1989:
+    authors: Eugene H. Spafford
+    year: 1989
+    title: "The Internet Worm Program: An Analysis"
+    venue: ACM SIGCOMM Computer Communication Review 19(1)
+  eichin1989:
+    authors: [Mark W. Eichin, Jon A. Rochlis]
+    year: 1989
+    title: "With Microscope and Tweezers: An Analysis of the Internet Virus of November 1988"
+    venue: IEEE Symposium on Security and Privacy
+  gao1989:
+    authors: U.S. General Accounting Office
+    year: 1989
+    title: "Computer Security: Virus Highlights Need for Improved Internet Management"
+    venue: GAO/IMTEC-89-57
+    url: https://www.gao.gov/assets/imtec-89-57.pdf
+  # ── U05 ──
+  anderson1980:
+    authors: James P. Anderson
+    year: 1980
+    title: Computer Security Threat Monitoring and Surveillance
+    venue: James P. Anderson Co.
+  stoll1988:
+    authors: Clifford Stoll
+    year: 1988
+    title: Stalking the Wily Hacker
+    venue: Communications of the ACM 31(5)
+  denning1987:
+    authors: Dorothy E. Denning
+    year: 1987
+    title: An Intrusion-Detection Model
+    venue: IEEE Transactions on Software Engineering SE-13(2)
+  axelsson2000:
+    authors: Stefan Axelsson
+    year: 2000
+    title: The Base-Rate Fallacy and the Difficulty of Intrusion Detection
+    venue: ACM Transactions on Information and System Security 3(3), pp. 186–205
+  # ── U06 ──
+  cowan1998:
+    authors: [Crispin Cowan, Calton Pu, Dave Maier, Heather Hinton, Jonathan Walpole, Peat Bakke, Steve Beattie, Aaron Grier, Perry Wagle, Qian Zhang]
+    year: 1998
+    title: "StackGuard: Automatic Adaptive Detection and Prevention of Buffer-Overflow Attacks"
+    venue: 7th USENIX Security Symposium
+  shacham2004:
+    authors: [Hovav Shacham, Matthew Page, Ben Pfaff, Eu-Jin Goh, Nagendra Modadugu, Dan Boneh]
+    year: 2004
+    title: On the Effectiveness of Address-Space Randomization
+    venue: ACM CCS 2004, pp. 298–307
+  szekeres2013:
+    authors: [László Szekeres, Mathias Payer, Tao Wei, Dawn Song]
+    year: 2013
+    title: "SoK: Eternal War in Memory"
+    venue: IEEE Symposium on Security and Privacy
+  msrc2019:
+    authors: Microsoft Security Response Center
+    year: 2019
+    title: A proactive approach to more secure code (해마다 CVE의 약 70%가 메모리 안전성 문제)
+    venue: MSRC Blog
+    url: https://msrc.microsoft.com/blog/2019/07/a-proactive-approach-to-more-secure-code
+  # ── U07 ──
+  moore2002:
+    authors: [David Moore, Colleen Shannon, Jeffery Brown]
+    year: 2002
+    title: "Code-Red: a case study on the spread and victims of an Internet worm"
+    venue: ACM Internet Measurement Workshop, pp. 273–284
+  staniford2002:
+    authors: [Stuart Staniford, Vern Paxson, Nicholas Weaver]
+    year: 2002
+    title: How to 0wn the Internet in Your Spare Time
+    venue: 11th USENIX Security Symposium, pp. 149–167
+  zou2002:
+    authors: [Cliff C. Zou, Weibo Gong, Don Towsley]
+    year: 2002
+    title: Code Red Worm Propagation Modeling and Analysis
+    venue: ACM CCS 2002
+  # ── U08 ──
+  moore2003:
+    authors: [David Moore, Vern Paxson, Stefan Savage, Colleen Shannon, Stuart Staniford, Nicholas Weaver]
+    year: 2003
+    title: Inside the Slammer Worm
+    venue: IEEE Security & Privacy 1(4)
+  arbaugh2000:
+    authors: [William A. Arbaugh, William L. Fithen, John McHugh]
+    year: 2000
+    title: "Windows of Vulnerability: A Case Study Analysis"
+    venue: IEEE Computer 33(12), pp. 52–59
+  rescorla2003:
+    authors: Eric Rescorla
+    year: 2003
+    title: Security Holes... Who Cares?
+    venue: 12th USENIX Security Symposium, pp. 75–90
+  kdi2003:
+    authors: 정보통신부
+    year: 2003
+    title: 인터넷침해사고대응지원센터 개소 — 1.25 인터넷 대란 이후 사전 대응 체계로 전환
+    venue: 정부 보도자료 (KDI 경제정보센터 수록)
+    url: https://eiec.kdi.re.kr/epic_txt/2003/R0312350.HWP
+  # ── U09 ──
+  moore2001:
+    authors: [David Moore, Geoffrey M. Voelker, Stefan Savage]
+    year: 2001
+    title: Inferring Internet Denial-of-Service Activity
+    venue: 10th USENIX Security Symposium
+  rossow2014:
+    authors: Christian Rossow
+    year: 2014
+    title: "Amplification Hell: Revisiting Network Protocols for DDoS Abuse"
+    venue: NDSS 2014
+  antonakakis2017:
+    authors: [Manos Antonakakis, Tim April, Michael Bailey, Matt Bernhard, Elie Bursztein, Jaime Cochran, Zakir Durumeric, J. Alex Halderman, Luca Invernizzi, Michalis Kallitsis, Deepak Kumar, Chaz Lever, Zane Ma, Joshua Mason, Damian Menscher, Chad Seaman, Nick Sullivan, Kurt Thomas, Yi Zhou]
+    year: 2017
+    title: Understanding the Mirai Botnet
+    venue: 26th USENIX Security Symposium, pp. 1093–1110
+  rfc2827:
+    authors: [Paul Ferguson, Daniel Senie]
+    year: 2000
+    title: "Network Ingress Filtering: Defeating Denial of Service Attacks which employ IP Source Address Spoofing (BCP 38)"
+    venue: IETF RFC 2827
+  # ── U10 ──
+  morris1979:
+    authors: [Robert Morris, Ken Thompson]
+    year: 1979
+    title: "Password Security: A Case History"
+    venue: Communications of the ACM 22(11), pp. 594–597
+  oechslin2003:
+    authors: Philippe Oechslin
+    year: 2003
+    title: Making a Faster Cryptanalytic Time-Memory Trade-Off
+    venue: CRYPTO 2003, LNCS 2729, pp. 617–630
+  halderman2008:
+    authors: [J. Alex Halderman, Seth D. Schoen, Nadia Heninger, William Clarkson, William Paul, Joseph A. Calandrino, Ariel J. Feldman, Jacob Appelbaum, Edward W. Felten]
+    year: 2008
+    title: "Lest We Remember: Cold Boot Attacks on Encryption Keys"
+    venue: 17th USENIX Security Symposium
+  # ── U11 ──
+  langner2011:
+    authors: Ralph Langner
+    year: 2011
+    title: "Stuxnet: Dissecting a Cyberwarfare Weapon"
+    venue: IEEE Security & Privacy 9(3)
+  hutchins2011:
+    authors: [Eric M. Hutchins, Michael J. Cloppert, Rohan M. Amin]
+    year: 2011
+    title: Intelligence-Driven Computer Network Defense Informed by Analysis of Adversary Campaigns and Intrusion Kill Chains
+    venue: 6th International Conference on Information Warfare and Security
+  mandiant2013:
+    authors: Mandiant
+    year: 2013
+    title: "APT1: Exposing One of China's Cyber Espionage Units"
+    venue: Mandiant Intelligence Center Report
+  eisac2016:
+    authors: [Robert M. Lee, Michael J. Assante, Tim Conway]
+    year: 2016
+    title: Analysis of the Cyber Attack on the Ukrainian Power Grid (Defense Use Case)
+    venue: E-ISAC · SANS ICS
+  # ── U12 ──
+  anderson2001:
+    authors: Ross Anderson
+    year: 2001
+    title: Why Information Security is Hard — An Economic Perspective
+    venue: 17th Annual Computer Security Applications Conference (ACSAC)
+  acquisti2006:
+    authors: [Alessandro Acquisti, Allan Friedman, Rahul Telang]
+    year: 2006
+    title: "Is There a Cost to Privacy Breaches? An Event Study"
+    venue: ICIS 2006 Proceedings
+  romanosky2011:
+    authors: [Sasha Romanosky, Rahul Telang, Alessandro Acquisti]
+    year: 2011
+    title: Do Data Breach Disclosure Laws Reduce Identity Theft?
+    venue: Journal of Policy Analysis and Management 30(2), pp. 256–286
+  pipc2025:
+    authors: 개인정보보호위원회
+    year: 2025
+    title: SK텔레콤 개인정보 유출사고 제재처분 의결 — 과징금 1,347억 9,100만 원 · 과태료 960만 원
+    venue: 정부 보도자료 (2025. 8. 28.)
+    url: https://www.korea.kr/briefing/pressReleaseView.do?newsId=156733808
+  # ── U13 ──
+  young1996:
+    authors: [Adam Young, Moti Yung]
+    year: 1996
+    title: "Cryptovirology: Extortion-Based Security Threats and Countermeasures"
+    venue: IEEE Symposium on Security and Privacy
+  kharraz2015:
+    authors: [Amin Kharraz, William Robertson, Davide Balzarotti, Leyla Bilge, Engin Kirda]
+    year: 2015
+    title: "Cutting the Gordian Knot: A Look Under the Hood of Ransomware Attacks"
+    venue: DIMVA 2015
+  huang2018:
+    authors: [Danny Yuxing Huang, Maxwell Matthaios Aliapoulios, Vector Guo Li, Luca Invernizzi, Kylie McRoberts, Elie Bursztein, Jonathan Levin, Kirill Levchenko, Alex C. Snoeren, Damon McCoy]
+    year: 2018
+    title: Tracking Ransomware End-to-end
+    venue: IEEE Symposium on Security and Privacy
+  # ── U14 ──
+  rfc6962:
+    authors: [Ben Laurie, Adam Langley, Emilia Kasper]
+    year: 2013
+    title: Certificate Transparency
+    venue: IETF RFC 6962
+  durumeric2014:
+    authors: [Zakir Durumeric, Frank Li, James Kasten, Johanna Amann, Jethro Beekman, Mathias Payer, Nicolas Weaver, David Adrian, Vern Paxson, Michael Bailey, J. Alex Halderman]
+    year: 2014
+    title: The Matter of Heartbleed
+    venue: ACM Internet Measurement Conference (IMC) 2014
+  ohm2020:
+    authors: [Marc Ohm, Henrik Plate, Arnold Sykosch, Michael Meier]
+    year: 2020
+    title: "Backstabber's Knife Collection: A Review of Open Source Software Supply Chain Attacks"
+    venue: DIMVA 2020
+  foxit2011:
+    authors: Fox-IT
+    year: 2011
+    title: "DigiNotar Certificate Authority breach — 「Operation Black Tulip」 (Interim Report)"
+    venue: Fox-IT 보고서 (2011. 9. 5.)
+  # ── U15 ──
+  lipner2004:
+    authors: Steve Lipner
+    year: 2004
+    title: The Trustworthy Computing Security Development Lifecycle
+    venue: 20th Annual Computer Security Applications Conference (ACSAC)
+  finifter2013:
+    authors: [Matthew Finifter, Devdatta Akhawe, David Wagner]
+    year: 2013
+    title: An Empirical Study of Vulnerability Rewards Programs
+    venue: 22nd USENIX Security Symposium, pp. 273–288
+  rescorla2005:
+    authors: Eric Rescorla
+    year: 2005
+    title: Is Finding Security Holes a Good Idea?
+    venue: IEEE Security & Privacy 3(1)
+  cve1999:
+    authors: The MITRE Corporation
+    year: 1999
+    title: CVE 목록 공개(1999년 9월, 첫 321개 항목)
+    venue: CVE Program History
+    url: https://www.cve.org/Resources/Media/Archives/OldWebsite/about/history.html
