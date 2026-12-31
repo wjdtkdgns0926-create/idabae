@@ -8,6 +8,9 @@
  *   ox      : O/X
  *   spot    : 코드·로그·설정에서 문제 있는 줄 찾기
  *   terminal: 모의 터미널 (다음에 입력할 명령 고르기)
+ *   code    : 직접 쓰고 실행하기 (브라우저 안 파이썬 · 숨은 테스트로 채점)
+ *             mode: write(직접 쓰기) · fix(고쳐서 통과) · run(실행해 보기)
+ *             project: {key, step, append} 이면 앞 단계에서 내가 쓴 코드에 이어 써요
  *
  * 모든 유형은 같은 모양의 객체를 돌려줍니다:
  *   { el, isConcept, ready(), check() → {correct, answerText, code}, lock(result), key(event) }
@@ -23,7 +26,9 @@ const Exercises = (() => {
     ox: '맞으면 O, 틀리면 X',
     spot: '문제가 있는 줄을 고르세요',
     terminal: '모의 실습 · 알맞은 명령을 고르세요',
+    code: '코드를 직접 써 보세요',
   };
+  const CODE_LABEL = { write: '직접 써 보기 · 테스트를 통과시키세요', fix: 'AI 코드 고치기 · 테스트를 통과시키세요', run: '실행해 보기 · 바꿔 가며 돌려 보세요' };
 
   function shuffle(arr) {
     const a = arr.slice();
@@ -374,6 +379,212 @@ const Exercises = (() => {
     };
   }
 
+
+  // ── 직접 쓰고 실행하기 (브라우저 안 파이썬) ─────────────
+  function code(ex, onChange) {
+    const mode = ex.mode || 'write';
+    const graded = mode !== 'run';
+    const proj = ex.project || null;
+    const tests = ex.tests || [];
+    // 시작 코드: 프로젝트면 바로 앞 단계에서 내가 통과시킨 코드에 이어 쓰기
+    let carried = false;
+    function starterCode() {
+      if (proj) {
+        const saved = Store.projectCode(proj.key);
+        if (saved && saved.step === proj.step - 1 && saved.code) {
+          carried = true;
+          return saved.code.replace(/\s+$/, '') + (proj.append ? '\n\n' + proj.append.replace(/\s+$/, '') : '') + '\n';
+        }
+      }
+      return ex.starter || '';
+    }
+    const initial = starterCode();
+    const draft = Store.draft(ex.id);
+    const kindLabel = proj ? `프로젝트 · ${esc(proj.title || '')} ${proj.step}단계` : CODE_LABEL[mode];
+    const visibleTests = tests.filter((t) => !t.hidden);
+    const hiddenCount = tests.length - visibleTests.length;
+    const el = make(`ex-code is-${mode}`, `
+      <div class="ex-kind">${kindLabel}</div>
+      <h2 class="ex-prompt">${Fmt.md(ex.prompt)}</h2>
+      ${proj && carried ? `<div class="code-note">${Icon('check-circle', 14)} 앞 단계에서 내가 쓴 코드에 이어서 써요</div>` : ''}
+      ${graded && tests.length ? `<div class="code-checks"><div class="cc-title">통과해야 할 테스트</div>
+        <ul>${visibleTests.map((t, i) => `<li data-ti="${tests.indexOf(t)}"><span class="cc-mark"></span>${esc(t.label)}</li>`).join('')}
+        ${hiddenCount ? `<li class="cc-hidden" data-hidden="1"><span class="cc-mark"></span>숨은 테스트 ${hiddenCount}개</li>` : ''}</ul></div>` : ''}
+      <div class="editor">
+        <div class="ed-bar"><span class="ed-file">main.py</span><span class="py-status"></span></div>
+        <div class="ed-wrap"><pre class="ed-lines" aria-hidden="true"></pre>
+          <textarea class="ed-text" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="코드 편집기"></textarea></div>
+        <div class="ed-keys">${['⇥', ':', '(', ')', '[', ']', '"', "'", '=', '_', '#'].map((k) => `<button class="ed-key" data-k="${esc(k)}" tabindex="-1">${esc(k)}</button>`).join('')}</div>
+      </div>
+      ${ex.stdin ? `<div class="code-stdin">${Icon('info', 14)} 실행하면 input()에 차례로 들어가는 값: <code>${esc(ex.stdin.split('\n').join(' · '))}</code></div>` : ''}
+      <div class="code-actions">
+        <button class="btn btn-ghost js-run">${Icon('play', 16)} 실행</button>
+        ${graded ? `<button class="btn btn-primary js-grade">${Icon('check', 16)} 채점</button>` : ''}
+        <button class="btn btn-ghost js-reset" title="처음 코드로">${Icon('refresh', 16)}</button>
+        ${(ex.hints || []).length ? `<button class="btn btn-ghost js-hint">${Icon('bulb', 16)} 힌트</button>` : ''}
+      </div>
+      <div class="code-hints"></div>
+      <div class="console" hidden><div class="con-title">실행 결과</div><pre class="con-out"></pre><div class="con-err"></div></div>
+      <div class="code-solution" hidden></div>`);
+
+    const $ta = el.querySelector('.ed-text'), $ln = el.querySelector('.ed-lines');
+    const $con = el.querySelector('.console'), $out = el.querySelector('.con-out'), $err = el.querySelector('.con-err');
+    const $status = el.querySelector('.py-status'), $hints = el.querySelector('.code-hints'), $sol = el.querySelector('.code-solution');
+    const btnRun = el.querySelector('.js-run'), btnGrade = el.querySelector('.js-grade');
+    $ta.value = draft != null ? draft : initial;
+    let ran = false, gradedOnce = false, lastPass = false, busy = false, locked = false, fails = 0, hintShown = 0;
+
+    function lines() {
+      const n = $ta.value.split('\n').length;
+      $ln.textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n');
+    }
+    function markErrLine(line) {
+      const n = $ta.value.split('\n').length;
+      $ln.innerHTML = Array.from({ length: n }, (_, i) => (i + 1 === line ? `<b class="err-line">${i + 1}</b>` : String(i + 1))).join('\n');
+    }
+    lines();
+    $ta.addEventListener('input', () => { lines(); Store.draft(ex.id, $ta.value); if (graded) { lastPass = false; } });
+    $ta.addEventListener('scroll', () => { $ln.scrollTop = $ta.scrollTop; });
+
+    // 편집 도우미: Tab=빈칸 4개, Shift+Tab=내어쓰기, Enter=들여쓰기 유지(콜론 뒤면 4칸 더), Ctrl+Enter=실행
+    function insert(text) {
+      const a = $ta.selectionStart, b = $ta.selectionEnd;
+      $ta.setRangeText(text, a, b, 'end');
+      $ta.dispatchEvent(new Event('input'));
+      $ta.focus();
+    }
+    $ta.addEventListener('keydown', (e) => {
+      if (locked) return;
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); e.stopPropagation(); doRun(false); return; }
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const a = $ta.selectionStart, v = $ta.value, ls = v.lastIndexOf('\n', a - 1) + 1;
+        if (e.shiftKey) {
+          const m = v.slice(ls).match(/^ {1,4}/);
+          if (m) { $ta.setRangeText('', ls, ls + m[0].length, 'end'); $ta.dispatchEvent(new Event('input')); }
+        } else insert('    ');
+        return;
+      }
+      if (e.key === 'Enter' && !e.shiftKey && !e.altKey) {
+        e.preventDefault();
+        const a = $ta.selectionStart, v = $ta.value, ls = v.lastIndexOf('\n', a - 1) + 1;
+        const cur = v.slice(ls, a), ind = cur.match(/^ */)[0];
+        insert('\n' + ind + (/:\s*(#.*)?$/.test(cur) ? '    ' : ''));
+      }
+    });
+    el.querySelectorAll('.ed-key').forEach((b) => b.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      if (locked) return;
+      insert(b.dataset.k === '⇥' ? '    ' : b.dataset.k);
+    }));
+
+    // 실행기 상태 표시
+    const showStatus = (st) => {
+      $status.textContent = { idle: '', loading: '파이썬 준비 중…', ready: '파이썬 준비됨', error: '파이썬을 불러오지 못했어요' }[st] || '';
+      $status.className = `py-status is-${st}`;
+    };
+    showStatus(PyRun.status());
+    const off = PyRun.onStatus(showStatus);
+    PyRun.warmup();
+
+    function render(r, grading) {
+      $con.hidden = false;
+      $out.textContent = r.stdout || (r.error ? '' : '(출력 없음)');
+      $err.innerHTML = '';
+      markErrLine(r.error && r.error.line);
+      if (r.error) {
+        $err.innerHTML = `<div class="err-head">${Icon('alert', 16)}<b>${esc(r.error.type)}</b>${r.error.line ? ` · ${r.error.line}번 줄` : ''}</div>
+          ${r.error.message ? `<div class="err-msg">${esc(r.error.message)}</div>` : ''}
+          ${r.error.hint ? `<div class="err-hint">${esc(r.error.hint)}</div>` : ''}`;
+      }
+      if (grading) {
+        const items = el.querySelectorAll('.code-checks li[data-ti]');
+        items.forEach((li) => {
+          const t = r.tests[+li.dataset.ti];
+          li.classList.toggle('ok', !!(t && t.ok));
+          li.classList.toggle('bad', !!(t && !t.ok));
+          const old = li.querySelector('.cc-detail'); if (old) old.remove();
+          if (t && !t.ok && t.detail) li.insertAdjacentHTML('beforeend', `<div class="cc-detail">${esc(t.detail)}</div>`);
+        });
+        const hid = el.querySelector('.code-checks li[data-hidden]');
+        if (hid) {
+          const hs = tests.map((t, i) => (t.hidden ? r.tests[i] : null)).filter(Boolean);
+          const allOk = hs.length && hs.every((t) => t.ok);
+          hid.classList.toggle('ok', !!allOk); hid.classList.toggle('bad', !allOk);
+        }
+      }
+    }
+
+    async function doRun(grading) {
+      if (busy || locked) return;
+      busy = true;
+      btnRun.disabled = true; if (btnGrade) btnGrade.disabled = true;
+      const label = grading ? btnGrade : btnRun;
+      const old = label.innerHTML;
+      label.innerHTML = `<span class="spin"></span> ${PyRun.status() === 'ready' ? (grading ? '채점 중' : '실행 중') : '파이썬 준비 중'}`;
+      let r;
+      try {
+        r = await PyRun.run({ code: $ta.value, stdin: ex.stdin || '', tests, grade: grading });
+      } catch (e) {
+        r = { stdout: '', tests: [], passed: false, error: { type: '실행기 오류', message: String(e.message || e), line: null, hint: '인터넷 연결이나 브라우저를 확인하고 다시 시도해 보세요.' } };
+      }
+      busy = false;
+      label.innerHTML = old;
+      btnRun.disabled = false; if (btnGrade) btnGrade.disabled = false;
+      render(r, grading);
+      ran = true;
+      if (grading) {
+        gradedOnce = true;
+        lastPass = !!r.passed;
+        if (lastPass) Sound.play('correct');
+        else {
+          fails++;
+          if (fails >= 2 && ex.solution && $sol.hidden) {
+            $sol.hidden = false;
+            $sol.innerHTML = `<button class="btn btn-ghost js-sol">${Icon('eye', 16)} 정답 코드 보기</button>`;
+            $sol.querySelector('.js-sol').addEventListener('click', () => {
+              $sol.innerHTML = `<div class="con-title">정답 코드 예시</div>${Fmt.block(ex.solution)}<div class="sol-note">그대로 옮겨 쓰기보다, 내 코드와 어디가 다른지 비교해 보세요.</div>`;
+            });
+          }
+        }
+      }
+      onChange();
+    }
+    btnRun.addEventListener('click', () => doRun(false));
+    if (btnGrade) btnGrade.addEventListener('click', () => doRun(true));
+    el.querySelector('.js-reset').addEventListener('click', () => {
+      if (locked) return;
+      $ta.value = initial; Store.draft(ex.id, null); lines(); lastPass = false; onChange();
+    });
+    const btnHint = el.querySelector('.js-hint');
+    if (btnHint) btnHint.addEventListener('click', () => {
+      if (hintShown >= ex.hints.length) return;
+      $hints.insertAdjacentHTML('beforeend', `<div class="hint">${Icon('bulb', 14)}<div>${Fmt.md(ex.hints[hintShown])}</div></div>`);
+      hintShown++;
+      if (hintShown >= ex.hints.length) btnHint.disabled = true;
+    });
+
+    return {
+      el,
+      ready: () => !busy && (graded ? gradedOnce : ran),
+      check() {
+        const correct = graded ? lastPass : true;
+        if (correct) {
+          Store.draft(ex.id, null);
+          if (proj) Store.saveProject(proj.key, proj.step, $ta.value);
+        }
+        return { correct, answerText: ex.solution || '', code: true };
+      },
+      lock() {
+        locked = true;
+        $ta.readOnly = true;
+        el.querySelectorAll('.code-actions button, .ed-key').forEach((b) => { b.disabled = true; });
+        off();
+      },
+      key: () => false,
+    };
+  }
+
   function create(ex, onChange) {
     switch (ex.type) {
       case 'concept': return concept(ex);
@@ -384,6 +595,7 @@ const Exercises = (() => {
       case 'ox': return ox(ex, onChange);
       case 'spot': return spot(ex, onChange);
       case 'terminal': return terminal(ex, onChange);
+      case 'code': return code(ex, onChange);
       default: throw new Error(`알 수 없는 문제 유형: ${ex.type}`);
     }
   }

@@ -21,6 +21,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         ".js": "text/javascript; charset=utf-8",
         ".css": "text/css; charset=utf-8",
         ".json": "application/json; charset=utf-8",
+        ".mjs": "text/javascript; charset=utf-8",      # 파이썬 실행기(Pyodide) 모듈
+        ".wasm": "application/wasm",
+        ".zip": "application/zip",
+        ".py": "text/plain; charset=utf-8",
     }
 
     def end_headers(self):

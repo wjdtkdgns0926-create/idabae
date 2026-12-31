@@ -51,3 +51,11 @@ const RULES = {
   practiceSize: 8,         // 랜덤 연습 문제 수
   reviewSize: 10,          // 오답 복습 한 번에 푸는 문제 수
 };
+
+// 브라우저 안 파이썬 실행기 (Pyodide)
+const PY_CONFIG = {
+  // Pyodide 파일 위치 (index.html 기준). 앱과 함께 올려 두어 인터넷 CDN 없이도 동작해요.
+  //  Pyodide 공식 CDN 주소로 바꿀 수도 있어요 (파일 버전과 같은 버전의 주소여야 해요)
+  indexURL: 'vendor/pyodide/',
+  timeoutMs: 6000,         // 한 번 실행의 시간 제한 (넘으면 무한 반복으로 보고 멈춤)
+};

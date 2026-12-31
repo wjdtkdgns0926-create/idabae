@@ -19,6 +19,8 @@ const Store = (() => {
       mistakes: [],            // [{ courseId, unitId, lessonId, exId, at }]
       lastCourse: null,
       settings: { sound: true, voice: true, unlockAll: false },
+      projects: {},            // { 프로젝트키: { step, code, at } } — 이어지는 실습 프로젝트의 내 코드
+      drafts: {},              // { 문제id: 쓰던 코드 } — 코드 문제를 쓰다 나가도 남게
     };
   }
 
@@ -192,6 +194,23 @@ const Store = (() => {
     return value;
   }
 
+  // ── 코드 실습 ──
+  function projectCode(key) { return (s.projects || {})[key] || null; }
+  function saveProject(key, step, code) {
+    s.projects = s.projects || {};
+    s.projects[key] = { step, code, at: Date.now() };
+    save();
+  }
+  function draft(id, code) {
+    s.drafts = s.drafts || {};
+    if (code === undefined) return s.drafts[id] || null;
+    if (code === null) delete s.drafts[id]; else s.drafts[id] = code;
+    const keys = Object.keys(s.drafts);
+    if (keys.length > 60) delete s.drafts[keys[0]];     // 너무 쌓이지 않게
+    save();
+    return code;
+  }
+
   function reset() {
     const keep = { sound: s.settings.sound, unlockAll: false };
     s = defaults();
@@ -206,6 +225,7 @@ const Store = (() => {
     completeLesson, isCompleted, completedIds, completedCount, allCompleted,
     addMistake, removeMistake, mistakes, pruneCourse,
     setting, reset, today,
+    projectCode, saveProject, draft,
     get xp() { return s.xp; },
     get lastCourse() { return s.lastCourse; },
   };

@@ -18,6 +18,10 @@
   lesson.exam       [출제기준 항목, ...]
   mcq.whyWrong      {"보기 번호": "그 보기를 골랐을 때 설명"}
   output            실행 결과 맞히기 (mcq와 같은 필드 + code 필수)
+  code              직접 쓰고 실행하기 (브라우저 안 파이썬)
+                    mode: write | fix | run · q · starter · solution · stdin · hints · explain
+                    tests: [{label, assert}] 또는 [{label, stdin, stdout}] (hidden: true면 숨은 테스트)
+                    project: {key, title, step, append} — 앞 단계에서 통과한 내 코드에 이어 씀
   course.planned    [{number, title, goal}]  아직 제작 중인 유닛 (경로에 회색으로 표시)
 """
 import hashlib, json, os, re, sqlite3
@@ -180,6 +184,31 @@ def convert_item(raw, where, ck):
              "result": _code(f.get("result", "")), "explain": explain}
         if f.get("shell"):
             d["shell"] = f["shell"]
+        return d
+    if kind == "code":
+        mode = f.get("mode", "write")
+        ck.need(mode in ("write", "fix", "run"), where, "code의 mode는 write · fix · run 중 하나")
+        ck.need(q, where, "코드 문제에 질문(q)이 없어요")
+        tests = f.get("tests") or []
+        if mode != "run":
+            ck.need(tests, where, "write · fix 문제에는 tests가 필요해요")
+            ck.need(f.get("solution"), where, "write · fix 문제에는 solution(정답 코드)이 필요해요")
+        for t in tests:
+            ck.need(isinstance(t, dict) and t.get("label") and ("assert" in t or "stdout" in t),
+                    where, "테스트는 {label, assert} 또는 {label, stdin, stdout} 모양이어야 해요")
+        d = {"type": "code", "mode": mode, "prompt": q, "starter": _code(f.get("starter", "")) + ("\n" if f.get("starter") else ""),
+             "tests": [{k: (str(v) if k in ("stdin", "stdout", "assert", "show") else v) for k, v in t.items()} for t in tests],
+             "explain": explain}
+        for k in ("solution", "stdin"):
+            if f.get(k) is not None:
+                d[k] = _code(str(f[k]))
+        if f.get("hints"):
+            d["hints"] = [_text(h) for h in f["hints"]]
+        pj = f.get("project")
+        if pj:
+            ck.need(pj.get("key") and isinstance(pj.get("step"), int), where, "project에는 key와 step(정수)이 필요해요")
+            d["project"] = {"key": pj["key"], "title": pj.get("title", ""), "step": pj["step"],
+                            "append": _code(pj.get("append", ""))}
         return d
     ck.need(False, where, f"모르는 문제 종류 '{kind}'")
     return None

@@ -1,0 +1,772 @@
+# 실습 시험판 유닛 — /home/claude/scratch/gen_u17.py 로 만든 원고를 손질함
+# 프로젝트 단계의 시작 코드는 「앞 단계 정답 + append」와 같아야 해요 (check_code.py가 확인)
+unit: 17
+title: '실습 시험판: 직접 쓰고 실행하기'
+goal: 앱 안의 파이썬으로 코드를 직접 쓰고 실행하며, 테스트를 읽고 통과시키는 방식으로 함수를 완성하고, AI가 쓴 틀린 코드를 고치며, 단계별로 이어지는 작은 프로젝트(학원 출석 도구)를 끝까지 만들 수 있다.
+summary: 이제 읽고 고르기만 하지 않아요. 앱 안에서 진짜 파이썬이 돌아가요. 직접 쓰고, 실행하고, 오류를 보고, 테스트를 통과시키는 손맛을 느껴 보세요.
+color: '#14D4F4'
+exam:
+- 프로그래밍 · 실습
+lessons:
+- id: l1
+  title: 앱 안에서 파이썬 실행하기
+  objectives:
+  - 실행 · 채점 · 힌트 버튼의 쓰임을 안다
+  - 코드를 바꿔 실행 결과를 확인한다
+  - 테스트를 읽고 함수를 완성한다
+  exam:
+  - 프로그래밍 · 실습
+  refs:
+  - pytut
+  - lister2004
+  items:
+  - concept:
+      title: 이제 직접 돌려 봐요
+      body: |
+        이 레슨부터는 앱 안에서 **진짜 파이썬**(브라우저용 Python 3.14)이 돌아가요.
+        - **실행**: 지금 코드를 돌려 출력과 오류를 보여 줘요 — 몇 번을 눌러도 하트가 줄지 않아요
+        - **채점**: 위에 적힌 테스트를 돌려 통과한 것에 체크해요. 숨은 테스트도 있어요
+        - **확인**: 채점을 한 번 이상 한 뒤 눌러요. 테스트를 모두 통과했으면 정답이에요
+        - **힌트**는 하나씩 열리고, 두 번 넘게 틀리면 **정답 코드 보기**가 나와요
+        - 처음 한 번은 파이썬을 내려받느라 몇 초 걸려요. PC에서는 Tab · Enter 들여쓰기, Ctrl+Enter 실행이 돼요
+  - code:
+      mode: run
+      q: 코드를 실행해 보세요. 그다음 이름과 인원 수를 바꿔 다시 실행해 보세요.
+      starter: |
+        name = "서연"
+        count = 18
+        print(name, "님, 오늘 출석은", count, "명이에요")
+        print("출석률:", round(count / 20 * 100, 1), "%")
+      explain: 실행 → 바꾸기 → 다시 실행. 이 짧은 되풀이가 프로그래밍을 배우는 가장 빠른 길이에요.
+  - code:
+      mode: write
+      q: '`total_fee(monthly, months)`를 완성하세요. 월 수강료와 개월 수를 받아 총액을 **돌려줘요**(print가 아니라 return).'
+      starter: |
+        def total_fee(monthly, months):
+            # 총액을 돌려주세요
+            pass
+      solution: |
+        def total_fee(monthly, months):
+            return monthly * months
+      tests:
+      - label: total_fee(150000, 3) == 450000
+        assert: total_fee(150000, 3) == 450000
+        show: total_fee(150000, 3)
+      - label: total_fee(120000, 0) == 0
+        assert: total_fee(120000, 0) == 0
+        show: total_fee(120000, 0)
+      - label: 값을 돌려준다(None이 아니다)
+        assert: total_fee(1, 1) is not None
+        hidden: true
+      hints:
+      - 곱하기는 `*`예요.
+      - U04에서 배운 대로 `return 계산식`으로 돌려줘요.
+      explain: return으로 돌려줘야 테스트가 그 값을 확인할 수 있어요.
+  - code:
+      mode: write
+      q: 이름을 입력받아 「이름님 반가워요」를 출력하는 프로그램을 쓰세요. 실행 버튼을 누르면 input()에 「가온」이 들어가요.
+      starter: |
+        # input()으로 이름을 받아 출력해 보세요
+      solution: |
+        name = input()
+        print(name + "님 반가워요")
+      stdin: 가온
+      tests:
+      - label: 입력 「가온」 → 「가온님 반가워요」
+        stdin: 가온
+        stdout: 가온님 반가워요
+      - label: 입력 「나래」 → 「나래님 반가워요」
+        stdin: 나래
+        stdout: 나래님 반가워요
+      - label: 다른 이름도 된다
+        stdin: 다솜
+        stdout: 다솜님 반가워요
+        hidden: true
+      hints:
+      - '`name = input()`으로 받아요.'
+      - '빈칸 없이 붙이려면 `+`로 이어요: `name + "님 반가워요"`'
+      explain: 출력을 비교하는 테스트는 입력을 바꿔 가며 프로그램을 여러 번 실행해요.
+- id: l2
+  title: AI 코드 고쳐서 통과시키기
+  objectives:
+  - 실패한 테스트에서 원인을 찾는다
+  - 오류 메시지와 줄 번호로 고칠 곳을 찾는다
+  - 명세를 지키도록 코드를 고친다
+  exam:
+  - 프로그래밍 · 실습
+  refs:
+  - mccauley2008
+  - kazemitabaar2023
+  items:
+  - concept:
+      title: 고치기의 순서
+      body: |
+        AI가 쓴 코드가 테스트를 통과하지 못할 때는 이 순서로 해요.
+        - **채점부터**: 어떤 테스트가 실패했는지, 기대값과 실제 값이 무엇인지 봐요
+        - **오류가 나면** 줄 번호와 오류 이름을 봐요(U08) — 아래 힌트도 함께 나와요
+        - **한 군데만** 고치고 다시 채점해요 — 여러 곳을 한꺼번에 바꾸면 무엇이 고친 건지 몰라요
+        - 다 통과하면 **테스트를 바꾸지 않았는지** 다시 봐요(U06)
+  - code:
+      mode: fix
+      q: AI에게 「총점이 **80 이상**이면 "합격"을 돌려줘」라고 부탁해 받은 코드예요. 테스트를 통과하도록 고치세요.
+      starter: |
+        def judge(score):
+            if score > 80:
+                return "합격"
+            return "불합격"
+      solution: |
+        def judge(score):
+            if score >= 80:
+                return "합격"
+            return "불합격"
+      tests:
+      - label: judge(80) == "합격"
+        assert: judge(80) == "합격"
+        show: judge(80)
+      - label: judge(79) == "불합격"
+        assert: judge(79) == "불합격"
+        show: judge(79)
+      - label: judge(95) == "합격"
+        assert: judge(95) == "합격"
+        hidden: true
+      hints:
+      - 경계값 80에서 무엇이 나오는지 보세요.
+      - 「이상」은 `>=`예요.
+      explain: U05 · U06에서 본 경계 오류를 직접 고쳤어요.
+  - code:
+      mode: fix
+      q: 「점수 목록의 평균. **빈 목록이면 0**」 명세로 AI가 쓴 코드예요. 실행해서 오류를 보고 고치세요.
+      starter: |
+        def mean(scores):
+            return sum(scores) / len(scores)
+
+        print(mean([70, 80, 90]))
+        print(mean([]))
+      solution: |
+        def mean(scores):
+            if len(scores) == 0:
+                return 0
+            return sum(scores) / len(scores)
+
+        print(mean([70, 80, 90]))
+        print(mean([]))
+      tests:
+      - label: mean([70, 80, 90]) == 80
+        assert: mean([70, 80, 90]) == 80
+        show: mean([70, 80, 90])
+      - label: 빈 목록이면 0
+        assert: mean([]) == 0
+        show: mean([])
+      - label: 하나뿐이면 그 값
+        assert: mean([55]) == 55
+        hidden: true
+      hints:
+      - 실행하면 몇 번 줄에서 어떤 오류가 나나요?
+      - 나누기 전에 `if len(scores) == 0:` 경계를 먼저 처리해요.
+      explain: ZeroDivisionError의 원인을 줄 번호로 찾아, 명세의 경계를 지키게 고쳤어요.
+  - code:
+      mode: fix
+      q: '「결석 일수를 입력받아 남은 출석 가능 일수(20 − 결석)를 출력」하는 AI 코드예요. 실행하면 오류가 나요. 고치세요. (입력: 3)'
+      starter: |
+        absent = input()
+        left = 20 - absent
+        print("남은 일수", left)
+      solution: |
+        absent = int(input())
+        left = 20 - absent
+        print("남은 일수", left)
+      stdin: '3'
+      tests:
+      - label: 입력 3 → 「남은 일수 17」
+        stdin: '3'
+        stdout: 남은 일수 17
+      - label: 입력 0 → 「남은 일수 20」
+        stdin: '0'
+        stdout: 남은 일수 20
+      - label: 입력 12 → 「남은 일수 8」
+        stdin: '12'
+        stdout: 남은 일수 8
+        hidden: true
+      hints:
+      - input()은 항상 문자열을 돌려줘요(U02).
+      - '`int(input())`으로 받자마자 정수로 바꿔요.'
+      explain: TypeError의 원인은 형 변환 누락이었어요.
+  - code:
+      mode: write
+      q: '명세를 보고 처음부터 쓰세요. `grade(score)`: 90 이상 "A", 80 이상 "B", 70 이상 "C", 나머지 "F".'
+      starter: |
+        def grade(score):
+            pass
+      solution: |
+        def grade(score):
+            if score >= 90:
+                return "A"
+            elif score >= 80:
+                return "B"
+            elif score >= 70:
+                return "C"
+            return "F"
+      tests:
+      - label: grade(95) == "A"
+        assert: grade(95) == "A"
+        show: grade(95)
+      - label: '경계: grade(90) == "A", grade(89) == "B"'
+        assert: grade(90) == "A" and grade(89) == "B"
+        show: (grade(90), grade(89))
+      - label: grade(70) == "C", grade(69) == "F"
+        assert: grade(70) == "C" and grade(69) == "F"
+        show: (grade(70), grade(69))
+      - label: grade(80) == "B"
+        assert: grade(80) == "B"
+        hidden: true
+      hints:
+      - 큰 기준부터 차례로 if · elif로 써요(U03).
+      - 마지막 「나머지」는 if 밖에서 return "F"
+      explain: 경계값 테스트가 「큰 기준부터」라는 순서를 지키게 해 줘요.
+- id: l3
+  title: 프로젝트 ① 출석 도구 1~3단계
+  objectives:
+  - 큰 일을 작은 함수로 나눠 만든다
+  - 앞 단계 함수를 다음 단계에서 다시 쓴다
+  - 단계마다 테스트로 확인한다
+  exam:
+  - 프로그래밍 · 실습
+  refs:
+  - parnas1972
+  - fucci2017
+  items:
+  - concept:
+      title: '만들 것: 학원 출석 도구'
+      body: |
+        「이름,상태」 줄로 된 출석 기록을 읽어 **학생별 출석률과 미달자 보고서**를 만드는 도구를 6단계로 만들어요.
+        - 1 한 줄 읽기 `parse` → 2 학생별로 세기 `tally` → 3 출석률 `rate`
+        - 4 미달자 찾기 `below` → 5 보고서 `report` → 6 실행해 보기
+        - **내가 통과시킨 코드가 다음 단계의 시작 코드**가 돼요. 단계마다 테스트가 있어 합쳐도 믿을 수 있어요
+        - 작게 나누고 하나씩 확인하는 것 — U04 · U06에서 배운 생각 그대로예요
+  - code:
+      mode: write
+      q: '**1단계 · 한 줄 읽기**
+
+
+        출석 기록은 「이름,상태」 모양의 글자 한 줄이에요. `parse(line)`을 완성해 이름과 상태를 튜플로 돌려주세요. 앞뒤 빈칸은 지워요.'
+      starter: |
+        def parse(line):
+            """「이름,상태」 한 줄을 받아 (이름, 상태) 튜플로 돌려준다.
+            앞뒤 빈칸은 지운다. 예: " 가온 , 출석 " -> ("가온", "출석")
+            """
+            # 여기에 코드를 써 보세요
+            pass
+      solution: |
+        def parse(line):
+            """「이름,상태」 한 줄을 받아 (이름, 상태) 튜플로 돌려준다.
+            앞뒤 빈칸은 지운다. 예: " 가온 , 출석 " -> ("가온", "출석")
+            """
+            name, status = line.split(",")
+            return name.strip(), status.strip()
+      tests:
+      - label: parse("가온,출석") == ("가온", "출석")
+        assert: parse("가온,출석") == ("가온", "출석")
+        show: parse("가온,출석")
+      - label: '앞뒤 빈칸을 지운다: parse(" 나래 , 결석 ") == ("나래", "결석")'
+        assert: parse(" 나래 , 결석 ") == ("나래", "결석")
+        show: parse(" 나래 , 결석 ")
+      - label: 결과가 튜플이다
+        assert: isinstance(parse("다솜,지각"), tuple)
+        hidden: true
+      hints:
+      - '`line.split(",")`은 쉼표에서 잘라 리스트로 돌려줘요.'
+      - '`name, status = line.split(",")`처럼 두 이름에 나눠 받을 수 있어요.'
+      - 앞뒤 빈칸은 `.strip()`으로 지워요. 돌려줄 때는 `return name.strip(), status.strip()`
+      explain: split으로 나누고 strip으로 다듬었어요. 쉼표로 이어 쓴 두 값을 return하면 튜플이 돼요.
+      project:
+        key: python-attendance
+        title: 출석 도구
+        step: 1
+        append: ''
+  - code:
+      mode: write
+      q: '**2단계 · 학생별로 세기**
+
+
+        앞에서 만든 `parse`는 그대로 두고, 아래에 `tally(lines)`를 완성하세요. 「출석」과 「지각」은 출석한 날, 「결석」은 전체 날에만 더해요.'
+      starter: |
+        def parse(line):
+            """「이름,상태」 한 줄을 받아 (이름, 상태) 튜플로 돌려준다.
+            앞뒤 빈칸은 지운다. 예: " 가온 , 출석 " -> ("가온", "출석")
+            """
+            name, status = line.split(",")
+            return name.strip(), status.strip()
+
+        def tally(lines):
+            """출석 기록 줄 목록을 받아 {이름: [출석한 날, 전체 날]} 딕셔너리를 돌려준다.
+            「출석」과 「지각」은 출석한 날로 센다. 「결석」은 전체 날에만 더한다.
+            """
+            # parse를 써서 한 줄씩 처리해 보세요
+            pass
+      solution: |
+        def parse(line):
+            """「이름,상태」 한 줄을 받아 (이름, 상태) 튜플로 돌려준다.
+            앞뒤 빈칸은 지운다. 예: " 가온 , 출석 " -> ("가온", "출석")
+            """
+            name, status = line.split(",")
+            return name.strip(), status.strip()
+
+
+        def tally(lines):
+            """출석 기록 줄 목록을 받아 {이름: [출석한 날, 전체 날]} 딕셔너리를 돌려준다.
+            「출석」과 「지각」은 출석한 날로 센다. 「결석」은 전체 날에만 더한다.
+            """
+            result = {}
+            for line in lines:
+                name, status = parse(line)
+                if name not in result:
+                    result[name] = [0, 0]
+                result[name][1] += 1
+                if status in ("출석", "지각"):
+                    result[name][0] += 1
+            return result
+      tests:
+      - label: tally(["가온,출석", "나래,결석", "가온,지각", "나래,출석", "다솜,결석"])["가온"] == [2, 2]
+        assert: tally(["가온,출석", "나래,결석", "가온,지각", "나래,출석", "다솜,결석"])["가온"] == [2, 2]
+        show: tally(["가온,출석", "나래,결석", "가온,지각", "나래,출석", "다솜,결석"])
+      - label: 나래는 [1, 2], 다솜은 [0, 1]
+        assert: tally(["가온,출석", "나래,결석", "가온,지각", "나래,출석", "다솜,결석"])["나래"] == [1, 2] and tally(["가온,출석", "나래,결석", "가온,지각", "나래,출석", "다솜,결석"])["다솜"] == [0, 1]
+        show: tally(["가온,출석", "나래,결석", "가온,지각", "나래,출석", "다솜,결석"])
+      - label: 빈 목록이면 빈 딕셔너리
+        assert: tally([]) == {}
+        show: tally([])
+      - label: parse도 그대로 동작한다
+        assert: parse(" 가온 , 출석 ") == ("가온", "출석")
+        hidden: true
+      hints:
+      - U10에서 배운 「딕셔너리로 세기」 패턴이에요. 처음 나온 이름이면 `[0, 0]`으로 시작해요.
+      - 한 줄마다 `result[name][1] += 1`로 전체 날을 늘리고, 출석 · 지각이면 `result[name][0] += 1`
+      - '`if status in ("출석", "지각"):`처럼 in으로 여러 값을 한 번에 확인할 수 있어요.'
+      explain: 이름마다 [출석한 날, 전체 날]을 쌓았어요. 앞 단계의 parse를 다시 쓴 것이 함수로 나눈 보람이에요.
+      project:
+        key: python-attendance
+        title: 출석 도구
+        step: 2
+        append: |
+          def tally(lines):
+              """출석 기록 줄 목록을 받아 {이름: [출석한 날, 전체 날]} 딕셔너리를 돌려준다.
+              「출석」과 「지각」은 출석한 날로 센다. 「결석」은 전체 날에만 더한다.
+              """
+              # parse를 써서 한 줄씩 처리해 보세요
+              pass
+  - code:
+      mode: write
+      q: '**3단계 · 출석률**
+
+
+        `rate(present, total)`을 완성하세요. 소수 첫째 자리까지 반올림한 퍼센트이고, total이 0이면 0.0이에요.'
+      starter: |
+        def parse(line):
+            """「이름,상태」 한 줄을 받아 (이름, 상태) 튜플로 돌려준다.
+            앞뒤 빈칸은 지운다. 예: " 가온 , 출석 " -> ("가온", "출석")
+            """
+            name, status = line.split(",")
+            return name.strip(), status.strip()
+
+
+        def tally(lines):
+            """출석 기록 줄 목록을 받아 {이름: [출석한 날, 전체 날]} 딕셔너리를 돌려준다.
+            「출석」과 「지각」은 출석한 날로 센다. 「결석」은 전체 날에만 더한다.
+            """
+            result = {}
+            for line in lines:
+                name, status = parse(line)
+                if name not in result:
+                    result[name] = [0, 0]
+                result[name][1] += 1
+                if status in ("출석", "지각"):
+                    result[name][0] += 1
+            return result
+
+        def rate(present, total):
+            """출석률(퍼센트)을 소수 첫째 자리까지 반올림해 돌려준다. total이 0이면 0.0"""
+            pass
+      solution: |
+        def parse(line):
+            """「이름,상태」 한 줄을 받아 (이름, 상태) 튜플로 돌려준다.
+            앞뒤 빈칸은 지운다. 예: " 가온 , 출석 " -> ("가온", "출석")
+            """
+            name, status = line.split(",")
+            return name.strip(), status.strip()
+
+
+        def tally(lines):
+            """출석 기록 줄 목록을 받아 {이름: [출석한 날, 전체 날]} 딕셔너리를 돌려준다.
+            「출석」과 「지각」은 출석한 날로 센다. 「결석」은 전체 날에만 더한다.
+            """
+            result = {}
+            for line in lines:
+                name, status = parse(line)
+                if name not in result:
+                    result[name] = [0, 0]
+                result[name][1] += 1
+                if status in ("출석", "지각"):
+                    result[name][0] += 1
+            return result
+
+        def rate(present, total):
+            """출석률(퍼센트)을 소수 첫째 자리까지 반올림해 돌려준다. total이 0이면 0.0"""
+            if total == 0:
+                return 0.0
+            return round(present / total * 100, 1)
+      tests:
+      - label: rate(18, 20) == 90.0
+        assert: rate(18, 20) == 90.0
+        show: rate(18, 20)
+      - label: rate(2, 3) == 66.7
+        assert: rate(2, 3) == 66.7
+        show: rate(2, 3)
+      - label: 전체 날이 0이면 0.0
+        assert: rate(0, 0) == 0.0
+        show: rate(0, 0)
+      - label: 반올림 경계 확인
+        assert: rate(1, 8) == 12.5
+        show: rate(1, 8)
+        hidden: true
+      hints:
+      - U05의 출석률 명세 그대로예요. 경계(0)부터 처리해요.
+      - '`round(값, 1)`은 소수 첫째 자리까지 반올림해요.'
+      explain: 경계를 먼저 처리하고 반올림했어요. 0으로 나누기 오류(U08)를 미리 막았어요.
+      project:
+        key: python-attendance
+        title: 출석 도구
+        step: 3
+        append: |
+          def rate(present, total):
+              """출석률(퍼센트)을 소수 첫째 자리까지 반올림해 돌려준다. total이 0이면 0.0"""
+              pass
+- id: l4
+  title: 프로젝트 ② 출석 도구 4~6단계
+  objectives:
+  - 앞에서 만든 함수를 조합한다
+  - 문자열 보고서를 명세대로 만든다
+  - 완성한 도구를 실행해 본다
+  exam:
+  - 프로그래밍 · 실습
+  refs:
+  - parnas1972
+  - brooks1987
+  items:
+  - concept:
+      title: 작은 함수를 이어 붙이기
+      body: |
+        앞 레슨에서 `parse` · `tally` · `rate`를 만들었어요. 이제 이것들을 **조합**해요.
+        - `below`는 `rate`를 다시 쓰고, `report`는 `tally` · `rate` · `below`를 차례로 써요
+        - 함수 하나하나가 테스트로 확인돼 있어서, 합친 결과도 믿을 수 있어요
+        - 막히면 **실행** 버튼으로 중간값을 print해 보세요(U08의 디버깅) — 채점 전에 몇 번이든 돌려도 돼요
+  - code:
+      mode: write
+      q: '**4단계 · 미달자 찾기**
+
+
+        `below(counts, cut=80)`을 완성하세요. tally 결과에서 출석률이 cut **미만**인 학생 이름을 가나다순 리스트로 돌려줘요.'
+      starter: |
+        def parse(line):
+            """「이름,상태」 한 줄을 받아 (이름, 상태) 튜플로 돌려준다.
+            앞뒤 빈칸은 지운다. 예: " 가온 , 출석 " -> ("가온", "출석")
+            """
+            name, status = line.split(",")
+            return name.strip(), status.strip()
+
+
+        def tally(lines):
+            """출석 기록 줄 목록을 받아 {이름: [출석한 날, 전체 날]} 딕셔너리를 돌려준다.
+            「출석」과 「지각」은 출석한 날로 센다. 「결석」은 전체 날에만 더한다.
+            """
+            result = {}
+            for line in lines:
+                name, status = parse(line)
+                if name not in result:
+                    result[name] = [0, 0]
+                result[name][1] += 1
+                if status in ("출석", "지각"):
+                    result[name][0] += 1
+            return result
+
+        def rate(present, total):
+            """출석률(퍼센트)을 소수 첫째 자리까지 반올림해 돌려준다. total이 0이면 0.0"""
+            if total == 0:
+                return 0.0
+            return round(present / total * 100, 1)
+
+        def below(counts, cut=80):
+            """tally 결과를 받아 출석률이 cut 미만인 학생 이름을 가나다순 리스트로 돌려준다."""
+            pass
+      solution: |
+        def parse(line):
+            """「이름,상태」 한 줄을 받아 (이름, 상태) 튜플로 돌려준다.
+            앞뒤 빈칸은 지운다. 예: " 가온 , 출석 " -> ("가온", "출석")
+            """
+            name, status = line.split(",")
+            return name.strip(), status.strip()
+
+
+        def tally(lines):
+            """출석 기록 줄 목록을 받아 {이름: [출석한 날, 전체 날]} 딕셔너리를 돌려준다.
+            「출석」과 「지각」은 출석한 날로 센다. 「결석」은 전체 날에만 더한다.
+            """
+            result = {}
+            for line in lines:
+                name, status = parse(line)
+                if name not in result:
+                    result[name] = [0, 0]
+                result[name][1] += 1
+                if status in ("출석", "지각"):
+                    result[name][0] += 1
+            return result
+
+        def rate(present, total):
+            """출석률(퍼센트)을 소수 첫째 자리까지 반올림해 돌려준다. total이 0이면 0.0"""
+            if total == 0:
+                return 0.0
+            return round(present / total * 100, 1)
+
+        def below(counts, cut=80):
+            """tally 결과를 받아 출석률이 cut 미만인 학생 이름을 가나다순 리스트로 돌려준다."""
+            names = []
+            for name, (present, total) in counts.items():
+                if rate(present, total) < cut:
+                    names.append(name)
+            return sorted(names)
+      tests:
+      - label: 'below({"가온": [4, 4], "나래": [1, 4]}) == ["나래"]'
+        assert: 'below({"가온": [4, 4], "나래": [1, 4]}) == ["나래"]'
+        show: 'below({"가온": [4, 4], "나래": [1, 4]})'
+      - label: 딱 80%는 미달이 아니다
+        assert: 'below({"가온": [4, 5]}) == []'
+        show: 'below({"가온": [4, 5]})'
+      - label: cut을 바꿀 수 있고 결과는 가나다순
+        assert: 'below({"다솜": [1, 4], "나래": [2, 4]}, cut=60) == ["나래", "다솜"]'
+        show: 'below({"다솜": [1, 4], "나래": [2, 4]}, cut=60)'
+      - label: 아무도 없으면 빈 리스트
+        assert: below({}) == []
+        hidden: true
+      hints:
+      - '`for name, (present, total) in counts.items():`처럼 꺼내면 편해요.'
+      - 3단계의 `rate`를 다시 써요. 「미만」은 `<`예요.
+      - 마지막에 `sorted(names)`로 가나다순
+      explain: 「미만」 경계를 테스트가 지켜 줬어요. 딱 80%는 통과예요.
+      project:
+        key: python-attendance
+        title: 출석 도구
+        step: 4
+        append: |
+          def below(counts, cut=80):
+              """tally 결과를 받아 출석률이 cut 미만인 학생 이름을 가나다순 리스트로 돌려준다."""
+              pass
+  - code:
+      mode: write
+      q: '**5단계 · 보고서 만들기**
+
+
+        `report(lines, cut=80)`을 완성해 보고서 **문자열**을 돌려주세요. 학생마다 「이름 출석률%」 한 줄(가나다순), 마지막 줄은 「미달: 이름, 이름」이고 없으면 「미달: 없음」이에요.'
+      starter: |
+        def parse(line):
+            """「이름,상태」 한 줄을 받아 (이름, 상태) 튜플로 돌려준다.
+            앞뒤 빈칸은 지운다. 예: " 가온 , 출석 " -> ("가온", "출석")
+            """
+            name, status = line.split(",")
+            return name.strip(), status.strip()
+
+
+        def tally(lines):
+            """출석 기록 줄 목록을 받아 {이름: [출석한 날, 전체 날]} 딕셔너리를 돌려준다.
+            「출석」과 「지각」은 출석한 날로 센다. 「결석」은 전체 날에만 더한다.
+            """
+            result = {}
+            for line in lines:
+                name, status = parse(line)
+                if name not in result:
+                    result[name] = [0, 0]
+                result[name][1] += 1
+                if status in ("출석", "지각"):
+                    result[name][0] += 1
+            return result
+
+        def rate(present, total):
+            """출석률(퍼센트)을 소수 첫째 자리까지 반올림해 돌려준다. total이 0이면 0.0"""
+            if total == 0:
+                return 0.0
+            return round(present / total * 100, 1)
+
+        def below(counts, cut=80):
+            """tally 결과를 받아 출석률이 cut 미만인 학생 이름을 가나다순 리스트로 돌려준다."""
+            names = []
+            for name, (present, total) in counts.items():
+                if rate(present, total) < cut:
+                    names.append(name)
+            return sorted(names)
+
+        def report(lines, cut=80):
+            """출석 보고서 문자열을 돌려준다.
+            - 학생마다 한 줄 「이름 출석률%」 (가나다순, 출석률은 소수 첫째 자리)
+            - 마지막 줄 「미달: 이름, 이름」 (없으면 「미달: 없음」)
+            """
+            pass
+      solution: |
+        def parse(line):
+            """「이름,상태」 한 줄을 받아 (이름, 상태) 튜플로 돌려준다.
+            앞뒤 빈칸은 지운다. 예: " 가온 , 출석 " -> ("가온", "출석")
+            """
+            name, status = line.split(",")
+            return name.strip(), status.strip()
+
+
+        def tally(lines):
+            """출석 기록 줄 목록을 받아 {이름: [출석한 날, 전체 날]} 딕셔너리를 돌려준다.
+            「출석」과 「지각」은 출석한 날로 센다. 「결석」은 전체 날에만 더한다.
+            """
+            result = {}
+            for line in lines:
+                name, status = parse(line)
+                if name not in result:
+                    result[name] = [0, 0]
+                result[name][1] += 1
+                if status in ("출석", "지각"):
+                    result[name][0] += 1
+            return result
+
+        def rate(present, total):
+            """출석률(퍼센트)을 소수 첫째 자리까지 반올림해 돌려준다. total이 0이면 0.0"""
+            if total == 0:
+                return 0.0
+            return round(present / total * 100, 1)
+
+        def below(counts, cut=80):
+            """tally 결과를 받아 출석률이 cut 미만인 학생 이름을 가나다순 리스트로 돌려준다."""
+            names = []
+            for name, (present, total) in counts.items():
+                if rate(present, total) < cut:
+                    names.append(name)
+            return sorted(names)
+
+        def report(lines, cut=80):
+            """출석 보고서 문자열을 돌려준다.
+            - 학생마다 한 줄 「이름 출석률%」 (가나다순, 출석률은 소수 첫째 자리)
+            - 마지막 줄 「미달: 이름, 이름」 (없으면 「미달: 없음」)
+            """
+            counts = tally(lines)
+            rows = []
+            for name in sorted(counts):
+                present, total = counts[name]
+                rows.append(f"{name} {rate(present, total)}%")
+            low = below(counts, cut)
+            rows.append("미달: " + (", ".join(low) if low else "없음"))
+            return "\n".join(rows)
+      tests:
+      - label: 'report(["가온,출석", "나래,결석"]) == "가온 100.0%\n나래 0.0%\n미달: 나래"'
+        assert: 'report(["가온,출석", "나래,결석"]) == "가온 100.0%\n나래 0.0%\n미달: 나래"'
+        show: report(["가온,출석", "나래,결석"])
+      - label: '미달이 없으면 「미달: 없음」'
+        assert: 'report(["가온,출석"]).endswith("미달: 없음")'
+        show: report(["가온,출석"])
+      - label: 여러 명 미달은 쉼표로
+        assert: 'report(["다솜,결석", "나래,결석", "가온,출석"]).splitlines()[-1] == "미달: 나래, 다솜"'
+        show: report(["다솜,결석", "나래,결석", "가온,출석"])
+      - label: cut을 넘겨줄 수 있다
+        assert: 'report(["가온,출석", "가온,결석"], cut=50).endswith("미달: 없음")'
+        hidden: true
+      hints:
+      - 지금까지 만든 tally → rate → below를 차례로 써요.
+      - 줄들을 리스트에 모은 뒤 `"\n".join(rows)`로 이어요.
+      - '`", ".join(low) if low else "없음"`처럼 한 줄 조건식을 쓸 수 있어요.'
+      explain: 작은 함수 다섯 개를 이어 붙여 보고서를 만들었어요. 함수 하나하나를 테스트로 확인했기 때문에 합쳐도 믿을 수 있어요.
+      project:
+        key: python-attendance
+        title: 출석 도구
+        step: 5
+        append: |
+          def report(lines, cut=80):
+              """출석 보고서 문자열을 돌려준다.
+              - 학생마다 한 줄 「이름 출석률%」 (가나다순, 출석률은 소수 첫째 자리)
+              - 마지막 줄 「미달: 이름, 이름」 (없으면 「미달: 없음」)
+              """
+              pass
+  - code:
+      mode: run
+      q: '**6단계 · 완성! 내 도구 실행해 보기**
+
+
+        지금까지 내가 쓴 함수 아래에 학원 출석 기록과 실행 코드가 붙었어요. 실행해 보고, 기록을 바꾸거나 `cut` 값을 바꿔 다시 돌려 보세요.'
+      starter: |
+        def parse(line):
+            """「이름,상태」 한 줄을 받아 (이름, 상태) 튜플로 돌려준다.
+            앞뒤 빈칸은 지운다. 예: " 가온 , 출석 " -> ("가온", "출석")
+            """
+            name, status = line.split(",")
+            return name.strip(), status.strip()
+
+
+        def tally(lines):
+            """출석 기록 줄 목록을 받아 {이름: [출석한 날, 전체 날]} 딕셔너리를 돌려준다.
+            「출석」과 「지각」은 출석한 날로 센다. 「결석」은 전체 날에만 더한다.
+            """
+            result = {}
+            for line in lines:
+                name, status = parse(line)
+                if name not in result:
+                    result[name] = [0, 0]
+                result[name][1] += 1
+                if status in ("출석", "지각"):
+                    result[name][0] += 1
+            return result
+
+        def rate(present, total):
+            """출석률(퍼센트)을 소수 첫째 자리까지 반올림해 돌려준다. total이 0이면 0.0"""
+            if total == 0:
+                return 0.0
+            return round(present / total * 100, 1)
+
+        def below(counts, cut=80):
+            """tally 결과를 받아 출석률이 cut 미만인 학생 이름을 가나다순 리스트로 돌려준다."""
+            names = []
+            for name, (present, total) in counts.items():
+                if rate(present, total) < cut:
+                    names.append(name)
+            return sorted(names)
+
+        def report(lines, cut=80):
+            """출석 보고서 문자열을 돌려준다.
+            - 학생마다 한 줄 「이름 출석률%」 (가나다순, 출석률은 소수 첫째 자리)
+            - 마지막 줄 「미달: 이름, 이름」 (없으면 「미달: 없음」)
+            """
+            counts = tally(lines)
+            rows = []
+            for name in sorted(counts):
+                present, total = counts[name]
+                rows.append(f"{name} {rate(present, total)}%")
+            low = below(counts, cut)
+            rows.append("미달: " + (", ".join(low) if low else "없음"))
+            return "\n".join(rows)
+
+        RECORDS = [
+            "가온,출석", "나래,결석", "다솜,지각",
+            "가온,출석", "나래,출석", "다솜,출석",
+            "가온,지각", "나래,결석", "다솜,결석",
+            "가온,출석", "나래,결석", "다솜,출석",
+        ]
+
+        print(report(RECORDS))
+        print()
+        print(report(RECORDS, cut=50))
+      explain: U01부터 배운 값 · 조건 · 반복 · 함수 · 리스트 · 딕셔너리가 하나의 도구가 됐어요. 다음에는 파일에서 기록을 읽어 오도록(U11) 키워 볼 수 있어요.
+      project:
+        key: python-attendance
+        title: 출석 도구
+        step: 6
+        append: |
+          RECORDS = [
+              "가온,출석", "나래,결석", "다솜,지각",
+              "가온,출석", "나래,출석", "다솜,출석",
+              "가온,지각", "나래,결석", "다솜,결석",
+              "가온,출석", "나래,결석", "다솜,출석",
+          ]
+
+          print(report(RECORDS))
+          print()
+          print(report(RECORDS, cut=50))

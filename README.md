@@ -1,6 +1,15 @@
-# 학습 앱 프로토타입 v0.3 — 정식 과정 · SQLite 데이터 서버 · 대학원 심화
+# 학습 앱 프로토타입 v0.4 — 정식 과정 · SQLite 데이터 서버 · 대학원 심화 · 브라우저 안 파이썬
 
 듀오링고 방식의 학습 앱을 여러 분야의 **교과서·전공서처럼** 쓸 수 있게 확장한 두 번째 프로토타입입니다.
+
+> **v0.4.0 변경점 (2026-12-31)** — 앱 안에서 파이썬 직접 실행 (시험판)
+> - **브라우저 안 파이썬**: Pyodide 314.0.8(Python 3.14.2)을 `app/vendor/pyodide/`에 함께 올려, 서버 · 설치 없이 앱 안에서 진짜 파이썬이 돌아감. 화면이 멈추지 않게 별도 워커에서 실행하고, 6초가 넘으면(무한 반복) 멈춘 뒤 다시 준비함
+> - **새 문제 유형 `code`**: 직접 쓰기(write) · AI 코드 고치기(fix) · 실행해 보기(run). [실행]은 몇 번을 눌러도 하트가 줄지 않고, [채점]은 테스트(보이는 것 + 숨은 것)를 돌려 통과한 것에 체크. 오류는 줄 번호와 한국어 힌트로 보여 줌. 힌트는 하나씩, 두 번 넘게 틀리면 정답 코드 보기
+> - **이어지는 프로젝트**: 앞 단계에서 내가 통과시킨 코드가 다음 단계의 시작 코드가 됨(`project: {key, step, append}`). 쓰던 코드는 나갔다 와도 남음
+> - 시험판 유닛: 「파이썬 기초」 유닛 17 「실습 시험판: 직접 쓰고 실행하기」(레슨 4개 · 코드 문항 13개 · 학원 출석 도구 6단계)
+> - 원고 검사 도구 `server/tools/check_code.py`: 정답 코드가 테스트를 통과하는지, 시작 코드가 이미 통과해 버리지 않는지, 프로젝트 이어 쓰기가 맞는지 실제 파이썬으로 확인 (실행 결과 문항도 함께)
+> - 처음 한 번 파이썬 파일(약 13MB)을 내려받아 몇 초 걸리고, 그 뒤로는 브라우저가 기억함. 랜덤 연습 · 단원 평가의 섞인 문제에는 코드 문항을 넣지 않음
+> - `build_static.py`: 이 PC에 음성 원본이 배포본보다 적으면 멈추는 안전장치 추가
 
 > **v0.3.5 변경점 (2026-12-08)** — GitHub 정적 모드
 > - 앱이 데이터 서버 없이 **앱과 함께 올린 JSON·음성 파일을 그대로 읽는 정적 모드** 추가 (`config.js`의 `dataMode`: `auto`/`server`/`static`). 주소가 `*.github.io`이면 자동으로 정적 모드, `?mode=static`으로 강제 가능
@@ -287,6 +296,8 @@ prototype_v0.2/
 | `ox` | `prompt`, `answer`(true/false), `explain` |
 | `spot` | `prompt`, `variant`(code·log·config), `lines[]`, `answer[]`(줄 번호, 0부터), `explain` |
 | `terminal` | `prompt`, `screen[]`(앞서 보인 화면), `choices[]`(명령), `answer`, `result`(정답 시 출력), `explain` |
+| `output` | `mcq`와 같음 + `code`(필수) |
+| `code` | `mode`(write·fix·run), `prompt`, `starter`, `solution`, `stdin`, `tests[]`(`{label, assert, show?, hidden?}` 또는 `{label, stdin, stdout, hidden?}`), `hints[]`, `project`(`{key, title, step, append}`), `explain` |
 
 ### 쉬어 가는 레슨 필드 (레슨 단위, `kind`로 구분)
 | kind | 필드 |

@@ -689,7 +689,7 @@ const App = (() => {
     if (lesson.mixFromUnit) {
       const pool = [];
       unit.lessons.filter((l) => l.kind !== 'quiz').forEach((l) =>
-        l.exercises.filter((ex) => ex.type !== 'concept').forEach((ex) => pool.push({ ex, courseId: cid, unitId: unit.unitId, lessonId: l.id })));
+        l.exercises.filter((ex) => ex.type !== 'concept' && ex.type !== 'code').forEach((ex) => pool.push({ ex, courseId: cid, unitId: unit.unitId, lessonId: l.id })));
       items.push(...Exercises.shuffle(pool).slice(0, lesson.mixFromUnit));
     }
 
@@ -757,7 +757,7 @@ const App = (() => {
         if (!meta) continue;
         const unit = await Api.getUnit(courseId, meta.unit.id);
         const lesson = unit.lessons.find((l) => l.id === lessonId);
-        lesson.exercises.filter((ex) => ex.type !== 'concept')
+        lesson.exercises.filter((ex) => ex.type !== 'concept' && ex.type !== 'code')   // 랜덤 연습은 가볍게 (코드 실습 제외)
           .forEach((ex) => pool.push({ ex, courseId, unitId: unit.unitId, lessonId }));
       }
       items = Exercises.shuffle(pool).slice(0, RULES.practiceSize);

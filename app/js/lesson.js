@@ -215,6 +215,8 @@ const LessonPlayer = (() => {
     // 키보드: Enter = 확인/계속, 숫자 = 보기 선택, Backspace = 되돌리기
     function onKey(e) {
       if (Modal.isOpen()) return;
+      const tg = e.target;
+      if (tg && (tg.tagName === 'TEXTAREA' || tg.tagName === 'INPUT' || tg.isContentEditable)) return;   // 코드 편집 중에는 단축키를 쓰지 않음
       if (e.key === 'Enter') {
         e.preventDefault();
         const b = root.querySelector('.js-main');

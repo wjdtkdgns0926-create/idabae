@@ -39,8 +39,8 @@ def copy_app():
         dst = os.path.join(OUT, rel) if rel != '.' else OUT
         os.makedirs(dst, exist_ok=True)
         for f in files:
-            if f.lower().endswith(('.py', '.ps1', '.bat', '.cmd')):   # 로컬 실행용 스크립트는 제외
-                continue
+            if f.lower().endswith(('.ps1', '.bat', '.cmd')) or (rel == '.' and f.lower().endswith('.py')):
+                continue   # 로컬 실행용 스크립트는 제외 (js/py_harness.py는 브라우저 파이썬이 읽으므로 포함)
             shutil.copy2(os.path.join(dirpath, f), os.path.join(dst, f))
     cfg = os.path.join(OUT, 'js', 'config.js')
     s = open(cfg, encoding='utf-8').read()
@@ -115,6 +115,14 @@ def check():
 
 
 def main():
+    # 안전장치: 이 PC에 음성 원본(server/data/audio)이 없으면 예전 docs의 음성까지 지워지므로 멈춤
+    old_manifest = os.path.join(OUT, 'data', 'audio', 'manifest.json')
+    old_count = json.load(open(old_manifest, encoding='utf-8')).get('count', 0) if os.path.exists(old_manifest) else 0
+    src_audio = os.path.join(DATA, 'audio')
+    have = sum(len(fs) for _, _, fs in os.walk(src_audio)) if os.path.isdir(src_audio) else 0
+    if old_count and have < old_count and '--allow-fewer-audio' not in sys.argv:
+        sys.exit(f'멈춤: server/data/audio의 음성 파일({have}개)이 지금 배포본({old_count}개)보다 적어요. '
+                 '음성 원본을 먼저 넣거나, 일부러 줄이는 거라면 --allow-fewer-audio를 붙여 주세요.')
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
